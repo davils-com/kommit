@@ -1,0 +1,96 @@
+#
+# Copyright 2026 Davils
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+# What the pipeline of kommit does. Every key overrides a default of
+# actions/plan/defaults.yml in davils-com/kotlin-workflow; a key that is not there stops the run.
+version: 1
+gradle:
+  args: ["--stacktrace"]
+
+check:
+  tasks: [check]
+  reproducible:
+    clean-tasks:
+      - ":kommit-core:clean"
+      - ":kommit-testing:clean"
+    tasks:
+      - ":kommit-core:jar"
+      - ":kommit-testing:jar"
+    artifacts:
+      - "kommit-core/build/libs/*.jar"
+      - "kommit-testing/build/libs/*.jar"
+
+policy:
+  # Git finds executables, quotes arguments and ends processes differently on Windows, so develop, main and a tag are
+  # checked on both.
+  push-develop:
+    stages: [check, snapshot]
+    os: [ubuntu-latest, windows-latest]
+    overrides:
+      check:
+        reproducible: { enabled: true }
+  push-main:
+    os: [ubuntu-latest, windows-latest]
+    overrides:
+      check:
+        reproducible: { enabled: true }
+  tag:
+    os: [ubuntu-latest, windows-latest]
+
+security:
+  gradle:
+    tasks: ["kreateAssurance"]
+  dependency-submission:
+    enabled: false
+
+publish:
+  build-tasks: [assemble]
+  tasks:
+    - ":kommit-core:publishAllPublicationsToDavilsRepository"
+    - ":kommit-testing:publishAllPublicationsToDavilsRepository"
+    - ":kommit-bom:publishAllPublicationsToDavilsRepository"
+
+snapshot:
+  # kommit's own build makes every build without a release tag a snapshot.
+  kreate-snapshot: false
+
+release:
+  publications:
+    discovery: explicit
+    list:
+      - path: com/davils/kommit-core
+        artifact: kommit-core
+        task: ":kommit-core:publishMavenPublicationToDavilsRepository"
+      - path: com/davils/kommit-testing
+        artifact: kommit-testing
+        task: ":kommit-testing:publishMavenPublicationToDavilsRepository"
+      - path: com/davils/kommit-bom
+        artifact: kommit-bom
+        task: ":kommit-bom:publishMavenPublicationToDavilsRepository"
+  attest:
+    subjects:
+      - "kommit-core/build/libs/*.jar"
+      - "kommit-testing/build/libs/*.jar"
+  github-release:
+    enabled: false
+
+# How a pull request of Dependabot repairs itself, see CONTRIBUTING.md, "Changing a Dependency".
+dependencies:
+  lock:
+    invocations:
+      - ["kreateResolveAndLockAll", "--write-locks", "--no-configuration-cache"]
+  verification:
+    tasks: [check]

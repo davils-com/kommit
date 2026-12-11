@@ -1,0 +1,18 @@
+{
+    "schemaVersion": 1,
+    "standards": [
+        {
+            "id": "unicode:ucd",
+            "reviewedOn": "2026-12-11",
+            "note": "Control, format and bidirectional characters of paths, messages, names and the output of git are escaped through Kore wherever kommit shows them.",
+            "snapshot": {
+                "title": "Unicode Character Database",
+                "revision": "18.0.0",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {}
+            }
+        }
+    ]
+}

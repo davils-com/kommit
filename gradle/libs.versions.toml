@@ -1,0 +1,41 @@
+[versions]
+kotlin = "2.4.21"
+kreate = "5.7.1"
+
+kore = "3.2.0"
+konfetti = "2.0.0"
+kollect = "2.0.0"
+knot = "3.1.0"
+
+coroutines = "1.11.0"
+kotlinx-io = "0.9.3"
+
+tooling-jackson = "2.23.0"
+tooling-bouncycastle = "1.87"
+
+[libraries]
+kore-core = { module = "com.davils:kore-core", version.ref = "kore" }
+kore-testing = { module = "com.davils:kore-testing", version.ref = "kore" }
+
+konfetti-core = { module = "com.davils:konfetti-core", version.ref = "konfetti" }
+konfetti-testing = { module = "com.davils:konfetti-testing", version.ref = "konfetti" }
+
+kollect-core = { module = "com.davils:kollect-core", version.ref = "kollect" }
+
+knot-environment = { module = "com.davils:knot-environment", version.ref = "knot" }
+knot-process = { module = "com.davils:knot-process", version.ref = "knot" }
+knot-testing = { module = "com.davils:knot-testing", version.ref = "knot" }
+
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+
+kotlinx-io-bytestring = { module = "org.jetbrains.kotlinx:kotlinx-io-bytestring", version.ref = "kotlinx-io" }
+
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kreate-gradle-plugin = { module = "com.davils.kreate:com.davils.kreate.gradle.plugin", version.ref = "kreate" }
+
+[bundles]
+build-logic = [
+    "kotlin-gradle-plugin",
+    "kreate-gradle-plugin"
+]
