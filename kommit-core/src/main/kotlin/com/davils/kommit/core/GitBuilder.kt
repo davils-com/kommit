@@ -1,0 +1,146 @@
+/*
+ * Copyright 2026 Davils
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.davils.kommit.core
+
+import com.davils.knot.environment.Environment
+import com.davils.kore.core.annotation.DavilsDsl
+import com.davils.kore.core.dsl.ValidatingBuilder
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
+
+private const val SUBJECT: String = "git"
+
+/**
+ * Declares how kommit runs git, for [git]: the executable, the environment, the timeouts, the output limit and an
+ * optional authorization for remotes over HTTP.
+ *
+ * A builder is not thread-safe; it is evaluated once.
+ *
+ * @since 1.0.0
+ */
+@DavilsDsl
+public class GitBuilder internal constructor() : ValidatingBuilder<GitConfiguration>() {
+    override val subject: String get() = SUBJECT
+
+    /**
+     * The git executable: a bare name looked up on the `PATH` of [environment], or an absolute path; `git` by default.
+     *
+     * @since 1.0.0
+     */
+    public var executable: String = DEFAULT_EXECUTABLE
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * The environment git starts from; [Environment.SYSTEM] by default, so that git finds its configuration, the
+     * credential helpers and the SSH agent of the user. kommit removes every variable that would redirect git to
+     * another repository, index, configuration or program, and adds its own settings on top, see [git].
+     *
+     * @since 1.0.0
+     */
+    public var environment: Environment = Environment.SYSTEM
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * How long a local operation may run; 1 minute by default.
+     *
+     * @since 1.0.0
+     */
+    public var timeout: Duration = DEFAULT_TIMEOUT
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * How long an operation that talks to a remote may run: clone, fetch, pull and push; 10 minutes by default.
+     *
+     * @since 1.0.0
+     */
+    public var networkTimeout: Duration = DEFAULT_NETWORK_TIMEOUT
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * The most bytes git may write per operation before it is ended; 64 MiB by default. A history or a diff that is
+     * larger fails as [GitFailure.OutputExceeded].
+     *
+     * @since 1.0.0
+     */
+    public var outputLimit: Int = DEFAULT_OUTPUT_LIMIT
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * The value of an `Authorization` header that git sends to remotes over HTTP, such as `Bearer <token>`, or `null`
+     * to rely on the credential helpers of the user. It reaches git through its environment, never through its
+     * arguments, so other users of the machine cannot read it from the list of processes; no `toString` shows it.
+     *
+     * @since 1.0.0
+     */
+    public var authorization: String? = null
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    override fun assemble(): GitConfiguration = GitConfiguration(this)
+
+    /**
+     * The defaults of git.
+     *
+     * @since 1.0.0
+     */
+    public companion object {
+        /**
+         * The default [executable].
+         *
+         * @since 1.0.0
+         */
+        public const val DEFAULT_EXECUTABLE: String = "git"
+
+        /**
+         * The default [outputLimit]: 64 MiB.
+         *
+         * @since 1.0.0
+         */
+        public const val DEFAULT_OUTPUT_LIMIT: Int = 64 * 1_024 * 1_024
+
+        /**
+         * The default [timeout].
+         *
+         * @since 1.0.0
+         */
+        public val DEFAULT_TIMEOUT: Duration = 1.minutes
+
+        /**
+         * The default [networkTimeout].
+         *
+         * @since 1.0.0
+         */
+        public val DEFAULT_NETWORK_TIMEOUT: Duration = 10.minutes
+    }
+}
