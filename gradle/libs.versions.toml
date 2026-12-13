@@ -6,6 +6,7 @@ kreate = "5.10.1"
 # davils
 kore = "3.4.1"
 knot = "4.0.0"
+kollect = "3.0.0"
 
 # kotlinx
 coroutines = "1.11.0"
@@ -31,11 +32,14 @@ knot-environment = { module = "com.davils:knot-environment", version.ref = "knot
 knot-process = { module = "com.davils:knot-process", version.ref = "knot" }
 knot-testing = { module = "com.davils:knot-testing", version.ref = "knot" }
 
+# kollect: the optional meters of every git command, the version knot-process brings
+kollect-core = { module = "com.davils:kollect-core", version.ref = "kollect" }
+
 # coroutines
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 
-# io: the bytes git reads and writes, and the file system of the test fixtures
+# io: the bytes git reads and writes, the state files of the git directory and the file system of the test fixtures
 kotlinx-io-bytestring = { module = "org.jetbrains.kotlinx:kotlinx-io-bytestring", version.ref = "kotlinx-io" }
 kotlinx-io-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinx-io" }
 

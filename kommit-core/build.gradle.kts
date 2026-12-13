@@ -30,8 +30,10 @@ dependencies {
     commonMainApi(libs.kore.kheck)
     commonMainApi(libs.knot.process)
     commonMainApi(libs.knot.environment)
+    commonMainApi(libs.kollect.core)
     commonMainApi(libs.kotlinx.coroutines.core)
     commonMainApi(libs.kotlinx.io.bytestring)
+    commonMainImplementation(libs.kotlinx.io.core)
 }
 
 val testConfigurations: Set<String> = setOf("commonUnitTestImplementation", "nativeTestImplementation", "jvmIntegrationTestImplementation")
