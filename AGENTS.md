@@ -1,8 +1,8 @@
 # AGENTS.md
 
 Binding rules for every agent and every person working in this repository. kommit is the git library of Davils: typed
-Kotlin access to repositories, status, history, diffs, branches, tags, remotes, fetch, pull, push, configuration and
-the stash, over the git installed on the machine, for Kotlin on the JVM and on Kotlin/Native, built on
+Kotlin access to repositories, status, history, patches and contents, branches, tags, remotes, fetch, pull and push,
+merges and their conflicts, the stash, submodules, worktrees and configuration, over the git installed on the machine, for Kotlin on the JVM and on Kotlin/Native, built on
 [Kore](https://github.com/davils-com/kore) and [Knot](https://github.com/davils-com/knot), with structured logs through
 `kore-kheck`, the logging API of Kore that [kheck](https://github.com/davils-com/kheck) implements. It is published
 under the Apache License 2.0 and is built to the standard it is used for, with security first.
@@ -11,8 +11,8 @@ under the Apache License 2.0 and is built to the standard it is used for, with s
 
 | Module | Artifact | Purpose |
 |---|---|---|
-| `kommit-core` | `com.davils:kommit-core` | `git { }`, `Git`, `Repository` and its branches, tags, remotes and configuration, the value types, the results and failures, and the hand-written readers of the output of git |
-| `kommit-testing` | `com.davils:kommit-testing` | Test support: `TestGit`, a git apart from the configuration of the user, and `fixture { }`, real temporary repositories with files, commits, branches and tags; never on a production class path |
+| `kommit-core` | `com.davils:kommit-core` | `git { }`, `Git`, `Repository` and its groups (`branches`, `tags`, `remotes`, `config`, `history`, `contents`, `operations`, `stashes`, `submodules`, `worktrees`), the packages `diff`, `history`, `merge`, `ref`, `stash`, `status`, `submodule`, `transfer`, `worktree`, `log` and `metrics`, the value types, the results and failures, and the hand-written readers of the output of git |
+| `kommit-testing` | `com.davils:kommit-testing` | Test support: `TestGit`, a git apart from the configuration of the user, and `fixture { }`, real temporary repositories with files, commits, branches, tags, merges, conflicts, remotes and stash entries; never on a production class path |
 | `kommit-bom` | `com.davils:kommit-bom` | The bill of materials |
 | `build-logic` | - | One convention plugin per Kreate concern, composed by `kommit.host-library` for a library module, `kommit.bom` for the BOM and `kommit.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
@@ -81,18 +81,31 @@ The rules of Kore apply unchanged; the most important ones:
   - A failure of the machine or of git itself is logged at Warn, a failure an application expects at Debug.
   - A new observation gets its log record and a test of its level, logger and fields; `LoggingCostTest` keeps the
     disabled path free of allocations.
+- **Metrics through kollect only.** `GitBuilder.metrics { }` hands a `MeterRegistry`; `GitMeters` in `internal/log` is
+  its only caller and declares its families once per `Git`. Names start with `kommit.git.`, labels are constants of
+  kommit under the same rule as log fields, every call runs inside `isolated`, and `MetricsCostTest` keeps the path
+  without a registry free of allocations.
 
 ## Git rules
 
 - **Git is untrusted output.** Every reader returns `null` for output it cannot read, which becomes
-  `GitFailure.Unreadable`; it never guesses. The output of a call is bounded by `GitBuilder.outputLimit`.
+  `GitFailure.Unreadable`; it never guesses. The output of a call is bounded by `GitBuilder.outputLimit`; a streamed
+  call (`RepositoryCalls.stream`, `GitRunner.stream`) is bounded by `GitLimits.MAX_RECORD_LENGTH` per record and ends
+  git when its collector stops. Paths are read from NUL-separated or porcelain output, never from quoted headers.
+- **Conflicts are results.** An operation that joins histories returns a `MergeResult`; a conflict is
+  `MergeResult.Conflicted` with its paths, read through `Joining`, never a `GitFailure`.
+- **Callbacks of the application are foreign code.** A progress callback runs inside `isolated`, is logged once per
+  command at Warn when it throws, and never changes the outcome.
 - **No input is an option.** `RefName`, `RemoteName`, `Revision`, `RemoteUrl` and `ConfigKey` never start with `-`;
   they and paths are passed after `--end-of-options` or `--` wherever git takes them. `RemoteUrl` refuses `ext::`
   and `fd::`. A message reaches git through its standard input, never as an argument.
 - **Git runs hardened.** `gitEnvironment` removes the variables that redirect git to another repository, index,
   configuration or program, sets `LC_ALL=C`, `GIT_TERMINAL_PROMPT=0`, `GIT_OPTIONAL_LOCKS=0` and
   `GIT_LITERAL_PATHSPECS=1`, forbids the `ext` transport and turns off `core.fsmonitor`. The authorization reaches git
-  through `GIT_CONFIG_*` variables, never through its arguments. A new setting goes there.
+  through `GIT_CONFIG_*` variables, never through its arguments. Git never waits for a person: the editors are `:`,
+  the pager is `cat` and `SSH_ASKPASS` refuses. `GitBuilder.hooks`, `signing` and `transports` become configuration
+  there as well; the file transport stays `user`, so submodules never clone local paths. A new setting goes into
+  `GitEnvironment` and the builder.
 - **Failures are values.** An operation returns an `Outcome` of Kore; a failure of git is a `GitFailure`, told apart by
   what git writes under `LC_ALL=C`. An argument that breaks a limit is a mistake of the caller and throws before git
   starts.
@@ -135,8 +148,8 @@ The rules of Kore apply unchanged; the most important ones:
 
 ## Kore internals
 
-kommit opts into these `@DavilsInternal` declarations of Kore: `SafeText.quoted`, `SafeText.REDACTED` and
-`immutableList`. A new use is added here and to the table of Kore's `AGENTS.md`.
+kommit opts into these `@DavilsInternal` declarations of Kore: `SafeText.quoted`, `SafeText.REDACTED`,
+`immutableList` and `immutableSet`. A new use is added here and to the table of Kore's `AGENTS.md`.
 
 ## Public API
 

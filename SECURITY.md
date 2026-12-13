@@ -50,13 +50,19 @@ The following are **not** vulnerabilities in kommit:
 
 ## Known Limitations
 
-- Hooks of a repository run as they would for the user. Opening a repository that someone else controls runs its
-  hooks on commit, checkout and merge; turn them off with `core.hooksPath` in the configuration of git when that is
-  not wanted.
+- Hooks of a repository run as they would for the user, as `GitBuilder.hooks` is `Hooks.Enabled` by default. Opening a
+  repository that someone else controls runs its hooks on commit, checkout and merge; `Hooks.Disabled` points
+  `core.hooksPath` at an empty location for every command of the git.
+- Signing follows the configuration of the user by default. A key that needs a passphrase cannot be unlocked, as no
+  program may ask for it; `Signing.Disabled` turns `commit.gpgsign`, `tag.gpgsign` and `rebase.gpgsign` off.
+- SSH never asks: `SSH_ASKPASS` is a program that refuses and the terminal is never used. A host key that is not
+  known or a key that needs a passphrase fails the command instead of waiting; host keys and keys come from the
+  `known_hosts` and the SSH agent of the user.
+- The transports are allowed through `protocol.<name>.allow` from `GitBuilder.transports`; `ext` is always refused.
+  The file transport is allowed for commands of the application only, never for a submodule, as git protects against
+  CVE-2022-39253; a submodule with a local path cannot be cloned or updated.
 - kommit tells failures apart by the messages git writes with `LC_ALL=C`. A message that a future version of git
   changes ends as `GitFailure.Failed` instead of the specific failure.
-- An SSH remote whose host key is unknown or that asks for a passphrase waits until the network timeout, as git may
-  ask the terminal for it.
 
 ## Verifying a Release
 

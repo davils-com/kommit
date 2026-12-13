@@ -15,14 +15,30 @@ the machine, 2.38.0 or newer, through `knot-process`, and logs through `kore-khe
 ### Added
 
 - **`kommit-core`**: `git(launcher) { }` and `Git` to read the version of git and to open, create and clone
-  repositories; `Repository` with status, staging, removing, committing, resolving, history, diffs with renames and
-  the stash; `Branches`, `Tags`, `Remotes` with fetch, pull and push, and `RepositoryConfig`; the value types
-  `ObjectId`, `RefName`, `RemoteName`, `Revision`, `RemoteUrl`, `ConfigKey` and `Signature` checked by hand-written
-  scanners; every result as an `Outcome` of Kore with a `GitFailure`; `GitLimits`. Git runs without a shell, with a
-  hardened environment, the `ext` transport forbidden, `core.fsmonitor` off and the authorization outside its
-  arguments. `GitBuilder.logging { }` with `GitLogging` and `GitLoggingBuilder` writes structured records of the
-  version check and of every command to a `Logger` of `kore-kheck`, without arguments, paths, URLs, the
-  authorization or the output of git.
-- **`kommit-testing`**: `TestGit`, a git apart from the global and system configuration, and `fixture { }`, real
-  temporary repositories with files, commits, branches and tags; `FixtureBuilder.file` returns a `kotlinx.io` path.
+  repositories. The value types `ObjectId`, `RefName`, `RemoteName`, `Revision`, `RemoteUrl`, `ConfigKey` and
+  `Signature` are checked by hand-written scanners. Every result is an `Outcome` of Kore with a `GitFailure`, and the
+  limits live in `GitLimits`.
+  - **Repository:** status with conflicts, staging, removing, moving, committing, `reset`, `restore`, `clean`, a
+    detached `checkout`, `merge`, `rebase`, `cherryPick` and `revert`, all returning a `MergeResult` in which a
+    conflict is a value. `operations` reports a merge, rebase, cherry-pick, revert, bisect or mailbox in progress and
+    aborts, resumes or skips it.
+  - **History:** `LogQuery` with ranges, paging, dates, author, first parent, merges, paths and renames; a streamed
+    history as a `Flow`; merge bases, ancestry, ahead and behind counts, `describe` and `blame`.
+  - **Diffs and contents:** the numstat `diff`, and `patch { }` and `changes(commit)` with every file, rename, mode,
+    object id, binary marker and hunk. `contents` reads a file of a revision as bytes or as strict UTF-8 text.
+  - **Branches, tags and remotes:** remote-tracking branches, the current branch, renaming and upstreams; annotated
+    tags with tagger and message. `fetch`, `pull` and `push` have tag policies and an `onProgress` callback, and
+    `listRemote`, `pushTag`, `deleteRemoteBranch`, `setUrl` and `rename` are available. `clone` takes `CloneOptions`:
+    branch, depth, single branch, partial clone filter, recursive submodules and progress.
+  - **Stash, submodules and worktrees:** `stashes` saves with a message through the standard input, lists, applies,
+    pops, drops and clears. `submodules` lists and updates. `worktrees` lists, adds, removes and prunes.
+  - **Hardening:** git runs without a shell and never waits for a person: no editor, no pager, no password prompt
+    and no SSH passphrase dialog. The `ext` transport is forbidden, `core.fsmonitor` is off, and the authorization
+    stays outside the arguments. `GitBuilder` sets `hooks`, `signing` and `transports`.
+  - **Observability:** `GitBuilder.logging { }` writes structured records through `kore-kheck`, and
+    `GitBuilder.metrics { }` records the duration and the failures of every command into a kollect `MeterRegistry`.
+    Neither carries arguments, paths, URLs, the authorization or the output of git.
+- **`kommit-testing`**: `TestGit`, a git apart from the global and system configuration. `fixture { }` builds real
+  temporary repositories with files, commits, branches, lightweight and annotated tags, merges, real merge conflicts,
+  remotes and stash entries. `FixtureBuilder.file` returns a `kotlinx.io` path.
 - **`kommit-bom`**: the bill of materials.
