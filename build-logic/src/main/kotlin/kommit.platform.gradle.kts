@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import com.davils.kreate.platform.NativeTarget
 import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
@@ -32,7 +33,7 @@ kreate {
         compiler {
             progressiveMode = true
             extraWarnings = true
-            languageVersion = KotlinVersion.KOTLIN_2_4
+            languageVersion = KotlinVersion.KOTLIN_2_5
             apiVersion = KotlinVersion.KOTLIN_2_4
             jvmDefault = JvmDefaultMode.NO_COMPATIBILITY
         }
@@ -44,3 +45,19 @@ kreate {
     }
 }
 
+pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
+    kreate {
+        platform {
+            multiplatform {
+                targets {
+                    jvm = true
+                    native = setOf(NativeTarget.LINUX_X64, NativeTarget.MACOS_ARM64, NativeTarget.MINGW_X64)
+                }
+
+                sharedSourceSets {
+                    jvmAndNative = true
+                }
+            }
+        }
+    }
+}

@@ -58,7 +58,7 @@ pluginManagement {
 }
 
 plugins {
-    id("com.davils.kreate.settings") version "5.7.1"
+    id("com.davils.kreate.settings") version "5.10.1"
 }
 
 pluginManagement.repositories {
@@ -92,6 +92,8 @@ dependencyResolutionManagement {
                 includeGroupAndSubgroups("com.davils")
             }
         }
+
+        kreateSettings.nativeToolchainRepository(this)
 
         mavenCentral()
     }

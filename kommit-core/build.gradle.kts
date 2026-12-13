@@ -15,25 +15,26 @@
  */
 
 plugins {
-    id("kommit.jvm-library")
+    id("kommit.host-library")
 }
 
 kreate {
     project {
-        description = "Git for Kotlin on the JVM: repositories, status, history, diffs, branches, tags, remotes, " +
+        description = "Git for Kotlin on the JVM and Kotlin/Native: repositories, status, history, diffs, branches, tags, remotes, " +
             "fetch, pull and push over the installed git, with typed results, bounded output and no shell."
     }
 }
 
 dependencies {
-    api(libs.kore.core)
-    api(libs.knot.process)
-    api(libs.knot.environment)
-    api(libs.kotlinx.coroutines.core)
-    api(libs.kotlinx.io.bytestring)
+    commonMainApi(libs.kore.core)
+    commonMainApi(libs.kore.kheck)
+    commonMainApi(libs.knot.process)
+    commonMainApi(libs.knot.environment)
+    commonMainApi(libs.kotlinx.coroutines.core)
+    commonMainApi(libs.kotlinx.io.bytestring)
 }
 
-val testConfigurations: Set<String> = setOf("unitTestImplementation", "integrationTestImplementation")
+val testConfigurations: Set<String> = setOf("commonUnitTestImplementation", "nativeTestImplementation", "jvmIntegrationTestImplementation")
 
 configurations.matching { configuration -> configuration.name in testConfigurations }.configureEach {
     dependencies.add(project.dependencies.project(mapOf("path" to ":kommit-testing")))

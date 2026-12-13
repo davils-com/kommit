@@ -17,6 +17,7 @@
 package com.davils.kommit.testing
 
 import com.davils.kommit.core.ConfigKey
+import com.davils.kommit.core.Git
 import com.davils.kommit.core.ref.RefName
 import com.davils.kore.core.outcome.getOrNull
 import io.kotest.assertions.throwables.shouldThrow
@@ -24,25 +25,33 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.engine.spec.tempdir
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldStartWith
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
+import kotlinx.io.buffered
+import kotlinx.io.files.SystemFileSystem
+import kotlinx.io.readString
 import java.io.File
-import java.nio.file.Files
 
 private const val HELLO: String = "hello"
 private const val FEATURE: String = "feature"
 
+private fun isolatedGit(scope: CoroutineScope, dispatcher: CoroutineDispatcher = Dispatchers.IO): Git =
+    TestGit.create(scope, dispatcher)
+
 class FixturesTest : FunSpec({
     val scope = CoroutineScope(Job())
-    val git = TestGit.create(scope)
+    val git = isolatedGit(scope)
 
     afterSpec { scope.cancel() }
 
     test("a fixture holds its files, commits, branches and tags") {
         val repository = git.fixture(tempdir().absolutePath) {
             val written = file(path = "docs/README.md", text = HELLO)
-            Files.readString(written) shouldBe HELLO
+            val source = SystemFileSystem.source(written).buffered()
+            source.use { buffered -> buffered.readString() } shouldBe HELLO
             commit("first")
             branch(FEATURE)
             tag("v1.0.0")

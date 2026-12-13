@@ -15,7 +15,7 @@
  */
 
 plugins {
-    id("kommit.jvm-library")
+    id("kommit.host-library")
 }
 
 kreate {
@@ -26,11 +26,12 @@ kreate {
 }
 
 dependencies {
-    api(project(":kommit-core"))
-    api(libs.knot.process)
+    commonMainApi(project(":kommit-core"))
+    commonMainApi(libs.knot.process)
+    commonMainApi(libs.kotlinx.io.core)
 }
 
-val testConfigurations: Set<String> = setOf("unitTestImplementation", "integrationTestImplementation")
+val testConfigurations: Set<String> = setOf("commonUnitTestImplementation", "jvmUnitTestImplementation")
 
 configurations.matching { configuration -> configuration.name in testConfigurations }.configureEach {
     dependencies.add(project.dependencies.create(libs.kotlinx.coroutines.test.get()))

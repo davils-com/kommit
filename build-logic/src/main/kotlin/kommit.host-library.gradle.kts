@@ -15,7 +15,7 @@
  */
 
 plugins {
-    id("org.jetbrains.kotlin.jvm")
+    id("org.jetbrains.kotlin.multiplatform")
     id("kommit.base")
     id("kommit.dependency-locking")
     id("kommit.git-hooks")
@@ -37,12 +37,18 @@ kreate {
     assurance {
         advisories {
             configurations = setOf(
-                "compileClasspath",
-                "runtimeClasspath",
-                "unitTestCompileClasspath",
-                "unitTestRuntimeClasspath",
-                "integrationTestCompileClasspath",
-                "integrationTestRuntimeClasspath",
+                "jvmCompileClasspath",
+                "jvmRuntimeClasspath",
+                "jvmUnitTestCompileClasspath",
+                "jvmUnitTestRuntimeClasspath",
+                "jvmIntegrationTestCompileClasspath",
+                "jvmIntegrationTestRuntimeClasspath",
+                "linuxX64CompileKlibraries",
+                "linuxX64TestCompileKlibraries",
+                "macosArm64CompileKlibraries",
+                "macosArm64TestCompileKlibraries",
+                "mingwX64CompileKlibraries",
+                "mingwX64TestCompileKlibraries",
             )
         }
     }

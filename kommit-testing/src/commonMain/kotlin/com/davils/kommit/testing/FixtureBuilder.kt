@@ -25,8 +25,10 @@ import com.davils.kommit.core.ref.RefName
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.outcome.Outcome
 import com.davils.kore.core.outcome.getOrElse
-import java.nio.file.Files
-import java.nio.file.Path
+import kotlinx.io.buffered
+import kotlinx.io.files.Path
+import kotlinx.io.files.SystemFileSystem
+import kotlinx.io.writeString
 
 /**
  * Declares the content of a repository for [fixture]: files, commits, branches and tags. Every step fails the test at
@@ -46,9 +48,10 @@ public class FixtureBuilder internal constructor(public val repository: Reposito
      * @since 1.0.0
      */
     public fun file(path: String, text: String): Path {
-        val file = Path.of(repository.root).resolve(path)
-        Files.createDirectories(file.parent)
-        Files.writeString(file, text)
+        val file = Path(repository.root, path)
+        listOfNotNull(file.parent).forEach(SystemFileSystem::createDirectories)
+        val sink = SystemFileSystem.sink(file).buffered()
+        sink.use { buffered -> buffered.writeString(text) }
         return file
     }
 
@@ -85,7 +88,7 @@ public class FixtureBuilder internal constructor(public val repository: Reposito
     }
 
     internal suspend fun configure() {
-        settings.forEach { (key, value) -> checked(repository.config.set(ConfigKey(key), value)) }
+        settings.forEach { [key, value] -> checked(repository.config.set(ConfigKey(key), value)) }
     }
 
     /**

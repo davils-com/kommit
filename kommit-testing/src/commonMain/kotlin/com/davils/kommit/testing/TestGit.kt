@@ -23,9 +23,6 @@ import com.davils.kommit.core.Git
 import com.davils.kommit.core.git
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import java.nio.file.Files
-import java.nio.file.Path
 
 /**
  * A [Git] for tests that runs the installed git apart from the configuration of the user.
@@ -37,23 +34,23 @@ import java.nio.file.Path
  * @since 1.0.0
  */
 public object TestGit {
+    private const val EMPTY_CONFIGURATION: String = "/dev/null"
+
     /**
      * Creates a [Git] whose processes run in [scope].
      *
      * @param scope the scope the processes of git run in.
-     * @param dispatcher the dispatcher that reads their streams; `Dispatchers.IO` by default.
+     * @param dispatcher the dispatcher that reads their streams, one made for blocking work such as `Dispatchers.IO`.
      * @return the git.
      * @since 1.0.0
      */
-    public fun create(scope: CoroutineScope, dispatcher: CoroutineDispatcher = Dispatchers.IO): Git {
-        val emptyConfig = Files.createTempFile("kommit-test", ".gitconfig")
-        emptyConfig.toFile().deleteOnExit()
+    public fun create(scope: CoroutineScope, dispatcher: CoroutineDispatcher): Git {
         val launcher = processLauncher(scope, dispatcher) { name = "kommit-test" }
-        return git(launcher) { environment = isolated(emptyConfig) }
+        return git(launcher) { environment = isolated() }
     }
 
-    private fun isolated(emptyConfig: Path): Environment = environment(Environment.SYSTEM) {
-        variable(name = "GIT_CONFIG_GLOBAL", value = emptyConfig.toString())
+    private fun isolated(): Environment = environment(Environment.SYSTEM) {
+        variable(name = "GIT_CONFIG_GLOBAL", value = EMPTY_CONFIGURATION)
         variable(name = "GIT_CONFIG_NOSYSTEM", value = "1")
     }
 }

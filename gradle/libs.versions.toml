@@ -1,40 +1,50 @@
 [versions]
-kotlin = "2.4.21"
-kreate = "5.7.1"
+# build
+kotlin = "2.5.0"
+kreate = "5.10.1"
 
-kore = "3.2.0"
-konfetti = "2.0.0"
-kollect = "2.0.0"
-knot = "3.1.0"
+# davils
+kore = "3.4.1"
+knot = "4.0.0"
 
+# kotlinx
 coroutines = "1.11.0"
 kotlinx-io = "0.9.3"
 
-tooling-jackson = "2.23.0"
+# classpath patches to fix vulnerabilities, read by kommit.tool-classpaths through findVersion
+#noinspection UnusedVersionCatalogEntry
+tooling-jackson = "2.23.1"
+#noinspection UnusedVersionCatalogEntry
 tooling-bouncycastle = "1.87"
+#noinspection UnusedVersionCatalogEntry
+tooling-opentelemetry = "1.69.0"
 
 [libraries]
+# kore: the foundation, outcomes and safe text; kore-kheck is the logging API; kore-testing is added to every test suite by kommit.testing through findLibrary
 kore-core = { module = "com.davils:kore-core", version.ref = "kore" }
+kore-kheck = { module = "com.davils:kore-kheck", version.ref = "kore" }
+#noinspection UnusedVersionCatalogEntry
 kore-testing = { module = "com.davils:kore-testing", version.ref = "kore" }
 
-konfetti-core = { module = "com.davils:konfetti-core", version.ref = "konfetti" }
-konfetti-testing = { module = "com.davils:konfetti-testing", version.ref = "konfetti" }
-
-kollect-core = { module = "com.davils:kollect-core", version.ref = "kollect" }
-
+# knot: starts git without a shell, bounds its time and output and reads the environment of the process
 knot-environment = { module = "com.davils:knot-environment", version.ref = "knot" }
 knot-process = { module = "com.davils:knot-process", version.ref = "knot" }
 knot-testing = { module = "com.davils:knot-testing", version.ref = "knot" }
 
+# coroutines
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 
+# io: the bytes git reads and writes, and the file system of the test fixtures
 kotlinx-io-bytestring = { module = "org.jetbrains.kotlinx:kotlinx-io-bytestring", version.ref = "kotlinx-io" }
+kotlinx-io-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinx-io" }
 
+# actual plugins, but needed as dependencies in build-logic
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 kreate-gradle-plugin = { module = "com.davils.kreate:com.davils.kreate.gradle.plugin", version.ref = "kreate" }
 
 [bundles]
+# everything build-logic puts on its classpath
 build-logic = [
     "kotlin-gradle-plugin",
     "kreate-gradle-plugin"

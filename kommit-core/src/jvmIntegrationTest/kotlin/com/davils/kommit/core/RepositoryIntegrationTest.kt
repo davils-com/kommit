@@ -37,7 +37,9 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.engine.spec.tempdir
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import java.io.File
@@ -63,9 +65,12 @@ private val FEATURE: RefName = RefName("feature")
 private val TOPIC: RefName = RefName(TOPIC_NAME)
 private val ORIGIN: RemoteName = RemoteName("origin")
 
+private fun isolatedGit(scope: CoroutineScope, dispatcher: CoroutineDispatcher = Dispatchers.IO): Git =
+    TestGit.create(scope, dispatcher)
+
 class RepositoryIntegrationTest : FunSpec({
     val scope = CoroutineScope(Job())
-    val git = TestGit.create(scope)
+    val git = isolatedGit(scope)
 
     afterSpec { scope.cancel() }
 

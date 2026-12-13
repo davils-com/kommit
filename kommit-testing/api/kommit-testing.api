@@ -3,7 +3,7 @@ public final class com/davils/kommit/testing/FixtureBuilder {
 	public static final field MAIN Ljava/lang/String;
 	public final fun branch (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun commit-rvkBDt8 (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public final fun file (Ljava/lang/String;Ljava/lang/String;)Ljava/nio/file/Path;
+	public final fun file (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/io/files/Path;
 	public final fun getRepository ()Lcom/davils/kommit/core/Repository;
 	public final fun tag (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun toString ()Ljava/lang/String;
@@ -21,6 +21,5 @@ public final class com/davils/kommit/testing/FixturesKt {
 public final class com/davils/kommit/testing/TestGit {
 	public static final field INSTANCE Lcom/davils/kommit/testing/TestGit;
 	public final fun create (Lkotlinx/coroutines/CoroutineScope;Lkotlinx/coroutines/CoroutineDispatcher;)Lcom/davils/kommit/core/Git;
-	public static synthetic fun create$default (Lcom/davils/kommit/testing/TestGit;Lkotlinx/coroutines/CoroutineScope;Lkotlinx/coroutines/CoroutineDispatcher;ILjava/lang/Object;)Lcom/davils/kommit/core/Git;
 }
 

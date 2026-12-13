@@ -22,6 +22,7 @@ kreate {
     project {
         apiValidation {
             enabled = true
+            klib = true
 
             semver {
                 enabled = true
@@ -33,12 +34,3 @@ kreate {
     }
 }
 
-pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
-    kreate {
-        project {
-            apiValidation {
-                klib = true
-            }
-        }
-    }
-}
