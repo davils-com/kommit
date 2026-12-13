@@ -20,6 +20,7 @@ import com.davils.knot.environment.Environment
 import com.davils.knot.environment.environment
 import com.davils.knot.process.processLauncher
 import com.davils.kommit.core.Git
+import com.davils.kommit.core.GitBuilder
 import com.davils.kommit.core.git
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -41,12 +42,20 @@ public object TestGit {
      *
      * @param scope the scope the processes of git run in.
      * @param dispatcher the dispatcher that reads their streams, one made for blocking work such as `Dispatchers.IO`.
+     * @param configure further settings of the git, such as [GitBuilder.hooks]; the environment is set before.
      * @return the git.
      * @since 1.0.0
      */
-    public fun create(scope: CoroutineScope, dispatcher: CoroutineDispatcher): Git {
+    public fun create(
+        scope: CoroutineScope,
+        dispatcher: CoroutineDispatcher,
+        configure: GitBuilder.() -> Unit = {},
+    ): Git {
         val launcher = processLauncher(scope, dispatcher) { name = "kommit-test" }
-        return git(launcher) { environment = isolated() }
+        return git(launcher) {
+            environment = isolated()
+            configure()
+        }
     }
 
     private fun isolated(): Environment = environment(Environment.SYSTEM) {

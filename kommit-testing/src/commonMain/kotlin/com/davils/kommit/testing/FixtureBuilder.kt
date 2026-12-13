@@ -20,8 +20,13 @@ import com.davils.kommit.core.ConfigKey
 import com.davils.kommit.core.GitFailure
 import com.davils.kommit.core.Repository
 import com.davils.kommit.core.history.Signature
+import com.davils.kommit.core.merge.MergeMode
+import com.davils.kommit.core.merge.MergeResult
 import com.davils.kommit.core.ref.ObjectId
 import com.davils.kommit.core.ref.RefName
+import com.davils.kommit.core.ref.RemoteName
+import com.davils.kommit.core.ref.RemoteUrl
+import com.davils.kommit.core.ref.Revision
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.outcome.Outcome
 import com.davils.kore.core.outcome.getOrElse
@@ -31,7 +36,8 @@ import kotlinx.io.files.SystemFileSystem
 import kotlinx.io.writeString
 
 /**
- * Declares the content of a repository for [fixture]: files, commits, branches and tags. Every step fails the test at
+ * Declares the content of a repository for [fixture]: files, commits, branches, tags, merges, conflicts, remotes
+ * and stash entries. Every step fails the test at
  * once with an [IllegalStateException] when git fails.
  *
  * @property repository the repository the fixture builds.
@@ -87,6 +93,96 @@ public class FixtureBuilder internal constructor(public val repository: Reposito
         checked(repository.tags.create(RefName(name)))
     }
 
+    /**
+     * Checks out the branch [name], creating it at `HEAD` first when [isCreating].
+     *
+     * @param name the name of the branch.
+     * @param isCreating whether the branch is created.
+     * @throws IllegalStateException if git fails.
+     * @since 1.0.0
+     */
+    public suspend fun checkout(name: String, isCreating: Boolean = false) {
+        checked(repository.branches.checkout(RefName(name), isCreating = isCreating))
+    }
+
+    /**
+     * Creates the annotated tag [name] at `HEAD`, recorded for the identity of the fixture.
+     *
+     * @param name the name.
+     * @param message the message of the tag.
+     * @throws IllegalStateException if git fails.
+     * @since 1.0.0
+     */
+    public suspend fun annotatedTag(name: String, message: String) {
+        checked(repository.tags.create(RefName(name), message = message))
+    }
+
+    /**
+     * Merges the branch [name] into the current branch with a merge commit, also where a fast-forward would do.
+     *
+     * @param name the name of the branch.
+     * @return the merge commit.
+     * @throws IllegalStateException if git fails or the merge stops at a conflict.
+     * @since 1.0.0
+     */
+    public suspend fun merge(name: String): ObjectId {
+        val merged = checked(repository.merge(Revision(name), mode = MergeMode.NoFastForward))
+        check(merged is MergeResult.Merged) { "The merge of the fixture did not make a merge commit: $merged" }
+        return merged.head
+    }
+
+    /**
+     * Leaves the repository in a real merge conflict on [path]: the current branch commits [ours], the new branch
+     * [branch], started at the same commit, commits [theirs], and merging it into the current branch stops.
+     *
+     * The repository stays in the merge, as `repository.operations` reports it, until the test resolves or aborts it.
+     *
+     * @param path the path of the conflicting file.
+     * @param ours the content on the current branch.
+     * @param theirs the content on [branch].
+     * @param branch the name of the branch with [theirs].
+     * @return the paths git reports as conflicted.
+     * @throws IllegalStateException if git fails, there is no current branch, or the merge does not conflict.
+     * @since 1.0.0
+     */
+    public suspend fun conflict(path: String, ours: String, theirs: String, branch: String = THEIRS): List<String> {
+        val current = checkNotNull(checked(repository.branches.current())) { "A conflict needs a current branch" }
+        checkout(branch, isCreating = true)
+        file(path = path, text = theirs)
+        commit(theirs)
+        checkout(current.value)
+        file(path = path, text = ours)
+        commit(ours)
+        val merged = checked(repository.merge(Revision(branch), mode = MergeMode.NoFastForward))
+        check(merged is MergeResult.Conflicted) { "The merge of the fixture did not conflict: $merged" }
+        return merged.paths
+    }
+
+    /**
+     * Adds the remote [name] with [url].
+     *
+     * @param name the name of the remote.
+     * @param url the URL, such as the root of another fixture.
+     * @throws IllegalStateException if git fails.
+     * @since 1.0.0
+     */
+    public suspend fun remote(name: String, url: String) {
+        checked(repository.remotes.add(RemoteName(name), RemoteUrl(url)))
+    }
+
+    /**
+     * Stashes the changes of the working tree and the index, the untracked files included, with [message].
+     *
+     * @param message the message of the stash entry.
+     * @return the commit of the stash entry.
+     * @throws IllegalStateException if git fails or there is nothing to stash.
+     * @since 1.0.0
+     */
+    public suspend fun stash(message: String): ObjectId {
+        val pushed = checked(repository.stashes.push(message = message, isIncludingUntracked = true))
+        return checkNotNull(pushed) { "The fixture had nothing to stash" }
+    }
+
     internal suspend fun configure() {
         settings.forEach { [key, value] -> checked(repository.config.set(ConfigKey(key), value)) }
     }
@@ -111,6 +207,13 @@ public class FixtureBuilder internal constructor(public val repository: Reposito
          * @since 1.0.0
          */
         public const val MAIN: String = "main"
+
+        /**
+         * The default name of the branch with the other side of a [conflict].
+         *
+         * @since 1.0.0
+         */
+        public const val THEIRS: String = "theirs"
 
         /**
          * Who the commits of a fixture are recorded for.

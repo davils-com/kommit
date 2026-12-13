@@ -12,13 +12,21 @@ final class com.davils.kommit.testing/FixtureBuilder { // com.davils.kommit.test
 
     final fun file(kotlin/String, kotlin/String): kotlinx.io.files/Path // com.davils.kommit.testing/FixtureBuilder.file|file(kotlin.String;kotlin.String){}[0]
     final fun toString(): kotlin/String // com.davils.kommit.testing/FixtureBuilder.toString|toString(){}[0]
+    final suspend fun annotatedTag(kotlin/String, kotlin/String) // com.davils.kommit.testing/FixtureBuilder.annotatedTag|annotatedTag(kotlin.String;kotlin.String){}[0]
     final suspend fun branch(kotlin/String) // com.davils.kommit.testing/FixtureBuilder.branch|branch(kotlin.String){}[0]
+    final suspend fun checkout(kotlin/String, kotlin/Boolean = ...) // com.davils.kommit.testing/FixtureBuilder.checkout|checkout(kotlin.String;kotlin.Boolean){}[0]
     final suspend fun commit(kotlin/String): com.davils.kommit.core.ref/ObjectId // com.davils.kommit.testing/FixtureBuilder.commit|commit(kotlin.String){}[0]
+    final suspend fun conflict(kotlin/String, kotlin/String, kotlin/String, kotlin/String = ...): kotlin.collections/List<kotlin/String> // com.davils.kommit.testing/FixtureBuilder.conflict|conflict(kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
+    final suspend fun merge(kotlin/String): com.davils.kommit.core.ref/ObjectId // com.davils.kommit.testing/FixtureBuilder.merge|merge(kotlin.String){}[0]
+    final suspend fun remote(kotlin/String, kotlin/String) // com.davils.kommit.testing/FixtureBuilder.remote|remote(kotlin.String;kotlin.String){}[0]
+    final suspend fun stash(kotlin/String): com.davils.kommit.core.ref/ObjectId // com.davils.kommit.testing/FixtureBuilder.stash|stash(kotlin.String){}[0]
     final suspend fun tag(kotlin/String) // com.davils.kommit.testing/FixtureBuilder.tag|tag(kotlin.String){}[0]
 
     final object Companion { // com.davils.kommit.testing/FixtureBuilder.Companion|null[0]
         final const val MAIN // com.davils.kommit.testing/FixtureBuilder.Companion.MAIN|{}MAIN[0]
             final fun <get-MAIN>(): kotlin/String // com.davils.kommit.testing/FixtureBuilder.Companion.MAIN.<get-MAIN>|<get-MAIN>(){}[0]
+        final const val THEIRS // com.davils.kommit.testing/FixtureBuilder.Companion.THEIRS|{}THEIRS[0]
+            final fun <get-THEIRS>(): kotlin/String // com.davils.kommit.testing/FixtureBuilder.Companion.THEIRS.<get-THEIRS>|<get-THEIRS>(){}[0]
 
         final val SIGNATURE // com.davils.kommit.testing/FixtureBuilder.Companion.SIGNATURE|{}SIGNATURE[0]
             final fun <get-SIGNATURE>(): com.davils.kommit.core.history/Signature // com.davils.kommit.testing/FixtureBuilder.Companion.SIGNATURE.<get-SIGNATURE>|<get-SIGNATURE>(){}[0]
@@ -26,7 +34,7 @@ final class com.davils.kommit.testing/FixtureBuilder { // com.davils.kommit.test
 }
 
 final object com.davils.kommit.testing/TestGit { // com.davils.kommit.testing/TestGit|null[0]
-    final fun create(kotlinx.coroutines/CoroutineScope, kotlinx.coroutines/CoroutineDispatcher): com.davils.kommit.core/Git // com.davils.kommit.testing/TestGit.create|create(kotlinx.coroutines.CoroutineScope;kotlinx.coroutines.CoroutineDispatcher){}[0]
+    final fun create(kotlinx.coroutines/CoroutineScope, kotlinx.coroutines/CoroutineDispatcher, kotlin/Function1<com.davils.kommit.core/GitBuilder, kotlin/Unit> = ...): com.davils.kommit.core/Git // com.davils.kommit.testing/TestGit.create|create(kotlinx.coroutines.CoroutineScope;kotlinx.coroutines.CoroutineDispatcher;kotlin.Function1<com.davils.kommit.core.GitBuilder,kotlin.Unit>){}[0]
 }
 
 final suspend fun (com.davils.kommit.core/Git).com.davils.kommit.testing/fixture(kotlin/String, kotlin/Boolean = ..., kotlin.coroutines/SuspendFunction1<com.davils.kommit.testing/FixtureBuilder, kotlin/Unit> = ...): com.davils.kommit.core/Repository // com.davils.kommit.testing/fixture|fixture@com.davils.kommit.core.Git(kotlin.String;kotlin.Boolean;kotlin.coroutines.SuspendFunction1<com.davils.kommit.testing.FixtureBuilder,kotlin.Unit>){}[0]
