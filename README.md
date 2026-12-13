@@ -1,11 +1,12 @@
 # kommit
 
-kommit is the git library of Davils for Kotlin on the JVM. It opens, creates and clones repositories and reads and
-changes them with typed values and typed results: status, history, diffs, branches, tags, remotes, fetch, pull and
-push, the configuration of a repository and the stash. It runs the git installed on the machine through the
+kommit is the git library of Davils for Kotlin Multiplatform on the JVM and Kotlin/Native. It opens, creates and
+clones repositories and reads and changes them with typed values and typed results: status, history, diffs, branches,
+tags, remotes, fetch, pull and push, the configuration of a repository and the stash. It runs the git installed on the machine through the
 `ProcessLauncher` of [Knot](https://github.com/davils-com/knot), without a shell and bounded in time and output, so it
 behaves exactly like the git of the user: their configuration, credential helpers, SSH agent and hooks apply. It is
-built on [Kore](https://github.com/davils-com/kore) and published under the [Apache License 2.0](LICENSE).
+built on [Kore](https://github.com/davils-com/kore), logs through `kore-kheck` and is published under the
+[Apache License 2.0](LICENSE).
 
 | Module | Artifact | What it holds |
 |---|---|---|
@@ -13,7 +14,9 @@ built on [Kore](https://github.com/davils-com/kore) and published under the [Apa
 | `kommit-testing` | `com.davils:kommit-testing` | Test support: `TestGit` and `fixture { }`, real temporary repositories |
 | `kommit-bom` | `com.davils:kommit-bom` | One version for every module |
 
-kommit requires Kotlin 2.4 or newer, JDK 25 and git 2.38.0 or newer on the machine.
+Every module targets `jvm`, `linuxX64`, `macosArm64` and `mingwX64`, as `knot-process` does. There is no WebAssembly
+target, because a browser or a web worker cannot start processes. kommit requires Kotlin 2.4 or newer, on the JVM
+JDK 25, and git 2.38.0 or newer on the machine.
 
 ## Installation
 
@@ -83,8 +86,19 @@ val git = git(launcher) {
     networkTimeout = 5.minutes           // clone, fetch, pull and push
     outputLimit = 16 * 1024 * 1024       // bytes git may write per operation
     authorization = "Bearer $token"      // optional header for remotes over HTTP
+    logging { logger = engine.logger("app") }  // records through kore-kheck; Logger.None by default
 }
 ```
+
+### Logging
+
+kommit logs through the `Logger` of `kore-kheck`, which [kheck](https://github.com/davils-com/kheck) implements, and
+writes nothing until `logging { }` names a logger. Its child `git` records the check of the installed version (Info,
+or Error when git cannot be used), every command that completes (Debug) and every command that fails: at Warn when
+git times out, floods, cannot start, cannot be read, refuses the credentials or fails unexpectedly, and at Debug for
+the failures an application expects, such as `NotARepository` or `Rejected`. A record names the git subcommand, its
+exit code, how long it took and the kind of a failure as `error.type`. It never carries arguments, paths, URLs, the
+authorization, messages or what git writes. A logger that throws never changes an outcome.
 
 Git never asks for a password: credentials come from the credential helpers and the SSH agent of the user, or from
 `authorization`, which reaches git through its environment and never through its arguments.
@@ -92,8 +106,8 @@ Git never asks for a password: credentials come from the credential helpers and 
 ## Testing
 
 ```kotlin
-val git = TestGit.create(testScope)                          // ignores the global and system configuration of git
-val repository = git.fixture(tempdir().absolutePath) {
+val git = TestGit.create(testScope, Dispatchers.IO)          // ignores the global and system configuration of git
+val repository = git.fixture(temporaryDirectory) {
     file("README.md", "hello")
     commit("first")
     branch("feature")

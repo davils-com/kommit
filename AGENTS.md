@@ -2,9 +2,10 @@
 
 Binding rules for every agent and every person working in this repository. kommit is the git library of Davils: typed
 Kotlin access to repositories, status, history, diffs, branches, tags, remotes, fetch, pull, push, configuration and
-the stash, over the git installed on the machine, for Kotlin on the JVM, built on [Kore](https://github.com/davils-com/kore)
-and [Knot](https://github.com/davils-com/knot). It is published under the Apache License 2.0 and is built to the
-standard it is used for, with security first.
+the stash, over the git installed on the machine, for Kotlin on the JVM and on Kotlin/Native, built on
+[Kore](https://github.com/davils-com/kore) and [Knot](https://github.com/davils-com/knot), with structured logs through
+`kore-kheck`, the logging API of Kore that [kheck](https://github.com/davils-com/kheck) implements. It is published
+under the Apache License 2.0 and is built to the standard it is used for, with security first.
 
 ## Repository
 
@@ -13,7 +14,7 @@ standard it is used for, with security first.
 | `kommit-core` | `com.davils:kommit-core` | `git { }`, `Git`, `Repository` and its branches, tags, remotes and configuration, the value types, the results and failures, and the hand-written readers of the output of git |
 | `kommit-testing` | `com.davils:kommit-testing` | Test support: `TestGit`, a git apart from the configuration of the user, and `fixture { }`, real temporary repositories with files, commits, branches and tags; never on a production class path |
 | `kommit-bom` | `com.davils:kommit-bom` | The bill of materials |
-| `build-logic` | - | One convention plugin per Kreate concern; they hold nothing but `plugins { }` and `kreate { }` |
+| `build-logic` | - | One convention plugin per Kreate concern, composed by `kommit.host-library` for a library module, `kommit.bom` for the BOM and `kommit.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
 The root package of a module is `com.davils.kommit.<module without kommit->`, such as `com.davils.kommit.core`, and its
 Java module, named as `Automatic-Module-Name`, has the same name. kommit is new code, not a port. It runs git through
@@ -23,8 +24,14 @@ live in the `internal` package of `kommit-core`; nothing outside the module reac
 
 ## Targets
 
-Every module is a JVM library, as `knot-process` is. Git must be installed, at least version 2.38.0
-(`GitVersion.MINIMUM`); the first operation of a `Git` checks it once.
+Every library module is Kotlin Multiplatform with the targets `jvm`, `linuxX64`, `macosArm64` and `mingwX64`, as
+`knot-process` is. There is no `wasmJs` target, because a browser or a web worker has no child processes. Git must be
+installed, at least version 2.38.0 (`GitVersion.MINIMUM`); the first operation of a `Git` checks it once.
+
+- Code lives in `src/commonMain/kotlin`. kommit needs no platform code of its own: the platforms differ only in how
+  `knot-process` starts git. Should a difference appear, it lives in `src/jvmAndNativeMain/kotlin` or a leaf source
+  set behind an `internal expect fun`, as in Knot; kommit declares no `expect` or `actual` class.
+- Files are read and written through `kotlinx-io`, never `java.io` or `java.nio`, outside the JVM test source sets.
 
 ## Verify
 
@@ -33,13 +40,16 @@ Every module is a JVM library, as `knot-process` is. Git must be installed, at l
 ```
 
 Nothing is done until it is green: compilation with warnings as errors, Detekt with the Kreate rule set and
-`allRules` over main and test sources, the unit tests, the integration tests against the installed git, Kover at 97 %
-of lines, branches and instructions, the API and semver check, the license header and changelog checks, every Trivy
-scan, the standards audit and the assurance gate. `check` needs the network and git. The build runs on JDK 25.
+`allRules` over main and test sources, the unit tests on the JVM and on the native target of the host, the
+integration tests against the installed git on the JVM, Kover at 97 % of lines, branches and instructions, the API
+and semver check, the license header and changelog checks, every Trivy scan, the standards audit and the assurance
+gate. `check` needs the network and git. The build runs on JDK 25.
 
-While `knot-process` is not released, kommit builds against a local build of Knot: `./gradlew kreateLocalPublish
--Pkreate.local=false` in Knot, then every build here with `-Pkreate.local=true -Pkreate.local.only=knot`. Locks of
-configurations that resolve the local build are written once Knot is released.
+A change kommit needs from Kore or Knot is tried across the repositories without a release: `./gradlew
+kreateLocalPublish` in the producer, then an ordinary build here, which announces what it substitutes. Neither
+repository is edited; `kreateLocalClean` ends it and `./gradlew kreateLocalStatus` diagnoses the setup. Locks and
+the verification metadata are never written while local mode is on, and CI never sees a local build. The change is
+released there first, and kommit moves to that release.
 
 ## Code rules
 
@@ -57,6 +67,20 @@ The rules of Kore apply unchanged; the most important ones:
 - **No library prefix.** `Repository`, `Branch`, `RefName`; never `KommitRepository`.
 - **Nothing global**: no singletons with state, no threads or timers of kommit's own. Git runs in the scope and on the
   dispatcher of the launcher the application hands to `git`.
+- **Logging through kore-kheck only.** A `Git` logs to the `Logger` of `kore-kheck` set in `GitBuilder.logging { }`,
+  a `GitLogging` that defaults to `None`.
+  - `kore-kheck` is the one logging dependency of kommit. kommit never depends on `kheck-core` or `kheck-testing`,
+    not even in tests; tests use the `RecordingLogger` fixture.
+  - `GitLog` in `internal/log` is the only caller of the logger. It makes its child logger `git` once per `Git`.
+  - Every call goes through the inline `log` of `kore-kheck`, so a disabled level never builds a record, and runs
+    inside `LogWriter.write`, which contains every failure of the logger.
+  - Messages are constant sentences and never interpolated. Field keys come from `LogKeys.kt` and start with
+    `kommit.git.`, except `error.type` of OpenTelemetry. A record carries the git subcommand, which is always a
+    constant of kommit, exit codes, durations, versions, counts and the kind of a failure; never arguments, paths,
+    URLs, the authorization, messages, the environment or what git writes.
+  - A failure of the machine or of git itself is logged at Warn, a failure an application expects at Debug.
+  - A new observation gets its log record and a test of its level, logger and fields; `LoggingCostTest` keeps the
+    disabled path free of allocations.
 
 ## Git rules
 
@@ -81,24 +105,32 @@ The rules of Kore apply unchanged; the most important ones:
 
 - Kotest `FunSpec` only, Kotest assertions only, no mocking library; fakes come from `knot-testing`, such as its
   `ScriptedLauncher`, from `kommit-testing` or a `fixture`.
-- Tests live in `src/unitTest/kotlin` in the package of the code they test; the tests against the installed git live
-  in `src/integrationTest/kotlin` and build their repositories with `TestGit` and `fixture { }`. A `fixture` folder
-  holds at least two files.
+- Tests live in `src/commonUnitTest/kotlin`, which runs on every target, in the package of the code they test; a test
+  that needs the JVM lives in `src/jvmUnitTest/kotlin`. The tests against the installed git live in
+  `src/jvmIntegrationTest/kotlin` and build their repositories with `TestGit` and `fixture { }`. `src/test` is
+  rejected by the build. A `fixture` folder holds at least two files.
 - Every reader is tested with output it reads and output it refuses; injection tests with the hostile fragments of
   `kore-testing` for everything that shows input.
 
 ## Build
 
-- Every module applies exactly one plugin, `kommit.jvm-library` or `kommit.bom`, and declares nothing but its
-  description and its dependencies.
+- Every module applies exactly one plugin, `kommit.host-library` or `kommit.bom`, and declares nothing but its
+  description and its dependencies, through the configurations of the source sets such as `commonMainApi`.
 - Dependencies are declared in `gradle/libs.versions.toml`. JetBrains libraries and the Davils libraries Kore, Knot,
-  kollect and konfetti may be added when needed; every other dependency needs the approval of a maintainer.
+  kollect and konfetti may be added when needed, and `kore-kheck` is the one logging dependency; every other
+  dependency needs the approval of a maintainer. The comments of the catalog say what each entry is for, and an entry
+  read only through `findVersion` or `findLibrary` carries `#noinspection UnusedVersionCatalogEntry`.
 - After a dependency changes, refresh the locks and the verification metadata and review what changed:
 
   ```bash
   ./gradlew kreateResolveAndLockAll :build-logic:dependencies --write-locks --write-verification-metadata pgp,sha256 --export-keys --no-configuration-cache
   ```
 
+- Only `repo.davils.com` serves `com.davils` and its subgroups, through `exclusiveContent`. Nothing is ever resolved
+  from `mavenLocal()`; a local build installed by `kreateLocalPublish` comes only through the repository the Kreate
+  settings plugin declares, and only while local mode is on. `gradle/verification-metadata.xml` trusts `com.davils`
+  artifacts only by the signature of the Davils release key; the one exception is the exact trust rule of Kreate for
+  `-local-SNAPSHOT` builds, which the pipeline removes before every CI build.
 - An `ignore` rule of the assurance gate has a reason, the exact module and an expiry no more than six months ahead.
 
 ## Kore internals
@@ -115,7 +147,7 @@ The `api/*.api` dumps are the contract. A deliberate change is recorded with `./
 
 The version lives in `gradle.properties`. Every build without a release tag is a `-SNAPSHOT`; a release is a tag
 without a `v` on a commit of `main`, published to `https://repo.davils.com`, never to Maven Central. A release of
-kommit needs a released `knot-process`.
+kommit needs released versions of Kreate, Kore and Knot.
 
 ## Git
 

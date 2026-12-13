@@ -8,8 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## 1.0.0 - 2026-12-11
 
 The first version of kommit: the git library of Davils as an open source library under the Apache License 2.0, for
-Kotlin on the JVM, built with Kreate 5.7.1 and Gradle 9.9.3 on Kore 3.2.0 and Knot 3.1.0 and published to
-`https://repo.davils.com`. It runs the git installed on the machine, 2.38.0 or newer, through `knot-process`.
+Kotlin Multiplatform on `jvm`, `linuxX64`, `macosArm64` and `mingwX64`, built with Kotlin 2.5.0, Kreate 5.10.1 and
+Gradle 9.9.4 on Kore 3.4.1 and Knot 4.0.0 and published to `https://repo.davils.com`. It runs the git installed on
+the machine, 2.38.0 or newer, through `knot-process`, and logs through `kore-kheck`.
 
 ### Added
 
@@ -19,7 +20,9 @@ Kotlin on the JVM, built with Kreate 5.7.1 and Gradle 9.9.3 on Kore 3.2.0 and Kn
   `ObjectId`, `RefName`, `RemoteName`, `Revision`, `RemoteUrl`, `ConfigKey` and `Signature` checked by hand-written
   scanners; every result as an `Outcome` of Kore with a `GitFailure`; `GitLimits`. Git runs without a shell, with a
   hardened environment, the `ext` transport forbidden, `core.fsmonitor` off and the authorization outside its
-  arguments.
+  arguments. `GitBuilder.logging { }` with `GitLogging` and `GitLoggingBuilder` writes structured records of the
+  version check and of every command to a `Logger` of `kore-kheck`, without arguments, paths, URLs, the
+  authorization or the output of git.
 - **`kommit-testing`**: `TestGit`, a git apart from the global and system configuration, and `fixture { }`, real
-  temporary repositories with files, commits, branches and tags.
+  temporary repositories with files, commits, branches and tags; `FixtureBuilder.file` returns a `kotlinx.io` path.
 - **`kommit-bom`**: the bill of materials.
