@@ -28,6 +28,7 @@ import com.davils.kore.core.text.SafeText
  * @property previousPath the path the file had before it was renamed or copied, or `null`.
  * @property staged how the file in the index differs from the last commit.
  * @property unstaged how the file in the working tree differs from the index.
+ * @property conflict how the sides of a merge disagree about the file, or `null` when it is not in conflict.
  * @since 1.0.0
  */
 public class StatusEntry internal constructor(
@@ -35,9 +36,10 @@ public class StatusEntry internal constructor(
     public val previousPath: String?,
     public val staged: FileState,
     public val unstaged: FileState,
+    public val conflict: ConflictKind? = null,
 ) {
     private val fields: List<Any?>
-        get() = listOf(path, previousPath, staged, unstaged)
+        get() = listOf(path, previousPath, staged, unstaged, conflict)
 
     /**
      * Compares every value.
@@ -62,5 +64,8 @@ public class StatusEntry internal constructor(
      * @return the value.
      * @since 1.0.0
      */
-    override fun toString(): String = "StatusEntry(${SafeText.quoted(path)}, staged=$staged, unstaged=$unstaged)"
+    override fun toString(): String {
+        val shownConflict = conflict?.let { kind -> ", conflict=$kind" }.orEmpty()
+        return "StatusEntry(${SafeText.quoted(path)}, staged=$staged, unstaged=$unstaged$shownConflict)"
+    }
 }

@@ -6,6 +6,109 @@
 // - Show declarations: true
 
 // Library unique name: <com.davils:kommit-core>
+final enum class com.davils.kommit.core.diff/ChangeKind : kotlin/Enum<com.davils.kommit.core.diff/ChangeKind> { // com.davils.kommit.core.diff/ChangeKind|null[0]
+    enum entry Added // com.davils.kommit.core.diff/ChangeKind.Added|null[0]
+    enum entry Copied // com.davils.kommit.core.diff/ChangeKind.Copied|null[0]
+    enum entry Deleted // com.davils.kommit.core.diff/ChangeKind.Deleted|null[0]
+    enum entry Modified // com.davils.kommit.core.diff/ChangeKind.Modified|null[0]
+    enum entry Renamed // com.davils.kommit.core.diff/ChangeKind.Renamed|null[0]
+    enum entry TypeChanged // com.davils.kommit.core.diff/ChangeKind.TypeChanged|null[0]
+    enum entry Unmerged // com.davils.kommit.core.diff/ChangeKind.Unmerged|null[0]
+
+    final val entries // com.davils.kommit.core.diff/ChangeKind.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kommit.core.diff/ChangeKind> // com.davils.kommit.core.diff/ChangeKind.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kommit.core.diff/ChangeKind // com.davils.kommit.core.diff/ChangeKind.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kommit.core.diff/ChangeKind> // com.davils.kommit.core.diff/ChangeKind.values|values#static(){}[0]
+}
+
+final enum class com.davils.kommit.core.diff/DiffLineKind : kotlin/Enum<com.davils.kommit.core.diff/DiffLineKind> { // com.davils.kommit.core.diff/DiffLineKind|null[0]
+    enum entry Added // com.davils.kommit.core.diff/DiffLineKind.Added|null[0]
+    enum entry Context // com.davils.kommit.core.diff/DiffLineKind.Context|null[0]
+    enum entry Removed // com.davils.kommit.core.diff/DiffLineKind.Removed|null[0]
+
+    final val entries // com.davils.kommit.core.diff/DiffLineKind.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kommit.core.diff/DiffLineKind> // com.davils.kommit.core.diff/DiffLineKind.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kommit.core.diff/DiffLineKind // com.davils.kommit.core.diff/DiffLineKind.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kommit.core.diff/DiffLineKind> // com.davils.kommit.core.diff/DiffLineKind.values|values#static(){}[0]
+}
+
+final enum class com.davils.kommit.core.diff/FileMode : kotlin/Enum<com.davils.kommit.core.diff/FileMode> { // com.davils.kommit.core.diff/FileMode|null[0]
+    enum entry Executable // com.davils.kommit.core.diff/FileMode.Executable|null[0]
+    enum entry Regular // com.davils.kommit.core.diff/FileMode.Regular|null[0]
+    enum entry Submodule // com.davils.kommit.core.diff/FileMode.Submodule|null[0]
+    enum entry Symlink // com.davils.kommit.core.diff/FileMode.Symlink|null[0]
+
+    final val entries // com.davils.kommit.core.diff/FileMode.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kommit.core.diff/FileMode> // com.davils.kommit.core.diff/FileMode.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kommit.core.diff/FileMode // com.davils.kommit.core.diff/FileMode.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kommit.core.diff/FileMode> // com.davils.kommit.core.diff/FileMode.values|values#static(){}[0]
+}
+
+final enum class com.davils.kommit.core.diff/Whitespace : kotlin/Enum<com.davils.kommit.core.diff/Whitespace> { // com.davils.kommit.core.diff/Whitespace|null[0]
+    enum entry Exact // com.davils.kommit.core.diff/Whitespace.Exact|null[0]
+    enum entry IgnoreAll // com.davils.kommit.core.diff/Whitespace.IgnoreAll|null[0]
+    enum entry IgnoreAtEndOfLine // com.davils.kommit.core.diff/Whitespace.IgnoreAtEndOfLine|null[0]
+    enum entry IgnoreChange // com.davils.kommit.core.diff/Whitespace.IgnoreChange|null[0]
+
+    final val entries // com.davils.kommit.core.diff/Whitespace.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kommit.core.diff/Whitespace> // com.davils.kommit.core.diff/Whitespace.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kommit.core.diff/Whitespace // com.davils.kommit.core.diff/Whitespace.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kommit.core.diff/Whitespace> // com.davils.kommit.core.diff/Whitespace.values|values#static(){}[0]
+}
+
+final enum class com.davils.kommit.core.merge/MergeMode : kotlin/Enum<com.davils.kommit.core.merge/MergeMode> { // com.davils.kommit.core.merge/MergeMode|null[0]
+    enum entry FastForward // com.davils.kommit.core.merge/MergeMode.FastForward|null[0]
+    enum entry FastForwardOnly // com.davils.kommit.core.merge/MergeMode.FastForwardOnly|null[0]
+    enum entry NoFastForward // com.davils.kommit.core.merge/MergeMode.NoFastForward|null[0]
+
+    final val entries // com.davils.kommit.core.merge/MergeMode.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kommit.core.merge/MergeMode> // com.davils.kommit.core.merge/MergeMode.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kommit.core.merge/MergeMode // com.davils.kommit.core.merge/MergeMode.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kommit.core.merge/MergeMode> // com.davils.kommit.core.merge/MergeMode.values|values#static(){}[0]
+}
+
+final enum class com.davils.kommit.core.merge/RepositoryOperation : kotlin/Enum<com.davils.kommit.core.merge/RepositoryOperation> { // com.davils.kommit.core.merge/RepositoryOperation|null[0]
+    enum entry CherryPicking // com.davils.kommit.core.merge/RepositoryOperation.CherryPicking|null[0]
+    enum entry Merging // com.davils.kommit.core.merge/RepositoryOperation.Merging|null[0]
+    enum entry Rebasing // com.davils.kommit.core.merge/RepositoryOperation.Rebasing|null[0]
+    enum entry Reverting // com.davils.kommit.core.merge/RepositoryOperation.Reverting|null[0]
+
+    final val entries // com.davils.kommit.core.merge/RepositoryOperation.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kommit.core.merge/RepositoryOperation> // com.davils.kommit.core.merge/RepositoryOperation.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kommit.core.merge/RepositoryOperation // com.davils.kommit.core.merge/RepositoryOperation.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kommit.core.merge/RepositoryOperation> // com.davils.kommit.core.merge/RepositoryOperation.values|values#static(){}[0]
+}
+
+final enum class com.davils.kommit.core.ref/TagFetch : kotlin/Enum<com.davils.kommit.core.ref/TagFetch> { // com.davils.kommit.core.ref/TagFetch|null[0]
+    enum entry All // com.davils.kommit.core.ref/TagFetch.All|null[0]
+    enum entry Following // com.davils.kommit.core.ref/TagFetch.Following|null[0]
+    enum entry None // com.davils.kommit.core.ref/TagFetch.None|null[0]
+
+    final val entries // com.davils.kommit.core.ref/TagFetch.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kommit.core.ref/TagFetch> // com.davils.kommit.core.ref/TagFetch.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kommit.core.ref/TagFetch // com.davils.kommit.core.ref/TagFetch.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kommit.core.ref/TagFetch> // com.davils.kommit.core.ref/TagFetch.values|values#static(){}[0]
+}
+
+final enum class com.davils.kommit.core.ref/TagPush : kotlin/Enum<com.davils.kommit.core.ref/TagPush> { // com.davils.kommit.core.ref/TagPush|null[0]
+    enum entry All // com.davils.kommit.core.ref/TagPush.All|null[0]
+    enum entry Annotated // com.davils.kommit.core.ref/TagPush.Annotated|null[0]
+    enum entry None // com.davils.kommit.core.ref/TagPush.None|null[0]
+
+    final val entries // com.davils.kommit.core.ref/TagPush.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kommit.core.ref/TagPush> // com.davils.kommit.core.ref/TagPush.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kommit.core.ref/TagPush // com.davils.kommit.core.ref/TagPush.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kommit.core.ref/TagPush> // com.davils.kommit.core.ref/TagPush.values|values#static(){}[0]
+}
+
 final enum class com.davils.kommit.core.ref/UpdateStatus : kotlin/Enum<com.davils.kommit.core.ref/UpdateStatus> { // com.davils.kommit.core.ref/UpdateStatus|null[0]
     enum entry Created // com.davils.kommit.core.ref/UpdateStatus.Created|null[0]
     enum entry Deleted // com.davils.kommit.core.ref/UpdateStatus.Deleted|null[0]
@@ -19,6 +122,24 @@ final enum class com.davils.kommit.core.ref/UpdateStatus : kotlin/Enum<com.davil
 
     final fun valueOf(kotlin/String): com.davils.kommit.core.ref/UpdateStatus // com.davils.kommit.core.ref/UpdateStatus.valueOf|valueOf#static(kotlin.String){}[0]
     final fun values(): kotlin/Array<com.davils.kommit.core.ref/UpdateStatus> // com.davils.kommit.core.ref/UpdateStatus.values|values#static(){}[0]
+}
+
+final enum class com.davils.kommit.core.status/ConflictKind : kotlin/Enum<com.davils.kommit.core.status/ConflictKind> { // com.davils.kommit.core.status/ConflictKind|null[0]
+    enum entry AddedByThem // com.davils.kommit.core.status/ConflictKind.AddedByThem|null[0]
+    enum entry AddedByUs // com.davils.kommit.core.status/ConflictKind.AddedByUs|null[0]
+    enum entry BothAdded // com.davils.kommit.core.status/ConflictKind.BothAdded|null[0]
+    enum entry BothDeleted // com.davils.kommit.core.status/ConflictKind.BothDeleted|null[0]
+    enum entry BothModified // com.davils.kommit.core.status/ConflictKind.BothModified|null[0]
+    enum entry DeletedByThem // com.davils.kommit.core.status/ConflictKind.DeletedByThem|null[0]
+    enum entry DeletedByUs // com.davils.kommit.core.status/ConflictKind.DeletedByUs|null[0]
+
+    final val code // com.davils.kommit.core.status/ConflictKind.code|{}code[0]
+        final fun <get-code>(): kotlin/String // com.davils.kommit.core.status/ConflictKind.code.<get-code>|<get-code>(){}[0]
+    final val entries // com.davils.kommit.core.status/ConflictKind.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kommit.core.status/ConflictKind> // com.davils.kommit.core.status/ConflictKind.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kommit.core.status/ConflictKind // com.davils.kommit.core.status/ConflictKind.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kommit.core.status/ConflictKind> // com.davils.kommit.core.status/ConflictKind.values|values#static(){}[0]
 }
 
 final enum class com.davils.kommit.core.status/FileState : kotlin/Enum<com.davils.kommit.core.status/FileState> { // com.davils.kommit.core.status/FileState|null[0]
@@ -39,6 +160,58 @@ final enum class com.davils.kommit.core.status/FileState : kotlin/Enum<com.davil
     final fun values(): kotlin/Array<com.davils.kommit.core.status/FileState> // com.davils.kommit.core.status/FileState.values|values#static(){}[0]
 }
 
+final enum class com.davils.kommit.core.submodule/SubmoduleState : kotlin/Enum<com.davils.kommit.core.submodule/SubmoduleState> { // com.davils.kommit.core.submodule/SubmoduleState|null[0]
+    enum entry Conflicted // com.davils.kommit.core.submodule/SubmoduleState.Conflicted|null[0]
+    enum entry Current // com.davils.kommit.core.submodule/SubmoduleState.Current|null[0]
+    enum entry Modified // com.davils.kommit.core.submodule/SubmoduleState.Modified|null[0]
+    enum entry Uninitialized // com.davils.kommit.core.submodule/SubmoduleState.Uninitialized|null[0]
+
+    final val entries // com.davils.kommit.core.submodule/SubmoduleState.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kommit.core.submodule/SubmoduleState> // com.davils.kommit.core.submodule/SubmoduleState.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kommit.core.submodule/SubmoduleState // com.davils.kommit.core.submodule/SubmoduleState.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kommit.core.submodule/SubmoduleState> // com.davils.kommit.core.submodule/SubmoduleState.values|values#static(){}[0]
+}
+
+final enum class com.davils.kommit.core.transfer/CloneFilter : kotlin/Enum<com.davils.kommit.core.transfer/CloneFilter> { // com.davils.kommit.core.transfer/CloneFilter|null[0]
+    enum entry Blobless // com.davils.kommit.core.transfer/CloneFilter.Blobless|null[0]
+    enum entry Treeless // com.davils.kommit.core.transfer/CloneFilter.Treeless|null[0]
+
+    final val entries // com.davils.kommit.core.transfer/CloneFilter.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kommit.core.transfer/CloneFilter> // com.davils.kommit.core.transfer/CloneFilter.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kommit.core.transfer/CloneFilter // com.davils.kommit.core.transfer/CloneFilter.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kommit.core.transfer/CloneFilter> // com.davils.kommit.core.transfer/CloneFilter.values|values#static(){}[0]
+}
+
+final enum class com.davils.kommit.core.transfer/TransferPhase : kotlin/Enum<com.davils.kommit.core.transfer/TransferPhase> { // com.davils.kommit.core.transfer/TransferPhase|null[0]
+    enum entry Compressing // com.davils.kommit.core.transfer/TransferPhase.Compressing|null[0]
+    enum entry Counting // com.davils.kommit.core.transfer/TransferPhase.Counting|null[0]
+    enum entry Enumerating // com.davils.kommit.core.transfer/TransferPhase.Enumerating|null[0]
+    enum entry Receiving // com.davils.kommit.core.transfer/TransferPhase.Receiving|null[0]
+    enum entry Resolving // com.davils.kommit.core.transfer/TransferPhase.Resolving|null[0]
+    enum entry Unpacking // com.davils.kommit.core.transfer/TransferPhase.Unpacking|null[0]
+    enum entry Updating // com.davils.kommit.core.transfer/TransferPhase.Updating|null[0]
+    enum entry Writing // com.davils.kommit.core.transfer/TransferPhase.Writing|null[0]
+
+    final val entries // com.davils.kommit.core.transfer/TransferPhase.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kommit.core.transfer/TransferPhase> // com.davils.kommit.core.transfer/TransferPhase.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kommit.core.transfer/TransferPhase // com.davils.kommit.core.transfer/TransferPhase.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kommit.core.transfer/TransferPhase> // com.davils.kommit.core.transfer/TransferPhase.values|values#static(){}[0]
+}
+
+final enum class com.davils.kommit.core/Hooks : kotlin/Enum<com.davils.kommit.core/Hooks> { // com.davils.kommit.core/Hooks|null[0]
+    enum entry Disabled // com.davils.kommit.core/Hooks.Disabled|null[0]
+    enum entry Enabled // com.davils.kommit.core/Hooks.Enabled|null[0]
+
+    final val entries // com.davils.kommit.core/Hooks.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kommit.core/Hooks> // com.davils.kommit.core/Hooks.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kommit.core/Hooks // com.davils.kommit.core/Hooks.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kommit.core/Hooks> // com.davils.kommit.core/Hooks.values|values#static(){}[0]
+}
+
 final enum class com.davils.kommit.core/PullStrategy : kotlin/Enum<com.davils.kommit.core/PullStrategy> { // com.davils.kommit.core/PullStrategy|null[0]
     enum entry FastForwardOnly // com.davils.kommit.core/PullStrategy.FastForwardOnly|null[0]
     enum entry Merge // com.davils.kommit.core/PullStrategy.Merge|null[0]
@@ -49,6 +222,87 @@ final enum class com.davils.kommit.core/PullStrategy : kotlin/Enum<com.davils.ko
 
     final fun valueOf(kotlin/String): com.davils.kommit.core/PullStrategy // com.davils.kommit.core/PullStrategy.valueOf|valueOf#static(kotlin.String){}[0]
     final fun values(): kotlin/Array<com.davils.kommit.core/PullStrategy> // com.davils.kommit.core/PullStrategy.values|values#static(){}[0]
+}
+
+final enum class com.davils.kommit.core/ResetMode : kotlin/Enum<com.davils.kommit.core/ResetMode> { // com.davils.kommit.core/ResetMode|null[0]
+    enum entry Hard // com.davils.kommit.core/ResetMode.Hard|null[0]
+    enum entry Keep // com.davils.kommit.core/ResetMode.Keep|null[0]
+    enum entry Mixed // com.davils.kommit.core/ResetMode.Mixed|null[0]
+    enum entry Soft // com.davils.kommit.core/ResetMode.Soft|null[0]
+
+    final val entries // com.davils.kommit.core/ResetMode.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kommit.core/ResetMode> // com.davils.kommit.core/ResetMode.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kommit.core/ResetMode // com.davils.kommit.core/ResetMode.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kommit.core/ResetMode> // com.davils.kommit.core/ResetMode.values|values#static(){}[0]
+}
+
+final enum class com.davils.kommit.core/Signing : kotlin/Enum<com.davils.kommit.core/Signing> { // com.davils.kommit.core/Signing|null[0]
+    enum entry Disabled // com.davils.kommit.core/Signing.Disabled|null[0]
+    enum entry User // com.davils.kommit.core/Signing.User|null[0]
+
+    final val entries // com.davils.kommit.core/Signing.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kommit.core/Signing> // com.davils.kommit.core/Signing.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kommit.core/Signing // com.davils.kommit.core/Signing.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kommit.core/Signing> // com.davils.kommit.core/Signing.values|values#static(){}[0]
+}
+
+final enum class com.davils.kommit.core/Transport : kotlin/Enum<com.davils.kommit.core/Transport> { // com.davils.kommit.core/Transport|null[0]
+    enum entry File // com.davils.kommit.core/Transport.File|null[0]
+    enum entry Git // com.davils.kommit.core/Transport.Git|null[0]
+    enum entry Http // com.davils.kommit.core/Transport.Http|null[0]
+    enum entry Https // com.davils.kommit.core/Transport.Https|null[0]
+    enum entry Ssh // com.davils.kommit.core/Transport.Ssh|null[0]
+
+    final val entries // com.davils.kommit.core/Transport.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kommit.core/Transport> // com.davils.kommit.core/Transport.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val protocol // com.davils.kommit.core/Transport.protocol|{}protocol[0]
+        final fun <get-protocol>(): kotlin/String // com.davils.kommit.core/Transport.protocol.<get-protocol>|<get-protocol>(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kommit.core/Transport // com.davils.kommit.core/Transport.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kommit.core/Transport> // com.davils.kommit.core/Transport.values|values#static(){}[0]
+}
+
+sealed interface com.davils.kommit.core.merge/MergeResult { // com.davils.kommit.core.merge/MergeResult|null[0]
+    final class Conflicted : com.davils.kommit.core.merge/MergeResult { // com.davils.kommit.core.merge/MergeResult.Conflicted|null[0]
+        final val paths // com.davils.kommit.core.merge/MergeResult.Conflicted.paths|{}paths[0]
+            final fun <get-paths>(): kotlin.collections/List<kotlin/String> // com.davils.kommit.core.merge/MergeResult.Conflicted.paths.<get-paths>|<get-paths>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.merge/MergeResult.Conflicted.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.kommit.core.merge/MergeResult.Conflicted.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.kommit.core.merge/MergeResult.Conflicted.toString|toString(){}[0]
+    }
+
+    final class FastForwarded : com.davils.kommit.core.merge/MergeResult { // com.davils.kommit.core.merge/MergeResult.FastForwarded|null[0]
+        final val head // com.davils.kommit.core.merge/MergeResult.FastForwarded.head|{}head[0]
+            final fun <get-head>(): com.davils.kommit.core.ref/ObjectId // com.davils.kommit.core.merge/MergeResult.FastForwarded.head.<get-head>|<get-head>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.merge/MergeResult.FastForwarded.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.kommit.core.merge/MergeResult.FastForwarded.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.kommit.core.merge/MergeResult.FastForwarded.toString|toString(){}[0]
+    }
+
+    final class Merged : com.davils.kommit.core.merge/MergeResult { // com.davils.kommit.core.merge/MergeResult.Merged|null[0]
+        final val head // com.davils.kommit.core.merge/MergeResult.Merged.head|{}head[0]
+            final fun <get-head>(): com.davils.kommit.core.ref/ObjectId // com.davils.kommit.core.merge/MergeResult.Merged.head.<get-head>|<get-head>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.merge/MergeResult.Merged.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.kommit.core.merge/MergeResult.Merged.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.kommit.core.merge/MergeResult.Merged.toString|toString(){}[0]
+    }
+
+    final object Applied : com.davils.kommit.core.merge/MergeResult { // com.davils.kommit.core.merge/MergeResult.Applied|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.merge/MergeResult.Applied.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.kommit.core.merge/MergeResult.Applied.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.kommit.core.merge/MergeResult.Applied.toString|toString(){}[0]
+    }
+
+    final object UpToDate : com.davils.kommit.core.merge/MergeResult { // com.davils.kommit.core.merge/MergeResult.UpToDate|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.merge/MergeResult.UpToDate.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.kommit.core.merge/MergeResult.UpToDate.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.kommit.core.merge/MergeResult.UpToDate.toString|toString(){}[0]
+    }
 }
 
 sealed interface com.davils.kommit.core/GitFailure { // com.davils.kommit.core/GitFailure|null[0]
@@ -126,6 +380,12 @@ sealed interface com.davils.kommit.core/GitFailure { // com.davils.kommit.core/G
         final fun toString(): kotlin/String // com.davils.kommit.core/GitFailure.UnsupportedVersion.toString|toString(){}[0]
     }
 
+    final object NoOperationInProgress : com.davils.kommit.core/GitFailure { // com.davils.kommit.core/GitFailure.NoOperationInProgress|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core/GitFailure.NoOperationInProgress.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.kommit.core/GitFailure.NoOperationInProgress.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.kommit.core/GitFailure.NoOperationInProgress.toString|toString(){}[0]
+    }
+
     final object NotARepository : com.davils.kommit.core/GitFailure { // com.davils.kommit.core/GitFailure.NotARepository|null[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core/GitFailure.NotARepository.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // com.davils.kommit.core/GitFailure.NotARepository.hashCode|hashCode(){}[0]
@@ -155,6 +415,150 @@ sealed interface com.davils.kommit.core/GitFailure { // com.davils.kommit.core/G
         final fun hashCode(): kotlin/Int // com.davils.kommit.core/GitFailure.Unreadable.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // com.davils.kommit.core/GitFailure.Unreadable.toString|toString(){}[0]
     }
+}
+
+final class com.davils.kommit.core.diff/DiffLine { // com.davils.kommit.core.diff/DiffLine|null[0]
+    final val hasNewline // com.davils.kommit.core.diff/DiffLine.hasNewline|{}hasNewline[0]
+        final fun <get-hasNewline>(): kotlin/Boolean // com.davils.kommit.core.diff/DiffLine.hasNewline.<get-hasNewline>|<get-hasNewline>(){}[0]
+    final val kind // com.davils.kommit.core.diff/DiffLine.kind|{}kind[0]
+        final fun <get-kind>(): com.davils.kommit.core.diff/DiffLineKind // com.davils.kommit.core.diff/DiffLine.kind.<get-kind>|<get-kind>(){}[0]
+    final val text // com.davils.kommit.core.diff/DiffLine.text|{}text[0]
+        final fun <get-text>(): kotlin/String // com.davils.kommit.core.diff/DiffLine.text.<get-text>|<get-text>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.diff/DiffLine.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kommit.core.diff/DiffLine.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.diff/DiffLine.toString|toString(){}[0]
+}
+
+final class com.davils.kommit.core.diff/DiffOptions : com.davils.kore.core.validation/Validatable { // com.davils.kommit.core.diff/DiffOptions|null[0]
+    final val contextLines // com.davils.kommit.core.diff/DiffOptions.contextLines|{}contextLines[0]
+        final fun <get-contextLines>(): kotlin/Int // com.davils.kommit.core.diff/DiffOptions.contextLines.<get-contextLines>|<get-contextLines>(){}[0]
+    final val from // com.davils.kommit.core.diff/DiffOptions.from|{}from[0]
+        final fun <get-from>(): com.davils.kommit.core.ref/Revision? // com.davils.kommit.core.diff/DiffOptions.from.<get-from>|<get-from>(){}[0]
+    final val isDetectingRenames // com.davils.kommit.core.diff/DiffOptions.isDetectingRenames|{}isDetectingRenames[0]
+        final fun <get-isDetectingRenames>(): kotlin/Boolean // com.davils.kommit.core.diff/DiffOptions.isDetectingRenames.<get-isDetectingRenames>|<get-isDetectingRenames>(){}[0]
+    final val isStaged // com.davils.kommit.core.diff/DiffOptions.isStaged|{}isStaged[0]
+        final fun <get-isStaged>(): kotlin/Boolean // com.davils.kommit.core.diff/DiffOptions.isStaged.<get-isStaged>|<get-isStaged>(){}[0]
+    final val paths // com.davils.kommit.core.diff/DiffOptions.paths|{}paths[0]
+        final fun <get-paths>(): kotlin.collections/List<kotlin/String> // com.davils.kommit.core.diff/DiffOptions.paths.<get-paths>|<get-paths>(){}[0]
+    final val to // com.davils.kommit.core.diff/DiffOptions.to|{}to[0]
+        final fun <get-to>(): com.davils.kommit.core.ref/Revision? // com.davils.kommit.core.diff/DiffOptions.to.<get-to>|<get-to>(){}[0]
+    final val whitespace // com.davils.kommit.core.diff/DiffOptions.whitespace|{}whitespace[0]
+        final fun <get-whitespace>(): com.davils.kommit.core.diff/Whitespace // com.davils.kommit.core.diff/DiffOptions.whitespace.<get-whitespace>|<get-whitespace>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kommit.core.diff/DiffOptions.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.diff/DiffOptions.toString|toString(){}[0]
+}
+
+final class com.davils.kommit.core.diff/DiffOptionsBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.kommit.core.diff/DiffOptions> { // com.davils.kommit.core.diff/DiffOptionsBuilder|null[0]
+    final var contextLines // com.davils.kommit.core.diff/DiffOptionsBuilder.contextLines|{}contextLines[0]
+        final fun <get-contextLines>(): kotlin/Int // com.davils.kommit.core.diff/DiffOptionsBuilder.contextLines.<get-contextLines>|<get-contextLines>(){}[0]
+        final fun <set-contextLines>(kotlin/Int) // com.davils.kommit.core.diff/DiffOptionsBuilder.contextLines.<set-contextLines>|<set-contextLines>(kotlin.Int){}[0]
+    final var from // com.davils.kommit.core.diff/DiffOptionsBuilder.from|{}from[0]
+        final fun <get-from>(): com.davils.kommit.core.ref/Revision? // com.davils.kommit.core.diff/DiffOptionsBuilder.from.<get-from>|<get-from>(){}[0]
+        final fun <set-from>(com.davils.kommit.core.ref/Revision?) // com.davils.kommit.core.diff/DiffOptionsBuilder.from.<set-from>|<set-from>(com.davils.kommit.core.ref.Revision?){}[0]
+    final var isDetectingRenames // com.davils.kommit.core.diff/DiffOptionsBuilder.isDetectingRenames|{}isDetectingRenames[0]
+        final fun <get-isDetectingRenames>(): kotlin/Boolean // com.davils.kommit.core.diff/DiffOptionsBuilder.isDetectingRenames.<get-isDetectingRenames>|<get-isDetectingRenames>(){}[0]
+        final fun <set-isDetectingRenames>(kotlin/Boolean) // com.davils.kommit.core.diff/DiffOptionsBuilder.isDetectingRenames.<set-isDetectingRenames>|<set-isDetectingRenames>(kotlin.Boolean){}[0]
+    final var isStaged // com.davils.kommit.core.diff/DiffOptionsBuilder.isStaged|{}isStaged[0]
+        final fun <get-isStaged>(): kotlin/Boolean // com.davils.kommit.core.diff/DiffOptionsBuilder.isStaged.<get-isStaged>|<get-isStaged>(){}[0]
+        final fun <set-isStaged>(kotlin/Boolean) // com.davils.kommit.core.diff/DiffOptionsBuilder.isStaged.<set-isStaged>|<set-isStaged>(kotlin.Boolean){}[0]
+    final var paths // com.davils.kommit.core.diff/DiffOptionsBuilder.paths|{}paths[0]
+        final fun <get-paths>(): kotlin.collections/List<kotlin/String> // com.davils.kommit.core.diff/DiffOptionsBuilder.paths.<get-paths>|<get-paths>(){}[0]
+        final fun <set-paths>(kotlin.collections/List<kotlin/String>) // com.davils.kommit.core.diff/DiffOptionsBuilder.paths.<set-paths>|<set-paths>(kotlin.collections.List<kotlin.String>){}[0]
+    final var to // com.davils.kommit.core.diff/DiffOptionsBuilder.to|{}to[0]
+        final fun <get-to>(): com.davils.kommit.core.ref/Revision? // com.davils.kommit.core.diff/DiffOptionsBuilder.to.<get-to>|<get-to>(){}[0]
+        final fun <set-to>(com.davils.kommit.core.ref/Revision?) // com.davils.kommit.core.diff/DiffOptionsBuilder.to.<set-to>|<set-to>(com.davils.kommit.core.ref.Revision?){}[0]
+    final var whitespace // com.davils.kommit.core.diff/DiffOptionsBuilder.whitespace|{}whitespace[0]
+        final fun <get-whitespace>(): com.davils.kommit.core.diff/Whitespace // com.davils.kommit.core.diff/DiffOptionsBuilder.whitespace.<get-whitespace>|<get-whitespace>(){}[0]
+        final fun <set-whitespace>(com.davils.kommit.core.diff/Whitespace) // com.davils.kommit.core.diff/DiffOptionsBuilder.whitespace.<set-whitespace>|<set-whitespace>(com.davils.kommit.core.diff.Whitespace){}[0]
+
+    final fun toString(): kotlin/String // com.davils.kommit.core.diff/DiffOptionsBuilder.toString|toString(){}[0]
+}
+
+final class com.davils.kommit.core.diff/FilePatch { // com.davils.kommit.core.diff/FilePatch|null[0]
+    final val hunks // com.davils.kommit.core.diff/FilePatch.hunks|{}hunks[0]
+        final fun <get-hunks>(): kotlin.collections/List<com.davils.kommit.core.diff/Hunk> // com.davils.kommit.core.diff/FilePatch.hunks.<get-hunks>|<get-hunks>(){}[0]
+    final val isBinary // com.davils.kommit.core.diff/FilePatch.isBinary|{}isBinary[0]
+        final fun <get-isBinary>(): kotlin/Boolean // com.davils.kommit.core.diff/FilePatch.isBinary.<get-isBinary>|<get-isBinary>(){}[0]
+    final val kind // com.davils.kommit.core.diff/FilePatch.kind|{}kind[0]
+        final fun <get-kind>(): com.davils.kommit.core.diff/ChangeKind // com.davils.kommit.core.diff/FilePatch.kind.<get-kind>|<get-kind>(){}[0]
+    final val newId // com.davils.kommit.core.diff/FilePatch.newId|{}newId[0]
+        final fun <get-newId>(): com.davils.kommit.core.ref/ObjectId? // com.davils.kommit.core.diff/FilePatch.newId.<get-newId>|<get-newId>(){}[0]
+    final val newMode // com.davils.kommit.core.diff/FilePatch.newMode|{}newMode[0]
+        final fun <get-newMode>(): com.davils.kommit.core.diff/FileMode? // com.davils.kommit.core.diff/FilePatch.newMode.<get-newMode>|<get-newMode>(){}[0]
+    final val oldId // com.davils.kommit.core.diff/FilePatch.oldId|{}oldId[0]
+        final fun <get-oldId>(): com.davils.kommit.core.ref/ObjectId? // com.davils.kommit.core.diff/FilePatch.oldId.<get-oldId>|<get-oldId>(){}[0]
+    final val oldMode // com.davils.kommit.core.diff/FilePatch.oldMode|{}oldMode[0]
+        final fun <get-oldMode>(): com.davils.kommit.core.diff/FileMode? // com.davils.kommit.core.diff/FilePatch.oldMode.<get-oldMode>|<get-oldMode>(){}[0]
+    final val path // com.davils.kommit.core.diff/FilePatch.path|{}path[0]
+        final fun <get-path>(): kotlin/String // com.davils.kommit.core.diff/FilePatch.path.<get-path>|<get-path>(){}[0]
+    final val previousPath // com.davils.kommit.core.diff/FilePatch.previousPath|{}previousPath[0]
+        final fun <get-previousPath>(): kotlin/String? // com.davils.kommit.core.diff/FilePatch.previousPath.<get-previousPath>|<get-previousPath>(){}[0]
+    final val similarity // com.davils.kommit.core.diff/FilePatch.similarity|{}similarity[0]
+        final fun <get-similarity>(): kotlin/Int? // com.davils.kommit.core.diff/FilePatch.similarity.<get-similarity>|<get-similarity>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.diff/FilePatch.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kommit.core.diff/FilePatch.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.diff/FilePatch.toString|toString(){}[0]
+}
+
+final class com.davils.kommit.core.diff/Hunk { // com.davils.kommit.core.diff/Hunk|null[0]
+    final val lines // com.davils.kommit.core.diff/Hunk.lines|{}lines[0]
+        final fun <get-lines>(): kotlin.collections/List<com.davils.kommit.core.diff/DiffLine> // com.davils.kommit.core.diff/Hunk.lines.<get-lines>|<get-lines>(){}[0]
+    final val newCount // com.davils.kommit.core.diff/Hunk.newCount|{}newCount[0]
+        final fun <get-newCount>(): kotlin/Int // com.davils.kommit.core.diff/Hunk.newCount.<get-newCount>|<get-newCount>(){}[0]
+    final val newStart // com.davils.kommit.core.diff/Hunk.newStart|{}newStart[0]
+        final fun <get-newStart>(): kotlin/Int // com.davils.kommit.core.diff/Hunk.newStart.<get-newStart>|<get-newStart>(){}[0]
+    final val oldCount // com.davils.kommit.core.diff/Hunk.oldCount|{}oldCount[0]
+        final fun <get-oldCount>(): kotlin/Int // com.davils.kommit.core.diff/Hunk.oldCount.<get-oldCount>|<get-oldCount>(){}[0]
+    final val oldStart // com.davils.kommit.core.diff/Hunk.oldStart|{}oldStart[0]
+        final fun <get-oldStart>(): kotlin/Int // com.davils.kommit.core.diff/Hunk.oldStart.<get-oldStart>|<get-oldStart>(){}[0]
+    final val section // com.davils.kommit.core.diff/Hunk.section|{}section[0]
+        final fun <get-section>(): kotlin/String // com.davils.kommit.core.diff/Hunk.section.<get-section>|<get-section>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.diff/Hunk.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kommit.core.diff/Hunk.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.diff/Hunk.toString|toString(){}[0]
+}
+
+final class com.davils.kommit.core.diff/Patch { // com.davils.kommit.core.diff/Patch|null[0]
+    final val files // com.davils.kommit.core.diff/Patch.files|{}files[0]
+        final fun <get-files>(): kotlin.collections/List<com.davils.kommit.core.diff/FilePatch> // com.davils.kommit.core.diff/Patch.files.<get-files>|<get-files>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.diff/Patch.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kommit.core.diff/Patch.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.diff/Patch.toString|toString(){}[0]
+}
+
+final class com.davils.kommit.core.history/AheadBehind { // com.davils.kommit.core.history/AheadBehind|null[0]
+    final val ahead // com.davils.kommit.core.history/AheadBehind.ahead|{}ahead[0]
+        final fun <get-ahead>(): kotlin/Int // com.davils.kommit.core.history/AheadBehind.ahead.<get-ahead>|<get-ahead>(){}[0]
+    final val behind // com.davils.kommit.core.history/AheadBehind.behind|{}behind[0]
+        final fun <get-behind>(): kotlin/Int // com.davils.kommit.core.history/AheadBehind.behind.<get-behind>|<get-behind>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.history/AheadBehind.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kommit.core.history/AheadBehind.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.history/AheadBehind.toString|toString(){}[0]
+}
+
+final class com.davils.kommit.core.history/BlameLine { // com.davils.kommit.core.history/BlameLine|null[0]
+    final val author // com.davils.kommit.core.history/BlameLine.author|{}author[0]
+        final fun <get-author>(): com.davils.kommit.core.history/Identity // com.davils.kommit.core.history/BlameLine.author.<get-author>|<get-author>(){}[0]
+    final val commit // com.davils.kommit.core.history/BlameLine.commit|{}commit[0]
+        final fun <get-commit>(): com.davils.kommit.core.ref/ObjectId // com.davils.kommit.core.history/BlameLine.commit.<get-commit>|<get-commit>(){}[0]
+    final val line // com.davils.kommit.core.history/BlameLine.line|{}line[0]
+        final fun <get-line>(): kotlin/Int // com.davils.kommit.core.history/BlameLine.line.<get-line>|<get-line>(){}[0]
+    final val originalLine // com.davils.kommit.core.history/BlameLine.originalLine|{}originalLine[0]
+        final fun <get-originalLine>(): kotlin/Int // com.davils.kommit.core.history/BlameLine.originalLine.<get-originalLine>|<get-originalLine>(){}[0]
+    final val originalPath // com.davils.kommit.core.history/BlameLine.originalPath|{}originalPath[0]
+        final fun <get-originalPath>(): kotlin/String // com.davils.kommit.core.history/BlameLine.originalPath.<get-originalPath>|<get-originalPath>(){}[0]
+    final val text // com.davils.kommit.core.history/BlameLine.text|{}text[0]
+        final fun <get-text>(): kotlin/String // com.davils.kommit.core.history/BlameLine.text.<get-text>|<get-text>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.history/BlameLine.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kommit.core.history/BlameLine.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.history/BlameLine.toString|toString(){}[0]
 }
 
 final class com.davils.kommit.core.history/Commit { // com.davils.kommit.core.history/Commit|null[0]
@@ -193,6 +597,19 @@ final class com.davils.kommit.core.history/FileChange { // com.davils.kommit.cor
     final fun toString(): kotlin/String // com.davils.kommit.core.history/FileChange.toString|toString(){}[0]
 }
 
+final class com.davils.kommit.core.history/History { // com.davils.kommit.core.history/History|null[0]
+    final fun stream(com.davils.kommit.core.history/LogQuery): kotlinx.coroutines.flow/Flow<com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.history/Commit, com.davils.kommit.core/GitFailure>> // com.davils.kommit.core.history/History.stream|stream(com.davils.kommit.core.history.LogQuery){}[0]
+    final fun stream(kotlin/Function1<com.davils.kommit.core.history/LogQueryBuilder, kotlin/Unit>): kotlinx.coroutines.flow/Flow<com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.history/Commit, com.davils.kommit.core/GitFailure>> // com.davils.kommit.core.history/History.stream|stream(kotlin.Function1<com.davils.kommit.core.history.LogQueryBuilder,kotlin.Unit>){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.history/History.toString|toString(){}[0]
+    final suspend fun blame(kotlin/String, com.davils.kommit.core.ref/Revision? = ..., kotlin.ranges/IntRange? = ...): com.davils.kore.core.outcome/Outcome<kotlin.collections/List<com.davils.kommit.core.history/BlameLine>, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.history/History.blame|blame(kotlin.String;com.davils.kommit.core.ref.Revision?;kotlin.ranges.IntRange?){}[0]
+    final suspend fun count(com.davils.kommit.core.ref/Revision, com.davils.kommit.core.ref/Revision): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.history/AheadBehind, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.history/History.count|count(com.davils.kommit.core.ref.Revision;com.davils.kommit.core.ref.Revision){}[0]
+    final suspend fun describe(com.davils.kommit.core.ref/Revision, kotlin/Boolean = ...): com.davils.kore.core.outcome/Outcome<kotlin/String, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.history/History.describe|describe(com.davils.kommit.core.ref.Revision;kotlin.Boolean){}[0]
+    final suspend fun isAncestor(com.davils.kommit.core.ref/Revision, com.davils.kommit.core.ref/Revision): com.davils.kore.core.outcome/Outcome<kotlin/Boolean, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.history/History.isAncestor|isAncestor(com.davils.kommit.core.ref.Revision;com.davils.kommit.core.ref.Revision){}[0]
+    final suspend fun log(com.davils.kommit.core.history/LogQuery): com.davils.kore.core.outcome/Outcome<kotlin.collections/List<com.davils.kommit.core.history/Commit>, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.history/History.log|log(com.davils.kommit.core.history.LogQuery){}[0]
+    final suspend fun log(kotlin/Function1<com.davils.kommit.core.history/LogQueryBuilder, kotlin/Unit>): com.davils.kore.core.outcome/Outcome<kotlin.collections/List<com.davils.kommit.core.history/Commit>, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.history/History.log|log(kotlin.Function1<com.davils.kommit.core.history.LogQueryBuilder,kotlin.Unit>){}[0]
+    final suspend fun mergeBase(com.davils.kommit.core.ref/Revision, com.davils.kommit.core.ref/Revision): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.ref/ObjectId?, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.history/History.mergeBase|mergeBase(com.davils.kommit.core.ref.Revision;com.davils.kommit.core.ref.Revision){}[0]
+}
+
 final class com.davils.kommit.core.history/Identity { // com.davils.kommit.core.history/Identity|null[0]
     final val at // com.davils.kommit.core.history/Identity.at|{}at[0]
         final fun <get-at>(): kotlin.time/Instant // com.davils.kommit.core.history/Identity.at.<get-at>|<get-at>(){}[0]
@@ -204,6 +621,73 @@ final class com.davils.kommit.core.history/Identity { // com.davils.kommit.core.
     final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.history/Identity.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // com.davils.kommit.core.history/Identity.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // com.davils.kommit.core.history/Identity.toString|toString(){}[0]
+}
+
+final class com.davils.kommit.core.history/LogQuery : com.davils.kore.core.validation/Validatable { // com.davils.kommit.core.history/LogQuery|null[0]
+    final val author // com.davils.kommit.core.history/LogQuery.author|{}author[0]
+        final fun <get-author>(): kotlin/String? // com.davils.kommit.core.history/LogQuery.author.<get-author>|<get-author>(){}[0]
+    final val excluded // com.davils.kommit.core.history/LogQuery.excluded|{}excluded[0]
+        final fun <get-excluded>(): kotlin.collections/List<com.davils.kommit.core.ref/Revision> // com.davils.kommit.core.history/LogQuery.excluded.<get-excluded>|<get-excluded>(){}[0]
+    final val isExcludingMerges // com.davils.kommit.core.history/LogQuery.isExcludingMerges|{}isExcludingMerges[0]
+        final fun <get-isExcludingMerges>(): kotlin/Boolean // com.davils.kommit.core.history/LogQuery.isExcludingMerges.<get-isExcludingMerges>|<get-isExcludingMerges>(){}[0]
+    final val isFirstParent // com.davils.kommit.core.history/LogQuery.isFirstParent|{}isFirstParent[0]
+        final fun <get-isFirstParent>(): kotlin/Boolean // com.davils.kommit.core.history/LogQuery.isFirstParent.<get-isFirstParent>|<get-isFirstParent>(){}[0]
+    final val isFollowingRenames // com.davils.kommit.core.history/LogQuery.isFollowingRenames|{}isFollowingRenames[0]
+        final fun <get-isFollowingRenames>(): kotlin/Boolean // com.davils.kommit.core.history/LogQuery.isFollowingRenames.<get-isFollowingRenames>|<get-isFollowingRenames>(){}[0]
+    final val maxCount // com.davils.kommit.core.history/LogQuery.maxCount|{}maxCount[0]
+        final fun <get-maxCount>(): kotlin/Int // com.davils.kommit.core.history/LogQuery.maxCount.<get-maxCount>|<get-maxCount>(){}[0]
+    final val paths // com.davils.kommit.core.history/LogQuery.paths|{}paths[0]
+        final fun <get-paths>(): kotlin.collections/List<kotlin/String> // com.davils.kommit.core.history/LogQuery.paths.<get-paths>|<get-paths>(){}[0]
+    final val revision // com.davils.kommit.core.history/LogQuery.revision|{}revision[0]
+        final fun <get-revision>(): com.davils.kommit.core.ref/Revision? // com.davils.kommit.core.history/LogQuery.revision.<get-revision>|<get-revision>(){}[0]
+    final val since // com.davils.kommit.core.history/LogQuery.since|{}since[0]
+        final fun <get-since>(): kotlin.time/Instant? // com.davils.kommit.core.history/LogQuery.since.<get-since>|<get-since>(){}[0]
+    final val skip // com.davils.kommit.core.history/LogQuery.skip|{}skip[0]
+        final fun <get-skip>(): kotlin/Int // com.davils.kommit.core.history/LogQuery.skip.<get-skip>|<get-skip>(){}[0]
+    final val until // com.davils.kommit.core.history/LogQuery.until|{}until[0]
+        final fun <get-until>(): kotlin.time/Instant? // com.davils.kommit.core.history/LogQuery.until.<get-until>|<get-until>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kommit.core.history/LogQuery.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.history/LogQuery.toString|toString(){}[0]
+}
+
+final class com.davils.kommit.core.history/LogQueryBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.kommit.core.history/LogQuery> { // com.davils.kommit.core.history/LogQueryBuilder|null[0]
+    final var author // com.davils.kommit.core.history/LogQueryBuilder.author|{}author[0]
+        final fun <get-author>(): kotlin/String? // com.davils.kommit.core.history/LogQueryBuilder.author.<get-author>|<get-author>(){}[0]
+        final fun <set-author>(kotlin/String?) // com.davils.kommit.core.history/LogQueryBuilder.author.<set-author>|<set-author>(kotlin.String?){}[0]
+    final var excluded // com.davils.kommit.core.history/LogQueryBuilder.excluded|{}excluded[0]
+        final fun <get-excluded>(): kotlin.collections/List<com.davils.kommit.core.ref/Revision> // com.davils.kommit.core.history/LogQueryBuilder.excluded.<get-excluded>|<get-excluded>(){}[0]
+        final fun <set-excluded>(kotlin.collections/List<com.davils.kommit.core.ref/Revision>) // com.davils.kommit.core.history/LogQueryBuilder.excluded.<set-excluded>|<set-excluded>(kotlin.collections.List<com.davils.kommit.core.ref.Revision>){}[0]
+    final var isExcludingMerges // com.davils.kommit.core.history/LogQueryBuilder.isExcludingMerges|{}isExcludingMerges[0]
+        final fun <get-isExcludingMerges>(): kotlin/Boolean // com.davils.kommit.core.history/LogQueryBuilder.isExcludingMerges.<get-isExcludingMerges>|<get-isExcludingMerges>(){}[0]
+        final fun <set-isExcludingMerges>(kotlin/Boolean) // com.davils.kommit.core.history/LogQueryBuilder.isExcludingMerges.<set-isExcludingMerges>|<set-isExcludingMerges>(kotlin.Boolean){}[0]
+    final var isFirstParent // com.davils.kommit.core.history/LogQueryBuilder.isFirstParent|{}isFirstParent[0]
+        final fun <get-isFirstParent>(): kotlin/Boolean // com.davils.kommit.core.history/LogQueryBuilder.isFirstParent.<get-isFirstParent>|<get-isFirstParent>(){}[0]
+        final fun <set-isFirstParent>(kotlin/Boolean) // com.davils.kommit.core.history/LogQueryBuilder.isFirstParent.<set-isFirstParent>|<set-isFirstParent>(kotlin.Boolean){}[0]
+    final var isFollowingRenames // com.davils.kommit.core.history/LogQueryBuilder.isFollowingRenames|{}isFollowingRenames[0]
+        final fun <get-isFollowingRenames>(): kotlin/Boolean // com.davils.kommit.core.history/LogQueryBuilder.isFollowingRenames.<get-isFollowingRenames>|<get-isFollowingRenames>(){}[0]
+        final fun <set-isFollowingRenames>(kotlin/Boolean) // com.davils.kommit.core.history/LogQueryBuilder.isFollowingRenames.<set-isFollowingRenames>|<set-isFollowingRenames>(kotlin.Boolean){}[0]
+    final var maxCount // com.davils.kommit.core.history/LogQueryBuilder.maxCount|{}maxCount[0]
+        final fun <get-maxCount>(): kotlin/Int // com.davils.kommit.core.history/LogQueryBuilder.maxCount.<get-maxCount>|<get-maxCount>(){}[0]
+        final fun <set-maxCount>(kotlin/Int) // com.davils.kommit.core.history/LogQueryBuilder.maxCount.<set-maxCount>|<set-maxCount>(kotlin.Int){}[0]
+    final var paths // com.davils.kommit.core.history/LogQueryBuilder.paths|{}paths[0]
+        final fun <get-paths>(): kotlin.collections/List<kotlin/String> // com.davils.kommit.core.history/LogQueryBuilder.paths.<get-paths>|<get-paths>(){}[0]
+        final fun <set-paths>(kotlin.collections/List<kotlin/String>) // com.davils.kommit.core.history/LogQueryBuilder.paths.<set-paths>|<set-paths>(kotlin.collections.List<kotlin.String>){}[0]
+    final var revision // com.davils.kommit.core.history/LogQueryBuilder.revision|{}revision[0]
+        final fun <get-revision>(): com.davils.kommit.core.ref/Revision? // com.davils.kommit.core.history/LogQueryBuilder.revision.<get-revision>|<get-revision>(){}[0]
+        final fun <set-revision>(com.davils.kommit.core.ref/Revision?) // com.davils.kommit.core.history/LogQueryBuilder.revision.<set-revision>|<set-revision>(com.davils.kommit.core.ref.Revision?){}[0]
+    final var since // com.davils.kommit.core.history/LogQueryBuilder.since|{}since[0]
+        final fun <get-since>(): kotlin.time/Instant? // com.davils.kommit.core.history/LogQueryBuilder.since.<get-since>|<get-since>(){}[0]
+        final fun <set-since>(kotlin.time/Instant?) // com.davils.kommit.core.history/LogQueryBuilder.since.<set-since>|<set-since>(kotlin.time.Instant?){}[0]
+    final var skip // com.davils.kommit.core.history/LogQueryBuilder.skip|{}skip[0]
+        final fun <get-skip>(): kotlin/Int // com.davils.kommit.core.history/LogQueryBuilder.skip.<get-skip>|<get-skip>(){}[0]
+        final fun <set-skip>(kotlin/Int) // com.davils.kommit.core.history/LogQueryBuilder.skip.<set-skip>|<set-skip>(kotlin.Int){}[0]
+    final var until // com.davils.kommit.core.history/LogQueryBuilder.until|{}until[0]
+        final fun <get-until>(): kotlin.time/Instant? // com.davils.kommit.core.history/LogQueryBuilder.until.<get-until>|<get-until>(){}[0]
+        final fun <set-until>(kotlin.time/Instant?) // com.davils.kommit.core.history/LogQueryBuilder.until.<set-until>|<set-until>(kotlin.time.Instant?){}[0]
+
+    final fun range(com.davils.kommit.core.ref/Revision, com.davils.kommit.core.ref/Revision) // com.davils.kommit.core.history/LogQueryBuilder.range|range(com.davils.kommit.core.ref.Revision;com.davils.kommit.core.ref.Revision){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.history/LogQueryBuilder.toString|toString(){}[0]
 }
 
 final class com.davils.kommit.core.history/Signature { // com.davils.kommit.core.history/Signature|null[0]
@@ -240,6 +724,37 @@ final class com.davils.kommit.core.log/GitLoggingBuilder : com.davils.kore.core.
         final fun <set-logger>(com.davils.kore.kheck/Logger) // com.davils.kommit.core.log/GitLoggingBuilder.logger.<set-logger>|<set-logger>(com.davils.kore.kheck.Logger){}[0]
 }
 
+final class com.davils.kommit.core.merge/Operations { // com.davils.kommit.core.merge/Operations|null[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.merge/Operations.toString|toString(){}[0]
+    final suspend fun abort(): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.merge/Operations.abort|abort(){}[0]
+    final suspend fun current(): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.merge/RepositoryOperation?, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.merge/Operations.current|current(){}[0]
+    final suspend fun resume(): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.merge/MergeResult, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.merge/Operations.resume|resume(){}[0]
+    final suspend fun skip(): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.merge/MergeResult, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.merge/Operations.skip|skip(){}[0]
+}
+
+final class com.davils.kommit.core.metrics/GitMetrics : com.davils.kore.core.validation/Validatable { // com.davils.kommit.core.metrics/GitMetrics|null[0]
+    final val registry // com.davils.kommit.core.metrics/GitMetrics.registry|{}registry[0]
+        final fun <get-registry>(): com.davils.kollect.core/MeterRegistry? // com.davils.kommit.core.metrics/GitMetrics.registry.<get-registry>|<get-registry>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kommit.core.metrics/GitMetrics.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.metrics/GitMetrics.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kommit.core.metrics/GitMetrics.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.metrics/GitMetrics.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kommit.core.metrics/GitMetrics.Companion|null[0]
+        final val None // com.davils.kommit.core.metrics/GitMetrics.Companion.None|{}None[0]
+            final fun <get-None>(): com.davils.kommit.core.metrics/GitMetrics // com.davils.kommit.core.metrics/GitMetrics.Companion.None.<get-None>|<get-None>(){}[0]
+    }
+}
+
+final class com.davils.kommit.core.metrics/GitMetricsBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.kommit.core.metrics/GitMetrics> { // com.davils.kommit.core.metrics/GitMetricsBuilder|null[0]
+    final var registry // com.davils.kommit.core.metrics/GitMetricsBuilder.registry|{}registry[0]
+        final fun <get-registry>(): com.davils.kollect.core/MeterRegistry? // com.davils.kommit.core.metrics/GitMetricsBuilder.registry.<get-registry>|<get-registry>(){}[0]
+        final fun <set-registry>(com.davils.kollect.core/MeterRegistry?) // com.davils.kommit.core.metrics/GitMetricsBuilder.registry.<set-registry>|<set-registry>(com.davils.kollect.core.MeterRegistry?){}[0]
+
+    final fun toString(): kotlin/String // com.davils.kommit.core.metrics/GitMetricsBuilder.toString|toString(){}[0]
+}
+
 final class com.davils.kommit.core.ref/Branch { // com.davils.kommit.core.ref/Branch|null[0]
     final val head // com.davils.kommit.core.ref/Branch.head|{}head[0]
         final fun <get-head>(): com.davils.kommit.core.ref/ObjectId // com.davils.kommit.core.ref/Branch.head.<get-head>|<get-head>(){}[0]
@@ -259,8 +774,13 @@ final class com.davils.kommit.core.ref/Branches { // com.davils.kommit.core.ref/
     final fun toString(): kotlin/String // com.davils.kommit.core.ref/Branches.toString|toString(){}[0]
     final suspend fun checkout(com.davils.kommit.core.ref/RefName, kotlin/Boolean = ...): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Branches.checkout|checkout(com.davils.kommit.core.ref.RefName;kotlin.Boolean){}[0]
     final suspend fun create(com.davils.kommit.core.ref/RefName, com.davils.kommit.core.ref/Revision? = ...): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Branches.create|create(com.davils.kommit.core.ref.RefName;com.davils.kommit.core.ref.Revision?){}[0]
+    final suspend fun current(): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.ref/RefName?, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Branches.current|current(){}[0]
     final suspend fun delete(com.davils.kommit.core.ref/RefName, kotlin/Boolean = ...): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Branches.delete|delete(com.davils.kommit.core.ref.RefName;kotlin.Boolean){}[0]
     final suspend fun list(): com.davils.kore.core.outcome/Outcome<kotlin.collections/List<com.davils.kommit.core.ref/Branch>, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Branches.list|list(){}[0]
+    final suspend fun remoteTracking(): com.davils.kore.core.outcome/Outcome<kotlin.collections/List<com.davils.kommit.core.ref/RemoteBranch>, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Branches.remoteTracking|remoteTracking(){}[0]
+    final suspend fun rename(com.davils.kommit.core.ref/RefName, com.davils.kommit.core.ref/RefName): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Branches.rename|rename(com.davils.kommit.core.ref.RefName;com.davils.kommit.core.ref.RefName){}[0]
+    final suspend fun setUpstream(com.davils.kommit.core.ref/RefName, com.davils.kommit.core.ref/RemoteName, com.davils.kommit.core.ref/RefName): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Branches.setUpstream|setUpstream(com.davils.kommit.core.ref.RefName;com.davils.kommit.core.ref.RemoteName;com.davils.kommit.core.ref.RefName){}[0]
+    final suspend fun unsetUpstream(com.davils.kommit.core.ref/RefName): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Branches.unsetUpstream|unsetUpstream(com.davils.kommit.core.ref.RefName){}[0]
 }
 
 final class com.davils.kommit.core.ref/PushReport { // com.davils.kommit.core.ref/PushReport|null[0]
@@ -293,26 +813,59 @@ final class com.davils.kommit.core.ref/Remote { // com.davils.kommit.core.ref/Re
     final val name // com.davils.kommit.core.ref/Remote.name|{}name[0]
         final fun <get-name>(): com.davils.kommit.core.ref/RemoteName // com.davils.kommit.core.ref/Remote.name.<get-name>|<get-name>(){}[0]
     final val url // com.davils.kommit.core.ref/Remote.url|{}url[0]
-        final fun <get-url>(): kotlin/String // com.davils.kommit.core.ref/Remote.url.<get-url>|<get-url>(){}[0]
+        final fun <get-url>(): com.davils.kommit.core.ref/RemoteUrl? // com.davils.kommit.core.ref/Remote.url.<get-url>|<get-url>(){}[0]
 
     final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.ref/Remote.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // com.davils.kommit.core.ref/Remote.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // com.davils.kommit.core.ref/Remote.toString|toString(){}[0]
 }
 
+final class com.davils.kommit.core.ref/RemoteBranch { // com.davils.kommit.core.ref/RemoteBranch|null[0]
+    final val head // com.davils.kommit.core.ref/RemoteBranch.head|{}head[0]
+        final fun <get-head>(): com.davils.kommit.core.ref/ObjectId // com.davils.kommit.core.ref/RemoteBranch.head.<get-head>|<get-head>(){}[0]
+    final val name // com.davils.kommit.core.ref/RemoteBranch.name|{}name[0]
+        final fun <get-name>(): com.davils.kommit.core.ref/RefName // com.davils.kommit.core.ref/RemoteBranch.name.<get-name>|<get-name>(){}[0]
+    final val remote // com.davils.kommit.core.ref/RemoteBranch.remote|{}remote[0]
+        final fun <get-remote>(): com.davils.kommit.core.ref/RemoteName // com.davils.kommit.core.ref/RemoteBranch.remote.<get-remote>|<get-remote>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.ref/RemoteBranch.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kommit.core.ref/RemoteBranch.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.ref/RemoteBranch.toString|toString(){}[0]
+}
+
+final class com.davils.kommit.core.ref/RemoteRef { // com.davils.kommit.core.ref/RemoteRef|null[0]
+    final val id // com.davils.kommit.core.ref/RemoteRef.id|{}id[0]
+        final fun <get-id>(): com.davils.kommit.core.ref/ObjectId // com.davils.kommit.core.ref/RemoteRef.id.<get-id>|<get-id>(){}[0]
+    final val name // com.davils.kommit.core.ref/RemoteRef.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.davils.kommit.core.ref/RemoteRef.name.<get-name>|<get-name>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.ref/RemoteRef.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kommit.core.ref/RemoteRef.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.ref/RemoteRef.toString|toString(){}[0]
+}
+
 final class com.davils.kommit.core.ref/Remotes { // com.davils.kommit.core.ref/Remotes|null[0]
     final fun toString(): kotlin/String // com.davils.kommit.core.ref/Remotes.toString|toString(){}[0]
     final suspend fun add(com.davils.kommit.core.ref/RemoteName, com.davils.kommit.core.ref/RemoteUrl): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Remotes.add|add(com.davils.kommit.core.ref.RemoteName;com.davils.kommit.core.ref.RemoteUrl){}[0]
-    final suspend fun fetch(com.davils.kommit.core.ref/RemoteName? = ..., kotlin/Boolean = ...): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Remotes.fetch|fetch(com.davils.kommit.core.ref.RemoteName?;kotlin.Boolean){}[0]
+    final suspend fun deleteRemoteBranch(com.davils.kommit.core.ref/RemoteName, com.davils.kommit.core.ref/RefName): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.ref/PushReport, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Remotes.deleteRemoteBranch|deleteRemoteBranch(com.davils.kommit.core.ref.RemoteName;com.davils.kommit.core.ref.RefName){}[0]
+    final suspend fun fetch(com.davils.kommit.core.ref/RemoteName? = ..., kotlin/Boolean = ..., com.davils.kommit.core.ref/TagFetch = ..., kotlin/Int? = ..., kotlin/Function1<com.davils.kommit.core.transfer/TransferProgress, kotlin/Unit>? = ...): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Remotes.fetch|fetch(com.davils.kommit.core.ref.RemoteName?;kotlin.Boolean;com.davils.kommit.core.ref.TagFetch;kotlin.Int?;kotlin.Function1<com.davils.kommit.core.transfer.TransferProgress,kotlin.Unit>?){}[0]
     final suspend fun list(): com.davils.kore.core.outcome/Outcome<kotlin.collections/List<com.davils.kommit.core.ref/Remote>, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Remotes.list|list(){}[0]
-    final suspend fun pull(com.davils.kommit.core.ref/RemoteName? = ..., com.davils.kommit.core.ref/RefName? = ..., com.davils.kommit.core/PullStrategy = ...): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Remotes.pull|pull(com.davils.kommit.core.ref.RemoteName?;com.davils.kommit.core.ref.RefName?;com.davils.kommit.core.PullStrategy){}[0]
-    final suspend fun push(com.davils.kommit.core.ref/RemoteName, com.davils.kommit.core.ref/RefName? = ..., kotlin/Boolean = ..., kotlin/Boolean = ...): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.ref/PushReport, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Remotes.push|push(com.davils.kommit.core.ref.RemoteName;com.davils.kommit.core.ref.RefName?;kotlin.Boolean;kotlin.Boolean){}[0]
+    final suspend fun listRemote(com.davils.kommit.core.ref/RemoteName): com.davils.kore.core.outcome/Outcome<kotlin.collections/List<com.davils.kommit.core.ref/RemoteRef>, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Remotes.listRemote|listRemote(com.davils.kommit.core.ref.RemoteName){}[0]
+    final suspend fun pull(com.davils.kommit.core.ref/RemoteName? = ..., com.davils.kommit.core.ref/RefName? = ..., com.davils.kommit.core/PullStrategy = ..., kotlin/Function1<com.davils.kommit.core.transfer/TransferProgress, kotlin/Unit>? = ...): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.merge/MergeResult, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Remotes.pull|pull(com.davils.kommit.core.ref.RemoteName?;com.davils.kommit.core.ref.RefName?;com.davils.kommit.core.PullStrategy;kotlin.Function1<com.davils.kommit.core.transfer.TransferProgress,kotlin.Unit>?){}[0]
+    final suspend fun push(com.davils.kommit.core.ref/RemoteName, com.davils.kommit.core.ref/RefName? = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., com.davils.kommit.core.ref/TagPush = ..., kotlin/Function1<com.davils.kommit.core.transfer/TransferProgress, kotlin/Unit>? = ...): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.ref/PushReport, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Remotes.push|push(com.davils.kommit.core.ref.RemoteName;com.davils.kommit.core.ref.RefName?;kotlin.Boolean;kotlin.Boolean;com.davils.kommit.core.ref.TagPush;kotlin.Function1<com.davils.kommit.core.transfer.TransferProgress,kotlin.Unit>?){}[0]
+    final suspend fun pushTag(com.davils.kommit.core.ref/RemoteName, com.davils.kommit.core.ref/RefName): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.ref/PushReport, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Remotes.pushTag|pushTag(com.davils.kommit.core.ref.RemoteName;com.davils.kommit.core.ref.RefName){}[0]
     final suspend fun remove(com.davils.kommit.core.ref/RemoteName): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Remotes.remove|remove(com.davils.kommit.core.ref.RemoteName){}[0]
+    final suspend fun rename(com.davils.kommit.core.ref/RemoteName, com.davils.kommit.core.ref/RemoteName): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Remotes.rename|rename(com.davils.kommit.core.ref.RemoteName;com.davils.kommit.core.ref.RemoteName){}[0]
+    final suspend fun setUrl(com.davils.kommit.core.ref/RemoteName, com.davils.kommit.core.ref/RemoteUrl): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Remotes.setUrl|setUrl(com.davils.kommit.core.ref.RemoteName;com.davils.kommit.core.ref.RemoteUrl){}[0]
 }
 
 final class com.davils.kommit.core.ref/Tag { // com.davils.kommit.core.ref/Tag|null[0]
+    final val isAnnotated // com.davils.kommit.core.ref/Tag.isAnnotated|{}isAnnotated[0]
+        final fun <get-isAnnotated>(): kotlin/Boolean // com.davils.kommit.core.ref/Tag.isAnnotated.<get-isAnnotated>|<get-isAnnotated>(){}[0]
     final val name // com.davils.kommit.core.ref/Tag.name|{}name[0]
         final fun <get-name>(): com.davils.kommit.core.ref/RefName // com.davils.kommit.core.ref/Tag.name.<get-name>|<get-name>(){}[0]
+    final val tagger // com.davils.kommit.core.ref/Tag.tagger|{}tagger[0]
+        final fun <get-tagger>(): com.davils.kommit.core.history/Identity? // com.davils.kommit.core.ref/Tag.tagger.<get-tagger>|<get-tagger>(){}[0]
     final val target // com.davils.kommit.core.ref/Tag.target|{}target[0]
         final fun <get-target>(): com.davils.kommit.core.ref/ObjectId // com.davils.kommit.core.ref/Tag.target.<get-target>|<get-target>(){}[0]
 
@@ -326,6 +879,30 @@ final class com.davils.kommit.core.ref/Tags { // com.davils.kommit.core.ref/Tags
     final suspend fun create(com.davils.kommit.core.ref/RefName, com.davils.kommit.core.ref/Revision? = ..., kotlin/String? = ...): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Tags.create|create(com.davils.kommit.core.ref.RefName;com.davils.kommit.core.ref.Revision?;kotlin.String?){}[0]
     final suspend fun delete(com.davils.kommit.core.ref/RefName): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Tags.delete|delete(com.davils.kommit.core.ref.RefName){}[0]
     final suspend fun list(): com.davils.kore.core.outcome/Outcome<kotlin.collections/List<com.davils.kommit.core.ref/Tag>, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Tags.list|list(){}[0]
+    final suspend fun message(com.davils.kommit.core.ref/RefName): com.davils.kore.core.outcome/Outcome<kotlin/String?, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.ref/Tags.message|message(com.davils.kommit.core.ref.RefName){}[0]
+}
+
+final class com.davils.kommit.core.stash/StashEntry { // com.davils.kommit.core.stash/StashEntry|null[0]
+    final val id // com.davils.kommit.core.stash/StashEntry.id|{}id[0]
+        final fun <get-id>(): com.davils.kommit.core.ref/ObjectId // com.davils.kommit.core.stash/StashEntry.id.<get-id>|<get-id>(){}[0]
+    final val index // com.davils.kommit.core.stash/StashEntry.index|{}index[0]
+        final fun <get-index>(): com.davils.kommit.core.stash/StashIndex // com.davils.kommit.core.stash/StashEntry.index.<get-index>|<get-index>(){}[0]
+    final val message // com.davils.kommit.core.stash/StashEntry.message|{}message[0]
+        final fun <get-message>(): kotlin/String // com.davils.kommit.core.stash/StashEntry.message.<get-message>|<get-message>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.stash/StashEntry.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kommit.core.stash/StashEntry.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.stash/StashEntry.toString|toString(){}[0]
+}
+
+final class com.davils.kommit.core.stash/Stashes { // com.davils.kommit.core.stash/Stashes|null[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.stash/Stashes.toString|toString(){}[0]
+    final suspend fun apply(com.davils.kommit.core.stash/StashIndex = ..., kotlin/Boolean = ...): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.merge/MergeResult, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.stash/Stashes.apply|apply(com.davils.kommit.core.stash.StashIndex;kotlin.Boolean){}[0]
+    final suspend fun clear(): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.stash/Stashes.clear|clear(){}[0]
+    final suspend fun drop(com.davils.kommit.core.stash/StashIndex = ...): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.stash/Stashes.drop|drop(com.davils.kommit.core.stash.StashIndex){}[0]
+    final suspend fun list(): com.davils.kore.core.outcome/Outcome<kotlin.collections/List<com.davils.kommit.core.stash/StashEntry>, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.stash/Stashes.list|list(){}[0]
+    final suspend fun pop(com.davils.kommit.core.stash/StashIndex = ..., kotlin/Boolean = ...): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.merge/MergeResult, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.stash/Stashes.pop|pop(com.davils.kommit.core.stash.StashIndex;kotlin.Boolean){}[0]
+    final suspend fun push(kotlin/String? = ..., kotlin/Boolean = ..., kotlin/Boolean = ...): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.ref/ObjectId?, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.stash/Stashes.push|push(kotlin.String?;kotlin.Boolean;kotlin.Boolean){}[0]
 }
 
 final class com.davils.kommit.core.status/BranchState { // com.davils.kommit.core.status/BranchState|null[0]
@@ -348,6 +925,8 @@ final class com.davils.kommit.core.status/BranchState { // com.davils.kommit.cor
 final class com.davils.kommit.core.status/Status { // com.davils.kommit.core.status/Status|null[0]
     final val branch // com.davils.kommit.core.status/Status.branch|{}branch[0]
         final fun <get-branch>(): com.davils.kommit.core.status/BranchState // com.davils.kommit.core.status/Status.branch.<get-branch>|<get-branch>(){}[0]
+    final val conflicts // com.davils.kommit.core.status/Status.conflicts|{}conflicts[0]
+        final fun <get-conflicts>(): kotlin.collections/List<com.davils.kommit.core.status/StatusEntry> // com.davils.kommit.core.status/Status.conflicts.<get-conflicts>|<get-conflicts>(){}[0]
     final val entries // com.davils.kommit.core.status/Status.entries|{}entries[0]
         final fun <get-entries>(): kotlin.collections/List<com.davils.kommit.core.status/StatusEntry> // com.davils.kommit.core.status/Status.entries.<get-entries>|<get-entries>(){}[0]
     final val isClean // com.davils.kommit.core.status/Status.isClean|{}isClean[0]
@@ -359,6 +938,8 @@ final class com.davils.kommit.core.status/Status { // com.davils.kommit.core.sta
 }
 
 final class com.davils.kommit.core.status/StatusEntry { // com.davils.kommit.core.status/StatusEntry|null[0]
+    final val conflict // com.davils.kommit.core.status/StatusEntry.conflict|{}conflict[0]
+        final fun <get-conflict>(): com.davils.kommit.core.status/ConflictKind? // com.davils.kommit.core.status/StatusEntry.conflict.<get-conflict>|<get-conflict>(){}[0]
     final val path // com.davils.kommit.core.status/StatusEntry.path|{}path[0]
         final fun <get-path>(): kotlin/String // com.davils.kommit.core.status/StatusEntry.path.<get-path>|<get-path>(){}[0]
     final val previousPath // com.davils.kommit.core.status/StatusEntry.previousPath|{}previousPath[0]
@@ -373,12 +954,128 @@ final class com.davils.kommit.core.status/StatusEntry { // com.davils.kommit.cor
     final fun toString(): kotlin/String // com.davils.kommit.core.status/StatusEntry.toString|toString(){}[0]
 }
 
+final class com.davils.kommit.core.submodule/Submodule { // com.davils.kommit.core.submodule/Submodule|null[0]
+    final val commit // com.davils.kommit.core.submodule/Submodule.commit|{}commit[0]
+        final fun <get-commit>(): com.davils.kommit.core.ref/ObjectId? // com.davils.kommit.core.submodule/Submodule.commit.<get-commit>|<get-commit>(){}[0]
+    final val path // com.davils.kommit.core.submodule/Submodule.path|{}path[0]
+        final fun <get-path>(): kotlin/String // com.davils.kommit.core.submodule/Submodule.path.<get-path>|<get-path>(){}[0]
+    final val state // com.davils.kommit.core.submodule/Submodule.state|{}state[0]
+        final fun <get-state>(): com.davils.kommit.core.submodule/SubmoduleState // com.davils.kommit.core.submodule/Submodule.state.<get-state>|<get-state>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.submodule/Submodule.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kommit.core.submodule/Submodule.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.submodule/Submodule.toString|toString(){}[0]
+}
+
+final class com.davils.kommit.core.submodule/Submodules { // com.davils.kommit.core.submodule/Submodules|null[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.submodule/Submodules.toString|toString(){}[0]
+    final suspend fun list(): com.davils.kore.core.outcome/Outcome<kotlin.collections/List<com.davils.kommit.core.submodule/Submodule>, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.submodule/Submodules.list|list(){}[0]
+    final suspend fun update(kotlin.collections/List<kotlin/String> = ..., kotlin/Boolean = ..., kotlin/Boolean = ...): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.submodule/Submodules.update|update(kotlin.collections.List<kotlin.String>;kotlin.Boolean;kotlin.Boolean){}[0]
+}
+
+final class com.davils.kommit.core.transfer/CloneOptions : com.davils.kore.core.validation/Validatable { // com.davils.kommit.core.transfer/CloneOptions|null[0]
+    final val branch // com.davils.kommit.core.transfer/CloneOptions.branch|{}branch[0]
+        final fun <get-branch>(): com.davils.kommit.core.ref/RefName? // com.davils.kommit.core.transfer/CloneOptions.branch.<get-branch>|<get-branch>(){}[0]
+    final val depth // com.davils.kommit.core.transfer/CloneOptions.depth|{}depth[0]
+        final fun <get-depth>(): kotlin/Int? // com.davils.kommit.core.transfer/CloneOptions.depth.<get-depth>|<get-depth>(){}[0]
+    final val filter // com.davils.kommit.core.transfer/CloneOptions.filter|{}filter[0]
+        final fun <get-filter>(): com.davils.kommit.core.transfer/CloneFilter? // com.davils.kommit.core.transfer/CloneOptions.filter.<get-filter>|<get-filter>(){}[0]
+    final val isBare // com.davils.kommit.core.transfer/CloneOptions.isBare|{}isBare[0]
+        final fun <get-isBare>(): kotlin/Boolean // com.davils.kommit.core.transfer/CloneOptions.isBare.<get-isBare>|<get-isBare>(){}[0]
+    final val isRecursingSubmodules // com.davils.kommit.core.transfer/CloneOptions.isRecursingSubmodules|{}isRecursingSubmodules[0]
+        final fun <get-isRecursingSubmodules>(): kotlin/Boolean // com.davils.kommit.core.transfer/CloneOptions.isRecursingSubmodules.<get-isRecursingSubmodules>|<get-isRecursingSubmodules>(){}[0]
+    final val isSingleBranch // com.davils.kommit.core.transfer/CloneOptions.isSingleBranch|{}isSingleBranch[0]
+        final fun <get-isSingleBranch>(): kotlin/Boolean // com.davils.kommit.core.transfer/CloneOptions.isSingleBranch.<get-isSingleBranch>|<get-isSingleBranch>(){}[0]
+    final val onProgress // com.davils.kommit.core.transfer/CloneOptions.onProgress|{}onProgress[0]
+        final fun <get-onProgress>(): kotlin/Function1<com.davils.kommit.core.transfer/TransferProgress, kotlin/Unit>? // com.davils.kommit.core.transfer/CloneOptions.onProgress.<get-onProgress>|<get-onProgress>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kommit.core.transfer/CloneOptions.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.transfer/CloneOptions.toString|toString(){}[0]
+}
+
+final class com.davils.kommit.core.transfer/CloneOptionsBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.kommit.core.transfer/CloneOptions> { // com.davils.kommit.core.transfer/CloneOptionsBuilder|null[0]
+    final var branch // com.davils.kommit.core.transfer/CloneOptionsBuilder.branch|{}branch[0]
+        final fun <get-branch>(): com.davils.kommit.core.ref/RefName? // com.davils.kommit.core.transfer/CloneOptionsBuilder.branch.<get-branch>|<get-branch>(){}[0]
+        final fun <set-branch>(com.davils.kommit.core.ref/RefName?) // com.davils.kommit.core.transfer/CloneOptionsBuilder.branch.<set-branch>|<set-branch>(com.davils.kommit.core.ref.RefName?){}[0]
+    final var depth // com.davils.kommit.core.transfer/CloneOptionsBuilder.depth|{}depth[0]
+        final fun <get-depth>(): kotlin/Int? // com.davils.kommit.core.transfer/CloneOptionsBuilder.depth.<get-depth>|<get-depth>(){}[0]
+        final fun <set-depth>(kotlin/Int?) // com.davils.kommit.core.transfer/CloneOptionsBuilder.depth.<set-depth>|<set-depth>(kotlin.Int?){}[0]
+    final var filter // com.davils.kommit.core.transfer/CloneOptionsBuilder.filter|{}filter[0]
+        final fun <get-filter>(): com.davils.kommit.core.transfer/CloneFilter? // com.davils.kommit.core.transfer/CloneOptionsBuilder.filter.<get-filter>|<get-filter>(){}[0]
+        final fun <set-filter>(com.davils.kommit.core.transfer/CloneFilter?) // com.davils.kommit.core.transfer/CloneOptionsBuilder.filter.<set-filter>|<set-filter>(com.davils.kommit.core.transfer.CloneFilter?){}[0]
+    final var isBare // com.davils.kommit.core.transfer/CloneOptionsBuilder.isBare|{}isBare[0]
+        final fun <get-isBare>(): kotlin/Boolean // com.davils.kommit.core.transfer/CloneOptionsBuilder.isBare.<get-isBare>|<get-isBare>(){}[0]
+        final fun <set-isBare>(kotlin/Boolean) // com.davils.kommit.core.transfer/CloneOptionsBuilder.isBare.<set-isBare>|<set-isBare>(kotlin.Boolean){}[0]
+    final var isRecursingSubmodules // com.davils.kommit.core.transfer/CloneOptionsBuilder.isRecursingSubmodules|{}isRecursingSubmodules[0]
+        final fun <get-isRecursingSubmodules>(): kotlin/Boolean // com.davils.kommit.core.transfer/CloneOptionsBuilder.isRecursingSubmodules.<get-isRecursingSubmodules>|<get-isRecursingSubmodules>(){}[0]
+        final fun <set-isRecursingSubmodules>(kotlin/Boolean) // com.davils.kommit.core.transfer/CloneOptionsBuilder.isRecursingSubmodules.<set-isRecursingSubmodules>|<set-isRecursingSubmodules>(kotlin.Boolean){}[0]
+    final var isSingleBranch // com.davils.kommit.core.transfer/CloneOptionsBuilder.isSingleBranch|{}isSingleBranch[0]
+        final fun <get-isSingleBranch>(): kotlin/Boolean // com.davils.kommit.core.transfer/CloneOptionsBuilder.isSingleBranch.<get-isSingleBranch>|<get-isSingleBranch>(){}[0]
+        final fun <set-isSingleBranch>(kotlin/Boolean) // com.davils.kommit.core.transfer/CloneOptionsBuilder.isSingleBranch.<set-isSingleBranch>|<set-isSingleBranch>(kotlin.Boolean){}[0]
+    final var onProgress // com.davils.kommit.core.transfer/CloneOptionsBuilder.onProgress|{}onProgress[0]
+        final fun <get-onProgress>(): kotlin/Function1<com.davils.kommit.core.transfer/TransferProgress, kotlin/Unit>? // com.davils.kommit.core.transfer/CloneOptionsBuilder.onProgress.<get-onProgress>|<get-onProgress>(){}[0]
+        final fun <set-onProgress>(kotlin/Function1<com.davils.kommit.core.transfer/TransferProgress, kotlin/Unit>?) // com.davils.kommit.core.transfer/CloneOptionsBuilder.onProgress.<set-onProgress>|<set-onProgress>(kotlin.Function1<com.davils.kommit.core.transfer.TransferProgress,kotlin.Unit>?){}[0]
+
+    final fun toString(): kotlin/String // com.davils.kommit.core.transfer/CloneOptionsBuilder.toString|toString(){}[0]
+}
+
+final class com.davils.kommit.core.transfer/TransferProgress { // com.davils.kommit.core.transfer/TransferProgress|null[0]
+    final val done // com.davils.kommit.core.transfer/TransferProgress.done|{}done[0]
+        final fun <get-done>(): kotlin/Long // com.davils.kommit.core.transfer/TransferProgress.done.<get-done>|<get-done>(){}[0]
+    final val isComplete // com.davils.kommit.core.transfer/TransferProgress.isComplete|{}isComplete[0]
+        final fun <get-isComplete>(): kotlin/Boolean // com.davils.kommit.core.transfer/TransferProgress.isComplete.<get-isComplete>|<get-isComplete>(){}[0]
+    final val isRemote // com.davils.kommit.core.transfer/TransferProgress.isRemote|{}isRemote[0]
+        final fun <get-isRemote>(): kotlin/Boolean // com.davils.kommit.core.transfer/TransferProgress.isRemote.<get-isRemote>|<get-isRemote>(){}[0]
+    final val phase // com.davils.kommit.core.transfer/TransferProgress.phase|{}phase[0]
+        final fun <get-phase>(): com.davils.kommit.core.transfer/TransferPhase // com.davils.kommit.core.transfer/TransferProgress.phase.<get-phase>|<get-phase>(){}[0]
+    final val total // com.davils.kommit.core.transfer/TransferProgress.total|{}total[0]
+        final fun <get-total>(): kotlin/Long? // com.davils.kommit.core.transfer/TransferProgress.total.<get-total>|<get-total>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.transfer/TransferProgress.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kommit.core.transfer/TransferProgress.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.transfer/TransferProgress.toString|toString(){}[0]
+}
+
+final class com.davils.kommit.core.worktree/Worktree { // com.davils.kommit.core.worktree/Worktree|null[0]
+    final val branch // com.davils.kommit.core.worktree/Worktree.branch|{}branch[0]
+        final fun <get-branch>(): com.davils.kommit.core.ref/RefName? // com.davils.kommit.core.worktree/Worktree.branch.<get-branch>|<get-branch>(){}[0]
+    final val head // com.davils.kommit.core.worktree/Worktree.head|{}head[0]
+        final fun <get-head>(): com.davils.kommit.core.ref/ObjectId? // com.davils.kommit.core.worktree/Worktree.head.<get-head>|<get-head>(){}[0]
+    final val isBare // com.davils.kommit.core.worktree/Worktree.isBare|{}isBare[0]
+        final fun <get-isBare>(): kotlin/Boolean // com.davils.kommit.core.worktree/Worktree.isBare.<get-isBare>|<get-isBare>(){}[0]
+    final val isLocked // com.davils.kommit.core.worktree/Worktree.isLocked|{}isLocked[0]
+        final fun <get-isLocked>(): kotlin/Boolean // com.davils.kommit.core.worktree/Worktree.isLocked.<get-isLocked>|<get-isLocked>(){}[0]
+    final val isPrunable // com.davils.kommit.core.worktree/Worktree.isPrunable|{}isPrunable[0]
+        final fun <get-isPrunable>(): kotlin/Boolean // com.davils.kommit.core.worktree/Worktree.isPrunable.<get-isPrunable>|<get-isPrunable>(){}[0]
+    final val path // com.davils.kommit.core.worktree/Worktree.path|{}path[0]
+        final fun <get-path>(): kotlin/String // com.davils.kommit.core.worktree/Worktree.path.<get-path>|<get-path>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.worktree/Worktree.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kommit.core.worktree/Worktree.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.worktree/Worktree.toString|toString(){}[0]
+}
+
+final class com.davils.kommit.core.worktree/Worktrees { // com.davils.kommit.core.worktree/Worktrees|null[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.worktree/Worktrees.toString|toString(){}[0]
+    final suspend fun add(kotlin/String, com.davils.kommit.core.ref/RefName? = ..., kotlin/Boolean = ..., com.davils.kommit.core.ref/Revision? = ...): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.worktree/Worktrees.add|add(kotlin.String;com.davils.kommit.core.ref.RefName?;kotlin.Boolean;com.davils.kommit.core.ref.Revision?){}[0]
+    final suspend fun list(): com.davils.kore.core.outcome/Outcome<kotlin.collections/List<com.davils.kommit.core.worktree/Worktree>, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.worktree/Worktrees.list|list(){}[0]
+    final suspend fun prune(): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.worktree/Worktrees.prune|prune(){}[0]
+    final suspend fun remove(kotlin/String, kotlin/Boolean = ...): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core.worktree/Worktrees.remove|remove(kotlin.String;kotlin.Boolean){}[0]
+}
+
+final class com.davils.kommit.core/Contents { // com.davils.kommit.core/Contents|null[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core/Contents.toString|toString(){}[0]
+    final suspend fun exists(com.davils.kommit.core.ref/Revision, kotlin/String): com.davils.kore.core.outcome/Outcome<kotlin/Boolean, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Contents.exists|exists(com.davils.kommit.core.ref.Revision;kotlin.String){}[0]
+    final suspend fun read(com.davils.kommit.core.ref/Revision, kotlin/String): com.davils.kore.core.outcome/Outcome<kotlinx.io.bytestring/ByteString, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Contents.read|read(com.davils.kommit.core.ref.Revision;kotlin.String){}[0]
+    final suspend fun readText(com.davils.kommit.core.ref/Revision, kotlin/String): com.davils.kore.core.outcome/Outcome<kotlin/String, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Contents.readText|readText(com.davils.kommit.core.ref.Revision;kotlin.String){}[0]
+}
+
 final class com.davils.kommit.core/Git { // com.davils.kommit.core/Git|null[0]
     final val configuration // com.davils.kommit.core/Git.configuration|{}configuration[0]
         final fun <get-configuration>(): com.davils.kommit.core/GitConfiguration // com.davils.kommit.core/Git.configuration.<get-configuration>|<get-configuration>(){}[0]
 
     final fun toString(): kotlin/String // com.davils.kommit.core/Git.toString|toString(){}[0]
-    final suspend fun clone(com.davils.kommit.core.ref/RemoteUrl, kotlin/String, com.davils.kommit.core.ref/RefName? = ..., kotlin/Int? = ..., kotlin/Boolean = ...): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core/Repository, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Git.clone|clone(com.davils.kommit.core.ref.RemoteUrl;kotlin.String;com.davils.kommit.core.ref.RefName?;kotlin.Int?;kotlin.Boolean){}[0]
+    final suspend fun clone(com.davils.kommit.core.ref/RemoteUrl, kotlin/String, kotlin/Function1<com.davils.kommit.core.transfer/CloneOptionsBuilder, kotlin/Unit> = ...): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core/Repository, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Git.clone|clone(com.davils.kommit.core.ref.RemoteUrl;kotlin.String;kotlin.Function1<com.davils.kommit.core.transfer.CloneOptionsBuilder,kotlin.Unit>){}[0]
     final suspend fun init(kotlin/String, kotlin/Boolean = ..., com.davils.kommit.core.ref/RefName? = ...): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core/Repository, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Git.init|init(kotlin.String;kotlin.Boolean;com.davils.kommit.core.ref.RefName?){}[0]
     final suspend fun open(kotlin/String): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core/Repository, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Git.open|open(kotlin.String){}[0]
     final suspend fun version(): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core/GitVersion, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Git.version|version(){}[0]
@@ -394,17 +1091,27 @@ final class com.davils.kommit.core/GitBuilder : com.davils.kore.core.dsl/Validat
     final var executable // com.davils.kommit.core/GitBuilder.executable|{}executable[0]
         final fun <get-executable>(): kotlin/String // com.davils.kommit.core/GitBuilder.executable.<get-executable>|<get-executable>(){}[0]
         final fun <set-executable>(kotlin/String) // com.davils.kommit.core/GitBuilder.executable.<set-executable>|<set-executable>(kotlin.String){}[0]
+    final var hooks // com.davils.kommit.core/GitBuilder.hooks|{}hooks[0]
+        final fun <get-hooks>(): com.davils.kommit.core/Hooks // com.davils.kommit.core/GitBuilder.hooks.<get-hooks>|<get-hooks>(){}[0]
+        final fun <set-hooks>(com.davils.kommit.core/Hooks) // com.davils.kommit.core/GitBuilder.hooks.<set-hooks>|<set-hooks>(com.davils.kommit.core.Hooks){}[0]
     final var networkTimeout // com.davils.kommit.core/GitBuilder.networkTimeout|{}networkTimeout[0]
         final fun <get-networkTimeout>(): kotlin.time/Duration // com.davils.kommit.core/GitBuilder.networkTimeout.<get-networkTimeout>|<get-networkTimeout>(){}[0]
         final fun <set-networkTimeout>(kotlin.time/Duration) // com.davils.kommit.core/GitBuilder.networkTimeout.<set-networkTimeout>|<set-networkTimeout>(kotlin.time.Duration){}[0]
     final var outputLimit // com.davils.kommit.core/GitBuilder.outputLimit|{}outputLimit[0]
         final fun <get-outputLimit>(): kotlin/Int // com.davils.kommit.core/GitBuilder.outputLimit.<get-outputLimit>|<get-outputLimit>(){}[0]
         final fun <set-outputLimit>(kotlin/Int) // com.davils.kommit.core/GitBuilder.outputLimit.<set-outputLimit>|<set-outputLimit>(kotlin.Int){}[0]
+    final var signing // com.davils.kommit.core/GitBuilder.signing|{}signing[0]
+        final fun <get-signing>(): com.davils.kommit.core/Signing // com.davils.kommit.core/GitBuilder.signing.<get-signing>|<get-signing>(){}[0]
+        final fun <set-signing>(com.davils.kommit.core/Signing) // com.davils.kommit.core/GitBuilder.signing.<set-signing>|<set-signing>(com.davils.kommit.core.Signing){}[0]
     final var timeout // com.davils.kommit.core/GitBuilder.timeout|{}timeout[0]
         final fun <get-timeout>(): kotlin.time/Duration // com.davils.kommit.core/GitBuilder.timeout.<get-timeout>|<get-timeout>(){}[0]
         final fun <set-timeout>(kotlin.time/Duration) // com.davils.kommit.core/GitBuilder.timeout.<set-timeout>|<set-timeout>(kotlin.time.Duration){}[0]
+    final var transports // com.davils.kommit.core/GitBuilder.transports|{}transports[0]
+        final fun <get-transports>(): kotlin.collections/Set<com.davils.kommit.core/Transport> // com.davils.kommit.core/GitBuilder.transports.<get-transports>|<get-transports>(){}[0]
+        final fun <set-transports>(kotlin.collections/Set<com.davils.kommit.core/Transport>) // com.davils.kommit.core/GitBuilder.transports.<set-transports>|<set-transports>(kotlin.collections.Set<com.davils.kommit.core.Transport>){}[0]
 
     final fun logging(kotlin/Function1<com.davils.kommit.core.log/GitLoggingBuilder, kotlin/Unit>) // com.davils.kommit.core/GitBuilder.logging|logging(kotlin.Function1<com.davils.kommit.core.log.GitLoggingBuilder,kotlin.Unit>){}[0]
+    final fun metrics(kotlin/Function1<com.davils.kommit.core.metrics/GitMetricsBuilder, kotlin/Unit>) // com.davils.kommit.core/GitBuilder.metrics|metrics(kotlin.Function1<com.davils.kommit.core.metrics.GitMetricsBuilder,kotlin.Unit>){}[0]
 
     final object Companion { // com.davils.kommit.core/GitBuilder.Companion|null[0]
         final const val DEFAULT_EXECUTABLE // com.davils.kommit.core/GitBuilder.Companion.DEFAULT_EXECUTABLE|{}DEFAULT_EXECUTABLE[0]
@@ -426,14 +1133,22 @@ final class com.davils.kommit.core/GitConfiguration : com.davils.kore.core.valid
         final fun <get-environment>(): com.davils.knot.environment/Environment // com.davils.kommit.core/GitConfiguration.environment.<get-environment>|<get-environment>(){}[0]
     final val executable // com.davils.kommit.core/GitConfiguration.executable|{}executable[0]
         final fun <get-executable>(): kotlin/String // com.davils.kommit.core/GitConfiguration.executable.<get-executable>|<get-executable>(){}[0]
+    final val hooks // com.davils.kommit.core/GitConfiguration.hooks|{}hooks[0]
+        final fun <get-hooks>(): com.davils.kommit.core/Hooks // com.davils.kommit.core/GitConfiguration.hooks.<get-hooks>|<get-hooks>(){}[0]
     final val logging // com.davils.kommit.core/GitConfiguration.logging|{}logging[0]
         final fun <get-logging>(): com.davils.kommit.core.log/GitLogging // com.davils.kommit.core/GitConfiguration.logging.<get-logging>|<get-logging>(){}[0]
+    final val metrics // com.davils.kommit.core/GitConfiguration.metrics|{}metrics[0]
+        final fun <get-metrics>(): com.davils.kommit.core.metrics/GitMetrics // com.davils.kommit.core/GitConfiguration.metrics.<get-metrics>|<get-metrics>(){}[0]
     final val networkTimeout // com.davils.kommit.core/GitConfiguration.networkTimeout|{}networkTimeout[0]
         final fun <get-networkTimeout>(): kotlin.time/Duration // com.davils.kommit.core/GitConfiguration.networkTimeout.<get-networkTimeout>|<get-networkTimeout>(){}[0]
     final val outputLimit // com.davils.kommit.core/GitConfiguration.outputLimit|{}outputLimit[0]
         final fun <get-outputLimit>(): kotlin/Int // com.davils.kommit.core/GitConfiguration.outputLimit.<get-outputLimit>|<get-outputLimit>(){}[0]
+    final val signing // com.davils.kommit.core/GitConfiguration.signing|{}signing[0]
+        final fun <get-signing>(): com.davils.kommit.core/Signing // com.davils.kommit.core/GitConfiguration.signing.<get-signing>|<get-signing>(){}[0]
     final val timeout // com.davils.kommit.core/GitConfiguration.timeout|{}timeout[0]
         final fun <get-timeout>(): kotlin.time/Duration // com.davils.kommit.core/GitConfiguration.timeout.<get-timeout>|<get-timeout>(){}[0]
+    final val transports // com.davils.kommit.core/GitConfiguration.transports|{}transports[0]
+        final fun <get-transports>(): kotlin.collections/Set<com.davils.kommit.core/Transport> // com.davils.kommit.core/GitConfiguration.transports.<get-transports>|<get-transports>(){}[0]
 
     final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kommit.core/GitConfiguration.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
     final fun toString(): kotlin/String // com.davils.kommit.core/GitConfiguration.toString|toString(){}[0]
@@ -463,25 +1178,49 @@ final class com.davils.kommit.core/Repository { // com.davils.kommit.core/Reposi
         final fun <get-branches>(): com.davils.kommit.core.ref/Branches // com.davils.kommit.core/Repository.branches.<get-branches>|<get-branches>(){}[0]
     final val config // com.davils.kommit.core/Repository.config|{}config[0]
         final fun <get-config>(): com.davils.kommit.core/RepositoryConfig // com.davils.kommit.core/Repository.config.<get-config>|<get-config>(){}[0]
+    final val contents // com.davils.kommit.core/Repository.contents|{}contents[0]
+        final fun <get-contents>(): com.davils.kommit.core/Contents // com.davils.kommit.core/Repository.contents.<get-contents>|<get-contents>(){}[0]
+    final val gitDirectory // com.davils.kommit.core/Repository.gitDirectory|{}gitDirectory[0]
+        final fun <get-gitDirectory>(): kotlin/String // com.davils.kommit.core/Repository.gitDirectory.<get-gitDirectory>|<get-gitDirectory>(){}[0]
+    final val history // com.davils.kommit.core/Repository.history|{}history[0]
+        final fun <get-history>(): com.davils.kommit.core.history/History // com.davils.kommit.core/Repository.history.<get-history>|<get-history>(){}[0]
     final val isBare // com.davils.kommit.core/Repository.isBare|{}isBare[0]
         final fun <get-isBare>(): kotlin/Boolean // com.davils.kommit.core/Repository.isBare.<get-isBare>|<get-isBare>(){}[0]
+    final val operations // com.davils.kommit.core/Repository.operations|{}operations[0]
+        final fun <get-operations>(): com.davils.kommit.core.merge/Operations // com.davils.kommit.core/Repository.operations.<get-operations>|<get-operations>(){}[0]
     final val remotes // com.davils.kommit.core/Repository.remotes|{}remotes[0]
         final fun <get-remotes>(): com.davils.kommit.core.ref/Remotes // com.davils.kommit.core/Repository.remotes.<get-remotes>|<get-remotes>(){}[0]
     final val root // com.davils.kommit.core/Repository.root|{}root[0]
         final fun <get-root>(): kotlin/String // com.davils.kommit.core/Repository.root.<get-root>|<get-root>(){}[0]
+    final val stashes // com.davils.kommit.core/Repository.stashes|{}stashes[0]
+        final fun <get-stashes>(): com.davils.kommit.core.stash/Stashes // com.davils.kommit.core/Repository.stashes.<get-stashes>|<get-stashes>(){}[0]
+    final val submodules // com.davils.kommit.core/Repository.submodules|{}submodules[0]
+        final fun <get-submodules>(): com.davils.kommit.core.submodule/Submodules // com.davils.kommit.core/Repository.submodules.<get-submodules>|<get-submodules>(){}[0]
     final val tags // com.davils.kommit.core/Repository.tags|{}tags[0]
         final fun <get-tags>(): com.davils.kommit.core.ref/Tags // com.davils.kommit.core/Repository.tags.<get-tags>|<get-tags>(){}[0]
+    final val worktrees // com.davils.kommit.core/Repository.worktrees|{}worktrees[0]
+        final fun <get-worktrees>(): com.davils.kommit.core.worktree/Worktrees // com.davils.kommit.core/Repository.worktrees.<get-worktrees>|<get-worktrees>(){}[0]
 
     final fun toString(): kotlin/String // com.davils.kommit.core/Repository.toString|toString(){}[0]
     final suspend fun add(kotlin.collections/List<kotlin/String>): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.add|add(kotlin.collections.List<kotlin.String>){}[0]
     final suspend fun addAll(): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.addAll|addAll(){}[0]
+    final suspend fun changes(com.davils.kommit.core.ref/Revision, kotlin/Int = ...): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.diff/Patch, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.changes|changes(com.davils.kommit.core.ref.Revision;kotlin.Int){}[0]
+    final suspend fun checkout(com.davils.kommit.core.ref/Revision): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.checkout|checkout(com.davils.kommit.core.ref.Revision){}[0]
+    final suspend fun cherryPick(kotlin.collections/List<com.davils.kommit.core.ref/Revision>): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.merge/MergeResult, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.cherryPick|cherryPick(kotlin.collections.List<com.davils.kommit.core.ref.Revision>){}[0]
+    final suspend fun clean(kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ...): com.davils.kore.core.outcome/Outcome<kotlin.collections/List<kotlin/String>, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.clean|clean(kotlin.Boolean;kotlin.Boolean;kotlin.Boolean){}[0]
     final suspend fun commit(kotlin/String, com.davils.kommit.core.history/Signature? = ..., kotlin/Boolean = ..., kotlin/Boolean = ...): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.ref/ObjectId, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.commit|commit(kotlin.String;com.davils.kommit.core.history.Signature?;kotlin.Boolean;kotlin.Boolean){}[0]
     final suspend fun diff(com.davils.kommit.core.ref/Revision? = ..., com.davils.kommit.core.ref/Revision? = ..., kotlin/Boolean = ..., kotlin.collections/List<kotlin/String> = ...): com.davils.kore.core.outcome/Outcome<kotlin.collections/List<com.davils.kommit.core.history/FileChange>, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.diff|diff(com.davils.kommit.core.ref.Revision?;com.davils.kommit.core.ref.Revision?;kotlin.Boolean;kotlin.collections.List<kotlin.String>){}[0]
     final suspend fun log(com.davils.kommit.core.ref/Revision? = ..., kotlin/Int = ..., kotlin.collections/List<kotlin/String> = ...): com.davils.kore.core.outcome/Outcome<kotlin.collections/List<com.davils.kommit.core.history/Commit>, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.log|log(com.davils.kommit.core.ref.Revision?;kotlin.Int;kotlin.collections.List<kotlin.String>){}[0]
-    final suspend fun popStash(): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.popStash|popStash(){}[0]
+    final suspend fun merge(com.davils.kommit.core.ref/Revision, com.davils.kommit.core.merge/MergeMode = ..., kotlin/String? = ...): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.merge/MergeResult, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.merge|merge(com.davils.kommit.core.ref.Revision;com.davils.kommit.core.merge.MergeMode;kotlin.String?){}[0]
+    final suspend fun move(kotlin/String, kotlin/String): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.move|move(kotlin.String;kotlin.String){}[0]
+    final suspend fun patch(com.davils.kommit.core.diff/DiffOptions): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.diff/Patch, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.patch|patch(com.davils.kommit.core.diff.DiffOptions){}[0]
+    final suspend fun patch(kotlin/Function1<com.davils.kommit.core.diff/DiffOptionsBuilder, kotlin/Unit> = ...): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.diff/Patch, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.patch|patch(kotlin.Function1<com.davils.kommit.core.diff.DiffOptionsBuilder,kotlin.Unit>){}[0]
+    final suspend fun rebase(com.davils.kommit.core.ref/Revision, com.davils.kommit.core.ref/Revision? = ...): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.merge/MergeResult, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.rebase|rebase(com.davils.kommit.core.ref.Revision;com.davils.kommit.core.ref.Revision?){}[0]
     final suspend fun remove(kotlin.collections/List<kotlin/String>, kotlin/Boolean = ...): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.remove|remove(kotlin.collections.List<kotlin.String>;kotlin.Boolean){}[0]
+    final suspend fun reset(com.davils.kommit.core.ref/Revision = ..., com.davils.kommit.core/ResetMode = ...): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.reset|reset(com.davils.kommit.core.ref.Revision;com.davils.kommit.core.ResetMode){}[0]
     final suspend fun resolve(com.davils.kommit.core.ref/Revision): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.ref/ObjectId, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.resolve|resolve(com.davils.kommit.core.ref.Revision){}[0]
-    final suspend fun stash(kotlin/String? = ...): com.davils.kore.core.outcome/Outcome<kotlin/Boolean, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.stash|stash(kotlin.String?){}[0]
+    final suspend fun restore(kotlin.collections/List<kotlin/String>, com.davils.kommit.core.ref/Revision? = ..., kotlin/Boolean = ..., kotlin/Boolean = ...): com.davils.kore.core.outcome/Outcome<kotlin/Unit, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.restore|restore(kotlin.collections.List<kotlin.String>;com.davils.kommit.core.ref.Revision?;kotlin.Boolean;kotlin.Boolean){}[0]
+    final suspend fun revert(kotlin.collections/List<com.davils.kommit.core.ref/Revision>): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.merge/MergeResult, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.revert|revert(kotlin.collections.List<com.davils.kommit.core.ref.Revision>){}[0]
     final suspend fun status(): com.davils.kore.core.outcome/Outcome<com.davils.kommit.core.status/Status, com.davils.kommit.core/GitFailure> // com.davils.kommit.core/Repository.status|status(){}[0]
 
     final object Companion { // com.davils.kommit.core/Repository.Companion|null[0]
@@ -582,6 +1321,22 @@ final value class com.davils.kommit.core.ref/Revision { // com.davils.kommit.cor
     }
 }
 
+final value class com.davils.kommit.core.stash/StashIndex { // com.davils.kommit.core.stash/StashIndex|null[0]
+    constructor <init>(kotlin/Int) // com.davils.kommit.core.stash/StashIndex.<init>|<init>(kotlin.Int){}[0]
+
+    final val value // com.davils.kommit.core.stash/StashIndex.value|{}value[0]
+        final fun <get-value>(): kotlin/Int // com.davils.kommit.core.stash/StashIndex.value.<get-value>|<get-value>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kommit.core.stash/StashIndex.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kommit.core.stash/StashIndex.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kommit.core.stash/StashIndex.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kommit.core.stash/StashIndex.Companion|null[0]
+        final val NEWEST // com.davils.kommit.core.stash/StashIndex.Companion.NEWEST|{}NEWEST[0]
+            final fun <get-NEWEST>(): com.davils.kommit.core.stash/StashIndex // com.davils.kommit.core.stash/StashIndex.Companion.NEWEST.<get-NEWEST>|<get-NEWEST>(){}[0]
+    }
+}
+
 final value class com.davils.kommit.core/ConfigKey { // com.davils.kommit.core/ConfigKey|null[0]
     constructor <init>(kotlin/String) // com.davils.kommit.core/ConfigKey.<init>|<init>(kotlin.String){}[0]
 
@@ -599,10 +1354,14 @@ final value class com.davils.kommit.core/ConfigKey { // com.davils.kommit.core/C
 }
 
 final object com.davils.kommit.core/GitLimits { // com.davils.kommit.core/GitLimits|null[0]
+    final const val MAX_COMMITS_PER_OPERATION // com.davils.kommit.core/GitLimits.MAX_COMMITS_PER_OPERATION|{}MAX_COMMITS_PER_OPERATION[0]
+        final fun <get-MAX_COMMITS_PER_OPERATION>(): kotlin/Int // com.davils.kommit.core/GitLimits.MAX_COMMITS_PER_OPERATION.<get-MAX_COMMITS_PER_OPERATION>|<get-MAX_COMMITS_PER_OPERATION>(){}[0]
     final const val MAX_CONFIG_KEY_LENGTH // com.davils.kommit.core/GitLimits.MAX_CONFIG_KEY_LENGTH|{}MAX_CONFIG_KEY_LENGTH[0]
         final fun <get-MAX_CONFIG_KEY_LENGTH>(): kotlin/Int // com.davils.kommit.core/GitLimits.MAX_CONFIG_KEY_LENGTH.<get-MAX_CONFIG_KEY_LENGTH>|<get-MAX_CONFIG_KEY_LENGTH>(){}[0]
     final const val MAX_CONFIG_VALUE_LENGTH // com.davils.kommit.core/GitLimits.MAX_CONFIG_VALUE_LENGTH|{}MAX_CONFIG_VALUE_LENGTH[0]
         final fun <get-MAX_CONFIG_VALUE_LENGTH>(): kotlin/Int // com.davils.kommit.core/GitLimits.MAX_CONFIG_VALUE_LENGTH.<get-MAX_CONFIG_VALUE_LENGTH>|<get-MAX_CONFIG_VALUE_LENGTH>(){}[0]
+    final const val MAX_CONTEXT_LINES // com.davils.kommit.core/GitLimits.MAX_CONTEXT_LINES|{}MAX_CONTEXT_LINES[0]
+        final fun <get-MAX_CONTEXT_LINES>(): kotlin/Int // com.davils.kommit.core/GitLimits.MAX_CONTEXT_LINES.<get-MAX_CONTEXT_LINES>|<get-MAX_CONTEXT_LINES>(){}[0]
     final const val MAX_DEPTH // com.davils.kommit.core/GitLimits.MAX_DEPTH|{}MAX_DEPTH[0]
         final fun <get-MAX_DEPTH>(): kotlin/Int // com.davils.kommit.core/GitLimits.MAX_DEPTH.<get-MAX_DEPTH>|<get-MAX_DEPTH>(){}[0]
     final const val MAX_DETAIL_LENGTH // com.davils.kommit.core/GitLimits.MAX_DETAIL_LENGTH|{}MAX_DETAIL_LENGTH[0]
@@ -617,10 +1376,16 @@ final object com.davils.kommit.core/GitLimits { // com.davils.kommit.core/GitLim
         final fun <get-MAX_PATHS>(): kotlin/Int // com.davils.kommit.core/GitLimits.MAX_PATHS.<get-MAX_PATHS>|<get-MAX_PATHS>(){}[0]
     final const val MAX_PATH_LENGTH // com.davils.kommit.core/GitLimits.MAX_PATH_LENGTH|{}MAX_PATH_LENGTH[0]
         final fun <get-MAX_PATH_LENGTH>(): kotlin/Int // com.davils.kommit.core/GitLimits.MAX_PATH_LENGTH.<get-MAX_PATH_LENGTH>|<get-MAX_PATH_LENGTH>(){}[0]
+    final const val MAX_RECORD_LENGTH // com.davils.kommit.core/GitLimits.MAX_RECORD_LENGTH|{}MAX_RECORD_LENGTH[0]
+        final fun <get-MAX_RECORD_LENGTH>(): kotlin/Int // com.davils.kommit.core/GitLimits.MAX_RECORD_LENGTH.<get-MAX_RECORD_LENGTH>|<get-MAX_RECORD_LENGTH>(){}[0]
     final const val MAX_REVISION_LENGTH // com.davils.kommit.core/GitLimits.MAX_REVISION_LENGTH|{}MAX_REVISION_LENGTH[0]
         final fun <get-MAX_REVISION_LENGTH>(): kotlin/Int // com.davils.kommit.core/GitLimits.MAX_REVISION_LENGTH.<get-MAX_REVISION_LENGTH>|<get-MAX_REVISION_LENGTH>(){}[0]
     final const val MAX_SIGNATURE_LENGTH // com.davils.kommit.core/GitLimits.MAX_SIGNATURE_LENGTH|{}MAX_SIGNATURE_LENGTH[0]
         final fun <get-MAX_SIGNATURE_LENGTH>(): kotlin/Int // com.davils.kommit.core/GitLimits.MAX_SIGNATURE_LENGTH.<get-MAX_SIGNATURE_LENGTH>|<get-MAX_SIGNATURE_LENGTH>(){}[0]
+    final const val MAX_SKIP // com.davils.kommit.core/GitLimits.MAX_SKIP|{}MAX_SKIP[0]
+        final fun <get-MAX_SKIP>(): kotlin/Int // com.davils.kommit.core/GitLimits.MAX_SKIP.<get-MAX_SKIP>|<get-MAX_SKIP>(){}[0]
+    final const val MAX_STASH_INDEX // com.davils.kommit.core/GitLimits.MAX_STASH_INDEX|{}MAX_STASH_INDEX[0]
+        final fun <get-MAX_STASH_INDEX>(): kotlin/Int // com.davils.kommit.core/GitLimits.MAX_STASH_INDEX.<get-MAX_STASH_INDEX>|<get-MAX_STASH_INDEX>(){}[0]
     final const val MAX_URL_LENGTH // com.davils.kommit.core/GitLimits.MAX_URL_LENGTH|{}MAX_URL_LENGTH[0]
         final fun <get-MAX_URL_LENGTH>(): kotlin/Int // com.davils.kommit.core/GitLimits.MAX_URL_LENGTH.<get-MAX_URL_LENGTH>|<get-MAX_URL_LENGTH>(){}[0]
 }
@@ -628,10 +1393,18 @@ final object com.davils.kommit.core/GitLimits { // com.davils.kommit.core/GitLim
 final object com.davils.kommit.core/GitViolationCodes { // com.davils.kommit.core/GitViolationCodes|null[0]
     final val INVALID_AUTHORIZATION // com.davils.kommit.core/GitViolationCodes.INVALID_AUTHORIZATION|{}INVALID_AUTHORIZATION[0]
         final fun <get-INVALID_AUTHORIZATION>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kommit.core/GitViolationCodes.INVALID_AUTHORIZATION.<get-INVALID_AUTHORIZATION>|<get-INVALID_AUTHORIZATION>(){}[0]
+    final val INVALID_COUNT // com.davils.kommit.core/GitViolationCodes.INVALID_COUNT|{}INVALID_COUNT[0]
+        final fun <get-INVALID_COUNT>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kommit.core/GitViolationCodes.INVALID_COUNT.<get-INVALID_COUNT>|<get-INVALID_COUNT>(){}[0]
     final val INVALID_EXECUTABLE // com.davils.kommit.core/GitViolationCodes.INVALID_EXECUTABLE|{}INVALID_EXECUTABLE[0]
         final fun <get-INVALID_EXECUTABLE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kommit.core/GitViolationCodes.INVALID_EXECUTABLE.<get-INVALID_EXECUTABLE>|<get-INVALID_EXECUTABLE>(){}[0]
     final val INVALID_OUTPUT_LIMIT // com.davils.kommit.core/GitViolationCodes.INVALID_OUTPUT_LIMIT|{}INVALID_OUTPUT_LIMIT[0]
         final fun <get-INVALID_OUTPUT_LIMIT>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kommit.core/GitViolationCodes.INVALID_OUTPUT_LIMIT.<get-INVALID_OUTPUT_LIMIT>|<get-INVALID_OUTPUT_LIMIT>(){}[0]
+    final val INVALID_PATHS // com.davils.kommit.core/GitViolationCodes.INVALID_PATHS|{}INVALID_PATHS[0]
+        final fun <get-INVALID_PATHS>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kommit.core/GitViolationCodes.INVALID_PATHS.<get-INVALID_PATHS>|<get-INVALID_PATHS>(){}[0]
+    final val INVALID_SPAN // com.davils.kommit.core/GitViolationCodes.INVALID_SPAN|{}INVALID_SPAN[0]
+        final fun <get-INVALID_SPAN>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kommit.core/GitViolationCodes.INVALID_SPAN.<get-INVALID_SPAN>|<get-INVALID_SPAN>(){}[0]
+    final val INVALID_TEXT // com.davils.kommit.core/GitViolationCodes.INVALID_TEXT|{}INVALID_TEXT[0]
+        final fun <get-INVALID_TEXT>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kommit.core/GitViolationCodes.INVALID_TEXT.<get-INVALID_TEXT>|<get-INVALID_TEXT>(){}[0]
     final val INVALID_TIMEOUT // com.davils.kommit.core/GitViolationCodes.INVALID_TIMEOUT|{}INVALID_TIMEOUT[0]
         final fun <get-INVALID_TIMEOUT>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kommit.core/GitViolationCodes.INVALID_TIMEOUT.<get-INVALID_TIMEOUT>|<get-INVALID_TIMEOUT>(){}[0]
 }

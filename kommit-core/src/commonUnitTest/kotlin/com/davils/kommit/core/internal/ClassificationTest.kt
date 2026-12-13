@@ -23,6 +23,9 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 
 private const val FATAL: Int = 128
+private const val MERGE: String = "merge"
+private const val STATUS: String = "status"
+private const val COMMIT: String = "commit"
 
 class ClassificationTest : FunSpec({
     test("tells the failures of git apart by what git says") {
@@ -31,28 +34,54 @@ class ClassificationTest : FunSpec({
             "fatal: Authentication failed for 'https://example.com/'" to GitFailure.AuthenticationFailed::class,
             "fatal: could not read Username for 'https://example.com': terminal prompts disabled" to
                 GitFailure.AuthenticationFailed::class,
+            "Host key verification failed." to GitFailure.AuthenticationFailed::class,
             "fatal: a branch named 'main' already exists" to GitFailure.AlreadyExists::class,
-            "error: Your local changes to the following files would be overwritten by checkout" to
+            "error: Your local changes to the following files would be overwritten by checkout:" to
                 GitFailure.Conflict::class,
             "fatal: Not possible to fast-forward, aborting." to GitFailure.Conflict::class,
             "fatal: ambiguous argument 'nope': unknown revision or path not in the working tree." to
                 GitFailure.UnknownRevision::class,
             "error: pathspec 'x' did not match any file(s) known to git" to GitFailure.UnknownRevision::class,
+            "fatal: repository 'https://example.com/a.git/' not found" to GitFailure.UnknownRevision::class,
             "fatal: something else" to GitFailure.Failed::class,
         )
 
         cases.forEach { [error, type] ->
-            val failure = classify(GitOutput(exitCode = FATAL, output = "", error = error))
+            val failure = classify(GitOutput(exitCode = FATAL, output = "", error = error), MERGE)
             failure::class shouldBe type
         }
     }
 
-    test("reads the standard output too and cuts the detail") {
-        val nothing = classify(GitOutput(exitCode = 1, output = "nothing to commit, working tree clean", error = ""))
-        val long = classify(GitOutput(exitCode = 2, output = "", error = "x".repeat(GitLimits.MAX_DETAIL_LENGTH * 2)))
+    test("never reads names, paths or the output of a command") {
+        val quoted = "error: pathspec 'authentication failed' did not match any file(s) known to git"
+        val listed = """
+            |error: The following untracked files would be removed:
+            |${"\t"}already exists
+        """.trimMargin()
+        val written = GitOutput(exitCode = 1, output = "conflict.txt | 2 +-\nauthentication failed\n", error = "")
 
-        nothing shouldBe GitFailure.NothingToCommit
-        long.shouldBeInstanceOf<GitFailure.Failed>().detail.length shouldBe GitLimits.MAX_DETAIL_LENGTH
-        long.exitCode shouldBe 2
+        classify(GitOutput(exitCode = 1, output = "", error = quoted), STATUS)
+            .shouldBeInstanceOf<GitFailure.UnknownRevision>()
+        classify(GitOutput(exitCode = 1, output = "", error = listed), STATUS).shouldBeInstanceOf<GitFailure.Failed>()
+        classify(written, MERGE).shouldBeInstanceOf<GitFailure.Failed>()
+    }
+
+    test("a conflict or an empty commit belongs to the commands that report it") {
+        val conflict = GitOutput(exitCode = 1, output = "CONFLICT (content): Merge conflict in a.txt\n", error = "")
+        val nothing = GitOutput(exitCode = 1, output = "nothing to commit, working tree clean", error = "")
+
+        classify(conflict, MERGE).shouldBeInstanceOf<GitFailure.Conflict>()
+        classify(conflict, STATUS).shouldBeInstanceOf<GitFailure.Failed>()
+        classify(nothing, COMMIT) shouldBe GitFailure.NothingToCommit
+        classify(nothing, MERGE).shouldBeInstanceOf<GitFailure.Failed>()
+    }
+
+    test("cuts the detail and keeps the exit code") {
+        val long = GitOutput(exitCode = 2, output = "", error = "x".repeat(GitLimits.MAX_DETAIL_LENGTH * 2))
+
+        val failure = classify(long, STATUS).shouldBeInstanceOf<GitFailure.Failed>()
+
+        failure.detail.length shouldBe GitLimits.MAX_DETAIL_LENGTH
+        failure.exitCode shouldBe 2
     }
 })

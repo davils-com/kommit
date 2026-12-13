@@ -22,4 +22,7 @@ internal class GitRequest(
     val input: String? = null,
     val isNetwork: Boolean = false,
     val acceptedExitCodes: Set<Int> = emptySet(),
-)
+    val variables: Map<String, String> = emptyMap(),
+) {
+    val subcommand: String get() = arguments.first()
+}

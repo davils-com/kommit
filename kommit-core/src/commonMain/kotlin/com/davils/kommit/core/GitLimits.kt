@@ -108,4 +108,39 @@ public object GitLimits {
      * @since 1.0.0
      */
     public const val MAX_DETAIL_LENGTH: Int = 4_096
+
+    /**
+     * The highest index of a stash entry kommit addresses, see [com.davils.kommit.core.stash.StashIndex].
+     *
+     * @since 1.0.0
+     */
+    public const val MAX_STASH_INDEX: Int = 100_000
+
+    /**
+     * The most commits a history skips before it starts, see [com.davils.kommit.core.history.LogQuery].
+     *
+     * @since 1.0.0
+     */
+    public const val MAX_SKIP: Int = 10_000_000
+
+    /**
+     * The most lines of context a patch shows around every change.
+     *
+     * @since 1.0.0
+     */
+    public const val MAX_CONTEXT_LINES: Int = 10_000
+
+    /**
+     * The most bytes of one record that a streamed history reads, such as one commit with its message.
+     *
+     * @since 1.0.0
+     */
+    public const val MAX_RECORD_LENGTH: Int = 4 * 1_024 * 1_024
+
+    /**
+     * The most commits one cherry-pick or revert applies.
+     *
+     * @since 1.0.0
+     */
+    public const val MAX_COMMITS_PER_OPERATION: Int = 1_024
 }

@@ -20,6 +20,7 @@ import com.davils.kommit.core.internal.NUL
 
 private const val PATHS_MESSAGE: String = "At most ${GitLimits.MAX_PATHS} paths of 1 to ${GitLimits.MAX_PATH_LENGTH} " +
     "characters without NUL"
+private const val COMMITS_MESSAGE: String = "Between 1 and ${GitLimits.MAX_COMMITS_PER_OPERATION} commits"
 private const val MESSAGE_MESSAGE: String = "A message is 1 to ${GitLimits.MAX_MESSAGE_LENGTH} characters without NUL"
 
 internal fun requirePaths(paths: List<String>, isEmptyAllowed: Boolean = false) {
@@ -29,4 +30,8 @@ internal fun requirePaths(paths: List<String>, isEmptyAllowed: Boolean = false) 
 
 internal fun requireMessage(message: String) {
     require(isBounded(message, GitLimits.MAX_MESSAGE_LENGTH) && NUL !in message) { MESSAGE_MESSAGE }
+}
+
+internal fun requireCommits(commits: List<Any>) {
+    require(commits.size in 1..GitLimits.MAX_COMMITS_PER_OPERATION) { COMMITS_MESSAGE }
 }

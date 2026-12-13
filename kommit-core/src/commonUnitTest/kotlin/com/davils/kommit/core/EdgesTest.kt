@@ -36,6 +36,7 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 
+private const val REV_PARSE: String = "rev-parse"
 private const val GIT: String = "git"
 private const val ROOT: String = "/repo"
 private const val TOO_DEEP: Int = GitLimits.MAX_DEPTH + 1
@@ -58,9 +59,9 @@ class EdgesTest : FunSpec({
         lines.contains("init --quiet -- /plain") shouldBe true
         lines.any { line -> line.endsWith("--end-of-options v1..HEAD -- src") } shouldBe true
         lines.contains("branch --end-of-options main HEAD~1") shouldBe true
-        lines.contains("fetch --quiet") shouldBe true
-        lines.contains("pull --quiet --no-rebase") shouldBe true
-        lines.contains("pull --quiet --ff-only origin") shouldBe true
+        lines.contains("fetch --quiet --end-of-options") shouldBe true
+        lines.contains("pull --quiet --no-rebase --end-of-options") shouldBe true
+        lines.contains("pull --quiet --ff-only --end-of-options origin") shouldBe true
     }
 
     test("arguments beyond the limits throw") {
@@ -68,7 +69,7 @@ class EdgesTest : FunSpec({
         val repository = requireNotNull(git.open(ROOT).getOrNull())
         val longValue = "x".repeat(GitLimits.MAX_CONFIG_VALUE_LENGTH + 1)
 
-        shouldThrow<IllegalArgumentException> { git.clone(url = RemoteUrl("/a"), directory = "/b", depth = TOO_DEEP) }
+        shouldThrow<ValidationException> { git.clone(url = RemoteUrl("/a"), directory = "/b") { depth = TOO_DEEP } }
         shouldThrow<IllegalArgumentException> { repository.log(maxCount = TOO_MANY) }
         shouldThrow<IllegalArgumentException> { repository.config.set(ConfigKey("a.b"), longValue) }
         shouldThrow<ValidationException> { git(launcher()) { outputLimit = Int.MAX_VALUE } }
@@ -92,7 +93,8 @@ class EdgesTest : FunSpec({
 private fun launcher(): ScriptedLauncher {
     val launcher = ScriptedLauncher(fallback = TestProcessResults.exited())
     launcher.on(GIT, "version", result = TestProcessResults.exited(output = "git version $CURRENT_VERSION"))
-    launcher.on(GIT, "rev-parse", "--is-bare-repository", result = TestProcessResults.exited(output = "false\n/r\n"))
-    launcher.on(GIT, "rev-parse", "--show-toplevel", result = TestProcessResults.exited(output = "$ROOT\n"))
+    launcher.on(GIT, REV_PARSE, "--is-bare-repository", result = TestProcessResults.exited(output = "false\n/r\n"))
+    launcher.on(GIT, REV_PARSE, "--show-toplevel", result = TestProcessResults.exited(output = "$ROOT\n"))
+    launcher.on(GIT, REV_PARSE, "--verify", "--quiet", result = TestProcessResults.exited(exitCode = 1))
     return launcher
 }

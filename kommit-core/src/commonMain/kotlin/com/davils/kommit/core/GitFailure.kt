@@ -67,6 +67,14 @@ public sealed interface GitFailure {
     public data object Unreadable : GitFailure
 
     /**
+     * No merge, rebase, cherry-pick or revert is in progress that could be aborted, resumed or skipped; a merge has
+     * no step to skip either.
+     *
+     * @since 1.0.0
+     */
+    public data object NoOperationInProgress : GitFailure
+
+    /**
      * Git did not start.
      *
      * @property reason why, such as [StartFailure.NotFound] when git is not installed on the `PATH`.

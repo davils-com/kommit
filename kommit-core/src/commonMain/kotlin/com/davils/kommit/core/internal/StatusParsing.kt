@@ -21,11 +21,20 @@ package com.davils.kommit.core.internal
 import com.davils.kommit.core.ref.ObjectId
 import com.davils.kommit.core.ref.RefName
 import com.davils.kommit.core.status.BranchState
+import com.davils.kommit.core.status.ConflictKind
 import com.davils.kommit.core.status.FileState
 import com.davils.kommit.core.status.Status
 import com.davils.kommit.core.status.StatusEntry
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.collection.immutableList
+
+internal val STATUS_ARGUMENTS: List<String> = listOf(
+    "status",
+    "--porcelain=v2",
+    "-z",
+    "--branch",
+    "--untracked-files=all",
+)
 
 private const val HEADER: String = "# "
 private const val OID: String = "branch.oid"
@@ -49,10 +58,11 @@ private val states: Map<Char, FileState> = mapOf(
     'C' to FileState.Copied,
     'U' to FileState.Unmerged,
 )
+private val conflicts: Map<String, ConflictKind> = ConflictKind.entries.associateBy { kind -> kind.code }
 private val kinds: Map<Char, (String, String?) -> StatusEntry?> = mapOf(
     '1' to { record, _ -> changed(record = record, fields = ORDINARY_FIELDS, original = null) },
     '2' to { record, original -> changed(record = record, fields = RENAMED_FIELDS, original = original) },
-    'u' to { record, _ -> changed(record = record, fields = UNMERGED_FIELDS, original = null) },
+    'u' to { record, _ -> unmerged(record) },
     '?' to { record, _ -> untracked(record) },
 )
 
@@ -111,6 +121,20 @@ private fun changed(record: String, fields: Int, original: String?): StatusEntry
     val isComplete = parts.size == fields && code.length == 2
     if (!isComplete || staged == null || unstaged == null) return null
     return StatusEntry(path = parts.last(), previousPath = original, staged = staged, unstaged = unstaged)
+}
+
+private fun unmerged(record: String): StatusEntry? {
+    val code = record.split(' ', limit = UNMERGED_FIELDS).getOrNull(STATE_FIELD)
+    val kind = conflicts[code]
+    val entry = changed(record = record, fields = UNMERGED_FIELDS, original = null)
+    if (kind == null || entry == null) return null
+    return StatusEntry(
+        path = entry.path,
+        previousPath = null,
+        staged = entry.staged,
+        unstaged = entry.unstaged,
+        conflict = kind,
+    )
 }
 
 private fun untracked(record: String): StatusEntry = StatusEntry(

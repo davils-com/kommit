@@ -20,6 +20,7 @@ import com.davils.kommit.core.fixture.failure
 import com.davils.kommit.core.fixture.first
 import com.davils.kommit.core.fixture.isEmpty
 import com.davils.kommit.core.fixture.isFailed
+import com.davils.kommit.core.fixture.isolatedGit
 import com.davils.kommit.core.fixture.only
 import com.davils.kommit.core.fixture.read
 import com.davils.kommit.core.fixture.value
@@ -31,15 +32,12 @@ import com.davils.kommit.core.ref.Revision
 import com.davils.kommit.core.ref.UpdateStatus
 import com.davils.kommit.core.status.FileState
 import com.davils.kommit.testing.FixtureBuilder
-import com.davils.kommit.testing.TestGit
 import com.davils.kommit.testing.fixture
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.engine.spec.tempdir
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
-import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import java.io.File
@@ -64,9 +62,6 @@ private val MAIN: RefName = RefName("main")
 private val FEATURE: RefName = RefName("feature")
 private val TOPIC: RefName = RefName(TOPIC_NAME)
 private val ORIGIN: RemoteName = RemoteName("origin")
-
-private fun isolatedGit(scope: CoroutineScope, dispatcher: CoroutineDispatcher = Dispatchers.IO): Git =
-    TestGit.create(scope, dispatcher)
 
 class RepositoryIntegrationTest : FunSpec({
     val scope = CoroutineScope(Job())
@@ -144,14 +139,17 @@ class RepositoryIntegrationTest : FunSpec({
                 commit(FIRST)
             }
 
-            repository.stash().value() shouldBe false
+            repository.stashes.push().value() shouldBe null
             repository.write(path = README, text = CHANGED)
-            repository.stash("work in progress").value() shouldBe true
+            val saved = repository.stashes.push("work in progress").value()
             repository.read(README) shouldBe ONE
-            repository.popStash().value()
+            val entries = repository.stashes.list().value()
+            entries.map { entry -> entry.id to entry.message } shouldBe listOf(saved to "work in progress")
+            repository.stashes.pop().value()
 
             repository.read(README) shouldBe CHANGED
-            repository.popStash().isFailed() shouldBe true
+            repository.stashes.list().value() shouldBe emptyList()
+            repository.stashes.pop().isFailed() shouldBe true
         }
     }
 
@@ -245,7 +243,7 @@ class RepositoryIntegrationTest : FunSpec({
             first.remotes.pull().value()
             val pulled = first.log().first()
 
-            remotes.single().url shouldBe remote.root
+            remotes.single().url shouldBe url
             created.updates.single().status shouldBe UpdateStatus.Created
             forward.updates.single().status shouldBe UpdateStatus.FastForward
             behind shouldBe 1

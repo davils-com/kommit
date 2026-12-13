@@ -21,11 +21,15 @@ import com.davils.kommit.core.internal.END_OF_OPTIONS
 import com.davils.kommit.core.internal.RepositoryCalls
 import com.davils.kommit.core.internal.TAGS
 import com.davils.kommit.core.internal.TAG_FORMAT
+import com.davils.kommit.core.internal.TAG_MESSAGE_FORMAT
+import com.davils.kommit.core.internal.parseTagMessage
 import com.davils.kommit.core.internal.parseTags
 import com.davils.kommit.core.requireMessage
 import com.davils.kore.core.outcome.Outcome
+import com.davils.kore.core.outcome.flatMap
 
 private const val TAG: String = "tag"
+private const val NO_SUCH_TAG: String = "no such tag"
 private val annotation: List<String> = listOf("--annotate", "--file=-")
 
 /**
@@ -84,10 +88,28 @@ public class Tags internal constructor(private val calls: RepositoryCalls) {
         calls.change(listOf(TAG, "--delete", END_OF_OPTIONS, name.value))
 
     /**
+     * Reads the message of the tag [name], without a signature.
+     *
+     * @param name the tag.
+     * @return the message, `null` for a lightweight tag, or [GitFailure.UnknownRevision] for a tag that does not exist.
+     * @since 1.0.0
+     */
+    public suspend fun message(name: RefName): Outcome<String?, GitFailure> {
+        val read = calls.run(listOf("for-each-ref", TAG_MESSAGE_FORMAT, TAGS + name.value))
+        return read.flatMap { output -> messageOf(output.output) }
+    }
+
+    /**
      * Returns the name of the type.
      *
      * @return `Tags`.
      * @since 1.0.0
      */
     override fun toString(): String = "Tags"
+
+    private fun messageOf(output: String): Outcome<String?, GitFailure> {
+        if (output.isEmpty()) return Outcome.Failure(GitFailure.UnknownRevision(NO_SUCH_TAG))
+        val message = parseTagMessage(output)
+        return message?.let { read -> Outcome.Success(read.value) } ?: Outcome.Failure(GitFailure.Unreadable)
+    }
 }

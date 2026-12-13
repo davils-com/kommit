@@ -27,6 +27,7 @@ private const val VERSION_SUPPORTED: String = "The installed git was checked and
 private const val VERSION_REFUSED: String = "The installed git cannot be used"
 private const val COMPLETED: String = "A git command completed"
 private const val FAILED: String = "A git command failed"
+private const val PROGRESS_FAILED: String = "A progress callback of the application failed"
 
 internal class GitLog(val writer: LogWriter) {
     val logger: Logger = writer.child(CHILD)
@@ -62,6 +63,13 @@ internal class GitLog(val writer: LogWriter) {
             failureFields(failure)
             duration(name = ELAPSED_KEY, value = elapsed)
             FAILED
+        }
+    }
+
+    fun progressFailed(command: String) {
+        writer.write(logger, LogLevel.Warn) {
+            field(name = COMMAND_KEY, value = command)
+            PROGRESS_FAILED
         }
     }
 }

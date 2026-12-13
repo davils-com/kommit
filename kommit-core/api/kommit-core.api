@@ -18,9 +18,16 @@ public final class com/davils/kommit/core/ConfigKey$Companion {
 	public final fun parseOrNull-mPj85Vc (Ljava/lang/String;)Ljava/lang/String;
 }
 
+public final class com/davils/kommit/core/Contents {
+	public final fun exists-JysZVtE (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun read-JysZVtE (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun readText-JysZVtE (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/davils/kommit/core/Git {
-	public final fun clone-nsKRGhA (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static synthetic fun clone-nsKRGhA$default (Lcom/davils/kommit/core/Git;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun clone-dK1xYJQ (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun clone-dK1xYJQ$default (Lcom/davils/kommit/core/Git;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun getConfiguration ()Lcom/davils/kommit/core/GitConfiguration;
 	public final fun init-BoSI17k (Ljava/lang/String;ZLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun init-BoSI17k$default (Lcom/davils/kommit/core/Git;Ljava/lang/String;ZLjava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
@@ -37,16 +44,23 @@ public final class com/davils/kommit/core/GitBuilder : com/davils/kore/core/dsl/
 	public final fun getAuthorization ()Ljava/lang/String;
 	public final fun getEnvironment ()Lcom/davils/knot/environment/Environment;
 	public final fun getExecutable ()Ljava/lang/String;
+	public final fun getHooks ()Lcom/davils/kommit/core/Hooks;
 	public final fun getNetworkTimeout-UwyO8pc ()J
 	public final fun getOutputLimit ()I
+	public final fun getSigning ()Lcom/davils/kommit/core/Signing;
 	public final fun getTimeout-UwyO8pc ()J
+	public final fun getTransports ()Ljava/util/Set;
 	public final fun logging (Lkotlin/jvm/functions/Function1;)V
+	public final fun metrics (Lkotlin/jvm/functions/Function1;)V
 	public final fun setAuthorization (Ljava/lang/String;)V
 	public final fun setEnvironment (Lcom/davils/knot/environment/Environment;)V
 	public final fun setExecutable (Ljava/lang/String;)V
+	public final fun setHooks (Lcom/davils/kommit/core/Hooks;)V
 	public final fun setNetworkTimeout-LRDsOJo (J)V
 	public final fun setOutputLimit (I)V
+	public final fun setSigning (Lcom/davils/kommit/core/Signing;)V
 	public final fun setTimeout-LRDsOJo (J)V
+	public final fun setTransports (Ljava/util/Set;)V
 }
 
 public final class com/davils/kommit/core/GitBuilder$Companion {
@@ -58,10 +72,14 @@ public final class com/davils/kommit/core/GitConfiguration : com/davils/kore/cor
 	public final fun getAuthorization ()Ljava/lang/String;
 	public final fun getEnvironment ()Lcom/davils/knot/environment/Environment;
 	public final fun getExecutable ()Ljava/lang/String;
+	public final fun getHooks ()Lcom/davils/kommit/core/Hooks;
 	public final fun getLogging ()Lcom/davils/kommit/core/log/GitLogging;
+	public final fun getMetrics ()Lcom/davils/kommit/core/metrics/GitMetrics;
 	public final fun getNetworkTimeout-UwyO8pc ()J
 	public final fun getOutputLimit ()I
+	public final fun getSigning ()Lcom/davils/kommit/core/Signing;
 	public final fun getTimeout-UwyO8pc ()J
+	public final fun getTransports ()Ljava/util/Set;
 	public fun toString ()Ljava/lang/String;
 	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
 }
@@ -94,6 +112,13 @@ public final class com/davils/kommit/core/GitFailure$Failed : com/davils/kommit/
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getDetail ()Ljava/lang/String;
 	public final fun getExitCode ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/GitFailure$NoOperationInProgress : com/davils/kommit/core/GitFailure {
+	public static final field INSTANCE Lcom/davils/kommit/core/GitFailure$NoOperationInProgress;
+	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -163,8 +188,10 @@ public final class com/davils/kommit/core/GitFailure$UnsupportedVersion : com/da
 
 public final class com/davils/kommit/core/GitLimits {
 	public static final field INSTANCE Lcom/davils/kommit/core/GitLimits;
+	public static final field MAX_COMMITS_PER_OPERATION I
 	public static final field MAX_CONFIG_KEY_LENGTH I
 	public static final field MAX_CONFIG_VALUE_LENGTH I
+	public static final field MAX_CONTEXT_LINES I
 	public static final field MAX_DEPTH I
 	public static final field MAX_DETAIL_LENGTH I
 	public static final field MAX_LOG_COUNT I
@@ -172,8 +199,11 @@ public final class com/davils/kommit/core/GitLimits {
 	public static final field MAX_NAME_LENGTH I
 	public static final field MAX_PATHS I
 	public static final field MAX_PATH_LENGTH I
+	public static final field MAX_RECORD_LENGTH I
 	public static final field MAX_REVISION_LENGTH I
 	public static final field MAX_SIGNATURE_LENGTH I
+	public static final field MAX_SKIP I
+	public static final field MAX_STASH_INDEX I
 	public static final field MAX_URL_LENGTH I
 }
 
@@ -196,14 +226,26 @@ public final class com/davils/kommit/core/GitVersion$Companion {
 public final class com/davils/kommit/core/GitViolationCodes {
 	public static final field INSTANCE Lcom/davils/kommit/core/GitViolationCodes;
 	public final fun getINVALID_AUTHORIZATION-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_COUNT-J_S2PC0 ()Ljava/lang/String;
 	public final fun getINVALID_EXECUTABLE-J_S2PC0 ()Ljava/lang/String;
 	public final fun getINVALID_OUTPUT_LIMIT-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_PATHS-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_SPAN-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_TEXT-J_S2PC0 ()Ljava/lang/String;
 	public final fun getINVALID_TIMEOUT-J_S2PC0 ()Ljava/lang/String;
 }
 
 public final class com/davils/kommit/core/GitsKt {
 	public static final fun git (Lcom/davils/knot/process/ProcessLauncher;Lkotlin/jvm/functions/Function1;)Lcom/davils/kommit/core/Git;
 	public static synthetic fun git$default (Lcom/davils/knot/process/ProcessLauncher;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kommit/core/Git;
+}
+
+public final class com/davils/kommit/core/Hooks : java/lang/Enum {
+	public static final field Disabled Lcom/davils/kommit/core/Hooks;
+	public static final field Enabled Lcom/davils/kommit/core/Hooks;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kommit/core/Hooks;
+	public static fun values ()[Lcom/davils/kommit/core/Hooks;
 }
 
 public final class com/davils/kommit/core/PullStrategy : java/lang/Enum {
@@ -220,24 +262,47 @@ public final class com/davils/kommit/core/Repository {
 	public static final field DEFAULT_LOG_COUNT I
 	public final fun add (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun addAll (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun changes-JysZVtE (Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun changes-JysZVtE$default (Lcom/davils/kommit/core/Repository;Ljava/lang/String;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun checkout-hSKPSes (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun cherryPick (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun clean (ZZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun clean$default (Lcom/davils/kommit/core/Repository;ZZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun commit (Ljava/lang/String;Lcom/davils/kommit/core/history/Signature;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun commit$default (Lcom/davils/kommit/core/Repository;Ljava/lang/String;Lcom/davils/kommit/core/history/Signature;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun diff-6UsHaiA (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun diff-6UsHaiA$default (Lcom/davils/kommit/core/Repository;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun getBranches ()Lcom/davils/kommit/core/ref/Branches;
 	public final fun getConfig ()Lcom/davils/kommit/core/RepositoryConfig;
+	public final fun getContents ()Lcom/davils/kommit/core/Contents;
+	public final fun getGitDirectory ()Ljava/lang/String;
+	public final fun getHistory ()Lcom/davils/kommit/core/history/History;
+	public final fun getOperations ()Lcom/davils/kommit/core/merge/Operations;
 	public final fun getRemotes ()Lcom/davils/kommit/core/ref/Remotes;
 	public final fun getRoot ()Ljava/lang/String;
+	public final fun getStashes ()Lcom/davils/kommit/core/stash/Stashes;
+	public final fun getSubmodules ()Lcom/davils/kommit/core/submodule/Submodules;
 	public final fun getTags ()Lcom/davils/kommit/core/ref/Tags;
+	public final fun getWorktrees ()Lcom/davils/kommit/core/worktree/Worktrees;
 	public final fun isBare ()Z
 	public final fun log-d1RGDts (Ljava/lang/String;ILjava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun log-d1RGDts$default (Lcom/davils/kommit/core/Repository;Ljava/lang/String;ILjava/util/List;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
-	public final fun popStash (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun merge-owHN5rY (Ljava/lang/String;Lcom/davils/kommit/core/merge/MergeMode;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun merge-owHN5rY$default (Lcom/davils/kommit/core/Repository;Ljava/lang/String;Lcom/davils/kommit/core/merge/MergeMode;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun move (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun patch (Lcom/davils/kommit/core/diff/DiffOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun patch (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun patch$default (Lcom/davils/kommit/core/Repository;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun rebase-H5YMREk (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun rebase-H5YMREk$default (Lcom/davils/kommit/core/Repository;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun remove (Ljava/util/List;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun remove$default (Lcom/davils/kommit/core/Repository;Ljava/util/List;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun reset-JysZVtE (Ljava/lang/String;Lcom/davils/kommit/core/ResetMode;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun reset-JysZVtE$default (Lcom/davils/kommit/core/Repository;Ljava/lang/String;Lcom/davils/kommit/core/ResetMode;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun resolve-hSKPSes (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public final fun stash (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static synthetic fun stash$default (Lcom/davils/kommit/core/Repository;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun restore-IpF1cXA (Ljava/util/List;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun restore-IpF1cXA$default (Lcom/davils/kommit/core/Repository;Ljava/util/List;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun revert (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun status (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun toString ()Ljava/lang/String;
 }
@@ -250,6 +315,173 @@ public final class com/davils/kommit/core/RepositoryConfig {
 	public final fun set-R4zuRyg (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun toString ()Ljava/lang/String;
 	public final fun unset-duM8HYY (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/kommit/core/ResetMode : java/lang/Enum {
+	public static final field Hard Lcom/davils/kommit/core/ResetMode;
+	public static final field Keep Lcom/davils/kommit/core/ResetMode;
+	public static final field Mixed Lcom/davils/kommit/core/ResetMode;
+	public static final field Soft Lcom/davils/kommit/core/ResetMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kommit/core/ResetMode;
+	public static fun values ()[Lcom/davils/kommit/core/ResetMode;
+}
+
+public final class com/davils/kommit/core/Signing : java/lang/Enum {
+	public static final field Disabled Lcom/davils/kommit/core/Signing;
+	public static final field User Lcom/davils/kommit/core/Signing;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kommit/core/Signing;
+	public static fun values ()[Lcom/davils/kommit/core/Signing;
+}
+
+public final class com/davils/kommit/core/Transport : java/lang/Enum {
+	public static final field File Lcom/davils/kommit/core/Transport;
+	public static final field Git Lcom/davils/kommit/core/Transport;
+	public static final field Http Lcom/davils/kommit/core/Transport;
+	public static final field Https Lcom/davils/kommit/core/Transport;
+	public static final field Ssh Lcom/davils/kommit/core/Transport;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getProtocol ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kommit/core/Transport;
+	public static fun values ()[Lcom/davils/kommit/core/Transport;
+}
+
+public final class com/davils/kommit/core/diff/ChangeKind : java/lang/Enum {
+	public static final field Added Lcom/davils/kommit/core/diff/ChangeKind;
+	public static final field Copied Lcom/davils/kommit/core/diff/ChangeKind;
+	public static final field Deleted Lcom/davils/kommit/core/diff/ChangeKind;
+	public static final field Modified Lcom/davils/kommit/core/diff/ChangeKind;
+	public static final field Renamed Lcom/davils/kommit/core/diff/ChangeKind;
+	public static final field TypeChanged Lcom/davils/kommit/core/diff/ChangeKind;
+	public static final field Unmerged Lcom/davils/kommit/core/diff/ChangeKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kommit/core/diff/ChangeKind;
+	public static fun values ()[Lcom/davils/kommit/core/diff/ChangeKind;
+}
+
+public final class com/davils/kommit/core/diff/DiffLine {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHasNewline ()Z
+	public final fun getKind ()Lcom/davils/kommit/core/diff/DiffLineKind;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/diff/DiffLineKind : java/lang/Enum {
+	public static final field Added Lcom/davils/kommit/core/diff/DiffLineKind;
+	public static final field Context Lcom/davils/kommit/core/diff/DiffLineKind;
+	public static final field Removed Lcom/davils/kommit/core/diff/DiffLineKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kommit/core/diff/DiffLineKind;
+	public static fun values ()[Lcom/davils/kommit/core/diff/DiffLineKind;
+}
+
+public final class com/davils/kommit/core/diff/DiffOptions : com/davils/kore/core/validation/Validatable {
+	public final fun getContextLines ()I
+	public final fun getFrom-rvv3IFo ()Ljava/lang/String;
+	public final fun getPaths ()Ljava/util/List;
+	public final fun getTo-rvv3IFo ()Ljava/lang/String;
+	public final fun getWhitespace ()Lcom/davils/kommit/core/diff/Whitespace;
+	public final fun isDetectingRenames ()Z
+	public final fun isStaged ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kommit/core/diff/DiffOptionsBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getContextLines ()I
+	public final fun getFrom-rvv3IFo ()Ljava/lang/String;
+	public final fun getPaths ()Ljava/util/List;
+	public final fun getTo-rvv3IFo ()Ljava/lang/String;
+	public final fun getWhitespace ()Lcom/davils/kommit/core/diff/Whitespace;
+	public final fun isDetectingRenames ()Z
+	public final fun isStaged ()Z
+	public final fun setContextLines (I)V
+	public final fun setDetectingRenames (Z)V
+	public final fun setFrom-cUnoHy8 (Ljava/lang/String;)V
+	public final fun setPaths (Ljava/util/List;)V
+	public final fun setStaged (Z)V
+	public final fun setTo-cUnoHy8 (Ljava/lang/String;)V
+	public final fun setWhitespace (Lcom/davils/kommit/core/diff/Whitespace;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/diff/FileMode : java/lang/Enum {
+	public static final field Executable Lcom/davils/kommit/core/diff/FileMode;
+	public static final field Regular Lcom/davils/kommit/core/diff/FileMode;
+	public static final field Submodule Lcom/davils/kommit/core/diff/FileMode;
+	public static final field Symlink Lcom/davils/kommit/core/diff/FileMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kommit/core/diff/FileMode;
+	public static fun values ()[Lcom/davils/kommit/core/diff/FileMode;
+}
+
+public final class com/davils/kommit/core/diff/FilePatch {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHunks ()Ljava/util/List;
+	public final fun getKind ()Lcom/davils/kommit/core/diff/ChangeKind;
+	public final fun getNewId-qudM67c ()Ljava/lang/String;
+	public final fun getNewMode ()Lcom/davils/kommit/core/diff/FileMode;
+	public final fun getOldId-qudM67c ()Ljava/lang/String;
+	public final fun getOldMode ()Lcom/davils/kommit/core/diff/FileMode;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getPreviousPath ()Ljava/lang/String;
+	public final fun getSimilarity ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public final fun isBinary ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/diff/Hunk {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLines ()Ljava/util/List;
+	public final fun getNewCount ()I
+	public final fun getNewStart ()I
+	public final fun getOldCount ()I
+	public final fun getOldStart ()I
+	public final fun getSection ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/diff/Patch {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFiles ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/diff/Whitespace : java/lang/Enum {
+	public static final field Exact Lcom/davils/kommit/core/diff/Whitespace;
+	public static final field IgnoreAll Lcom/davils/kommit/core/diff/Whitespace;
+	public static final field IgnoreAtEndOfLine Lcom/davils/kommit/core/diff/Whitespace;
+	public static final field IgnoreChange Lcom/davils/kommit/core/diff/Whitespace;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kommit/core/diff/Whitespace;
+	public static fun values ()[Lcom/davils/kommit/core/diff/Whitespace;
+}
+
+public final class com/davils/kommit/core/history/AheadBehind {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAhead ()I
+	public final fun getBehind ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/history/BlameLine {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuthor ()Lcom/davils/kommit/core/history/Identity;
+	public final fun getCommit-QNF6nas ()Ljava/lang/String;
+	public final fun getLine ()I
+	public final fun getOriginalLine ()I
+	public final fun getOriginalPath ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/davils/kommit/core/history/Commit {
@@ -275,12 +507,71 @@ public final class com/davils/kommit/core/history/FileChange {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class com/davils/kommit/core/history/History {
+	public final fun blame-6U-ZE30 (Ljava/lang/String;Ljava/lang/String;Lkotlin/ranges/IntRange;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun blame-6U-ZE30$default (Lcom/davils/kommit/core/history/History;Ljava/lang/String;Ljava/lang/String;Lkotlin/ranges/IntRange;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun count-_30SHHk (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun describe-JysZVtE (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun describe-JysZVtE$default (Lcom/davils/kommit/core/history/History;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun isAncestor-_30SHHk (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun log (Lcom/davils/kommit/core/history/LogQuery;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun log (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun mergeBase-_30SHHk (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun stream (Lcom/davils/kommit/core/history/LogQuery;)Lkotlinx/coroutines/flow/Flow;
+	public final fun stream (Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/flow/Flow;
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/davils/kommit/core/history/Identity {
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAt ()Lkotlin/time/Instant;
 	public final fun getEmail ()Ljava/lang/String;
 	public final fun getName ()Ljava/lang/String;
 	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/history/LogQuery : com/davils/kore/core/validation/Validatable {
+	public final fun getAuthor ()Ljava/lang/String;
+	public final fun getExcluded ()Ljava/util/List;
+	public final fun getMaxCount ()I
+	public final fun getPaths ()Ljava/util/List;
+	public final fun getRevision-rvv3IFo ()Ljava/lang/String;
+	public final fun getSince ()Lkotlin/time/Instant;
+	public final fun getSkip ()I
+	public final fun getUntil ()Lkotlin/time/Instant;
+	public final fun isExcludingMerges ()Z
+	public final fun isFirstParent ()Z
+	public final fun isFollowingRenames ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kommit/core/history/LogQueryBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getAuthor ()Ljava/lang/String;
+	public final fun getExcluded ()Ljava/util/List;
+	public final fun getMaxCount ()I
+	public final fun getPaths ()Ljava/util/List;
+	public final fun getRevision-rvv3IFo ()Ljava/lang/String;
+	public final fun getSince ()Lkotlin/time/Instant;
+	public final fun getSkip ()I
+	public final fun getUntil ()Lkotlin/time/Instant;
+	public final fun isExcludingMerges ()Z
+	public final fun isFirstParent ()Z
+	public final fun isFollowingRenames ()Z
+	public final fun range-S2XRdJU (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun setAuthor (Ljava/lang/String;)V
+	public final fun setExcluded (Ljava/util/List;)V
+	public final fun setExcludingMerges (Z)V
+	public final fun setFirstParent (Z)V
+	public final fun setFollowingRenames (Z)V
+	public final fun setMaxCount (I)V
+	public final fun setPaths (Ljava/util/List;)V
+	public final fun setRevision-cUnoHy8 (Ljava/lang/String;)V
+	public final fun setSince (Lkotlin/time/Instant;)V
+	public final fun setSkip (I)V
+	public final fun setUntil (Lkotlin/time/Instant;)V
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -312,6 +603,91 @@ public final class com/davils/kommit/core/log/GitLoggingBuilder : com/davils/kor
 	public final fun setLogger (Lcom/davils/kore/kheck/Logger;)V
 }
 
+public final class com/davils/kommit/core/merge/MergeMode : java/lang/Enum {
+	public static final field FastForward Lcom/davils/kommit/core/merge/MergeMode;
+	public static final field FastForwardOnly Lcom/davils/kommit/core/merge/MergeMode;
+	public static final field NoFastForward Lcom/davils/kommit/core/merge/MergeMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kommit/core/merge/MergeMode;
+	public static fun values ()[Lcom/davils/kommit/core/merge/MergeMode;
+}
+
+public abstract interface class com/davils/kommit/core/merge/MergeResult {
+}
+
+public final class com/davils/kommit/core/merge/MergeResult$Applied : com/davils/kommit/core/merge/MergeResult {
+	public static final field INSTANCE Lcom/davils/kommit/core/merge/MergeResult$Applied;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/merge/MergeResult$Conflicted : com/davils/kommit/core/merge/MergeResult {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPaths ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/merge/MergeResult$FastForwarded : com/davils/kommit/core/merge/MergeResult {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHead-QNF6nas ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/merge/MergeResult$Merged : com/davils/kommit/core/merge/MergeResult {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHead-QNF6nas ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/merge/MergeResult$UpToDate : com/davils/kommit/core/merge/MergeResult {
+	public static final field INSTANCE Lcom/davils/kommit/core/merge/MergeResult$UpToDate;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/merge/Operations {
+	public final fun abort (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun current (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun resume (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun skip (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/merge/RepositoryOperation : java/lang/Enum {
+	public static final field CherryPicking Lcom/davils/kommit/core/merge/RepositoryOperation;
+	public static final field Merging Lcom/davils/kommit/core/merge/RepositoryOperation;
+	public static final field Rebasing Lcom/davils/kommit/core/merge/RepositoryOperation;
+	public static final field Reverting Lcom/davils/kommit/core/merge/RepositoryOperation;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kommit/core/merge/RepositoryOperation;
+	public static fun values ()[Lcom/davils/kommit/core/merge/RepositoryOperation;
+}
+
+public final class com/davils/kommit/core/metrics/GitMetrics : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kommit/core/metrics/GitMetrics$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRegistry ()Lcom/davils/kollect/core/MeterRegistry;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kommit/core/metrics/GitMetrics$Companion {
+	public final fun getNone ()Lcom/davils/kommit/core/metrics/GitMetrics;
+}
+
+public final class com/davils/kommit/core/metrics/GitMetricsBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getRegistry ()Lcom/davils/kollect/core/MeterRegistry;
+	public final fun setRegistry (Lcom/davils/kollect/core/MeterRegistry;)V
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/davils/kommit/core/ref/Branch {
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getHead-QNF6nas ()Ljava/lang/String;
@@ -327,10 +703,15 @@ public final class com/davils/kommit/core/ref/Branches {
 	public static synthetic fun checkout-AorNuV8$default (Lcom/davils/kommit/core/ref/Branches;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun create-XKbT7bY (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun create-XKbT7bY$default (Lcom/davils/kommit/core/ref/Branches;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun current (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun delete-AorNuV8 (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun delete-AorNuV8$default (Lcom/davils/kommit/core/ref/Branches;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun list (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun remoteTracking (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun rename-C95DdCw (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun setUpstream-N-COLWo (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun toString ()Ljava/lang/String;
+	public final fun unsetUpstream-zbuI-A4 (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class com/davils/kommit/core/ref/ObjectId {
@@ -396,7 +777,16 @@ public final class com/davils/kommit/core/ref/RefUpdate {
 public final class com/davils/kommit/core/ref/Remote {
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getName-61Tzwu0 ()Ljava/lang/String;
-	public final fun getUrl ()Ljava/lang/String;
+	public final fun getUrl-z-uNPU4 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/ref/RemoteBranch {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHead-QNF6nas ()Ljava/lang/String;
+	public final fun getName-G7Ylujo ()Ljava/lang/String;
+	public final fun getRemote-61Tzwu0 ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -421,6 +811,14 @@ public final class com/davils/kommit/core/ref/RemoteName$Companion {
 	public final fun parseOrNull-wwvhjCQ (Ljava/lang/String;)Ljava/lang/String;
 }
 
+public final class com/davils/kommit/core/ref/RemoteRef {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId-QNF6nas ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/davils/kommit/core/ref/RemoteUrl {
 	public static final field Companion Lcom/davils/kommit/core/ref/RemoteUrl$Companion;
 	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/kommit/core/ref/RemoteUrl;
@@ -443,14 +841,19 @@ public final class com/davils/kommit/core/ref/RemoteUrl$Companion {
 
 public final class com/davils/kommit/core/ref/Remotes {
 	public final fun add-iTVXXdA (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public final fun fetch-6PGJHyk (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static synthetic fun fetch-6PGJHyk$default (Lcom/davils/kommit/core/ref/Remotes;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun deleteRemoteBranch-iAioNAM (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun fetch-fZqPA_8 (Ljava/lang/String;ZLcom/davils/kommit/core/ref/TagFetch;Ljava/lang/Integer;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun fetch-fZqPA_8$default (Lcom/davils/kommit/core/ref/Remotes;Ljava/lang/String;ZLcom/davils/kommit/core/ref/TagFetch;Ljava/lang/Integer;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun list (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public final fun pull-zihCgiQ (Ljava/lang/String;Ljava/lang/String;Lcom/davils/kommit/core/PullStrategy;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static synthetic fun pull-zihCgiQ$default (Lcom/davils/kommit/core/ref/Remotes;Ljava/lang/String;Ljava/lang/String;Lcom/davils/kommit/core/PullStrategy;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
-	public final fun push-g0gIrhY (Ljava/lang/String;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static synthetic fun push-g0gIrhY$default (Lcom/davils/kommit/core/ref/Remotes;Ljava/lang/String;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun listRemote-4tPzBvg (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun pull-3fQWIO8 (Ljava/lang/String;Ljava/lang/String;Lcom/davils/kommit/core/PullStrategy;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun pull-3fQWIO8$default (Lcom/davils/kommit/core/ref/Remotes;Ljava/lang/String;Ljava/lang/String;Lcom/davils/kommit/core/PullStrategy;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun push-DRGiQz0 (Ljava/lang/String;Ljava/lang/String;ZZLcom/davils/kommit/core/ref/TagPush;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun push-DRGiQz0$default (Lcom/davils/kommit/core/ref/Remotes;Ljava/lang/String;Ljava/lang/String;ZZLcom/davils/kommit/core/ref/TagPush;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun pushTag-iAioNAM (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun remove-4tPzBvg (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun rename-d8g3QK0 (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun setUrl-iTVXXdA (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -477,9 +880,29 @@ public final class com/davils/kommit/core/ref/Revision$Companion {
 public final class com/davils/kommit/core/ref/Tag {
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getName-G7Ylujo ()Ljava/lang/String;
+	public final fun getTagger ()Lcom/davils/kommit/core/history/Identity;
 	public final fun getTarget-QNF6nas ()Ljava/lang/String;
 	public fun hashCode ()I
+	public final fun isAnnotated ()Z
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/ref/TagFetch : java/lang/Enum {
+	public static final field All Lcom/davils/kommit/core/ref/TagFetch;
+	public static final field Following Lcom/davils/kommit/core/ref/TagFetch;
+	public static final field None Lcom/davils/kommit/core/ref/TagFetch;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kommit/core/ref/TagFetch;
+	public static fun values ()[Lcom/davils/kommit/core/ref/TagFetch;
+}
+
+public final class com/davils/kommit/core/ref/TagPush : java/lang/Enum {
+	public static final field All Lcom/davils/kommit/core/ref/TagPush;
+	public static final field Annotated Lcom/davils/kommit/core/ref/TagPush;
+	public static final field None Lcom/davils/kommit/core/ref/TagPush;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kommit/core/ref/TagPush;
+	public static fun values ()[Lcom/davils/kommit/core/ref/TagPush;
 }
 
 public final class com/davils/kommit/core/ref/Tags {
@@ -487,6 +910,7 @@ public final class com/davils/kommit/core/ref/Tags {
 	public static synthetic fun create-GWo2oV0$default (Lcom/davils/kommit/core/ref/Tags;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun delete-zbuI-A4 (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun list (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun message-zbuI-A4 (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -502,6 +926,48 @@ public final class com/davils/kommit/core/ref/UpdateStatus : java/lang/Enum {
 	public static fun values ()[Lcom/davils/kommit/core/ref/UpdateStatus;
 }
 
+public final class com/davils/kommit/core/stash/StashEntry {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId-QNF6nas ()Ljava/lang/String;
+	public final fun getIndex-rb6on6A ()I
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/stash/StashIndex {
+	public static final field Companion Lcom/davils/kommit/core/stash/StashIndex$Companion;
+	public static final synthetic fun box-impl (I)Lcom/davils/kommit/core/stash/StashIndex;
+	public static fun constructor-impl (I)I
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (ILjava/lang/Object;)Z
+	public static final fun equals-impl0 (II)Z
+	public final fun getValue ()I
+	public fun hashCode ()I
+	public static fun hashCode-impl (I)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (I)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()I
+}
+
+public final class com/davils/kommit/core/stash/StashIndex$Companion {
+	public final fun getNEWEST-rb6on6A ()I
+}
+
+public final class com/davils/kommit/core/stash/Stashes {
+	public final fun apply-Q4JuwX8 (IZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun apply-Q4JuwX8$default (Lcom/davils/kommit/core/stash/Stashes;IZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun clear (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun drop-n3kmZFY (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun drop-n3kmZFY$default (Lcom/davils/kommit/core/stash/Stashes;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun list (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun pop-Q4JuwX8 (IZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun pop-Q4JuwX8$default (Lcom/davils/kommit/core/stash/Stashes;IZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun push (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun push$default (Lcom/davils/kommit/core/stash/Stashes;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/davils/kommit/core/status/BranchState {
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAhead ()I
@@ -511,6 +977,20 @@ public final class com/davils/kommit/core/status/BranchState {
 	public final fun getUpstream ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/status/ConflictKind : java/lang/Enum {
+	public static final field AddedByThem Lcom/davils/kommit/core/status/ConflictKind;
+	public static final field AddedByUs Lcom/davils/kommit/core/status/ConflictKind;
+	public static final field BothAdded Lcom/davils/kommit/core/status/ConflictKind;
+	public static final field BothDeleted Lcom/davils/kommit/core/status/ConflictKind;
+	public static final field BothModified Lcom/davils/kommit/core/status/ConflictKind;
+	public static final field DeletedByThem Lcom/davils/kommit/core/status/ConflictKind;
+	public static final field DeletedByUs Lcom/davils/kommit/core/status/ConflictKind;
+	public final fun getCode ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kommit/core/status/ConflictKind;
+	public static fun values ()[Lcom/davils/kommit/core/status/ConflictKind;
 }
 
 public final class com/davils/kommit/core/status/FileState : java/lang/Enum {
@@ -531,6 +1011,7 @@ public final class com/davils/kommit/core/status/FileState : java/lang/Enum {
 public final class com/davils/kommit/core/status/Status {
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBranch ()Lcom/davils/kommit/core/status/BranchState;
+	public final fun getConflicts ()Ljava/util/List;
 	public final fun getEntries ()Ljava/util/List;
 	public fun hashCode ()I
 	public final fun isClean ()Z
@@ -539,11 +1020,124 @@ public final class com/davils/kommit/core/status/Status {
 
 public final class com/davils/kommit/core/status/StatusEntry {
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConflict ()Lcom/davils/kommit/core/status/ConflictKind;
 	public final fun getPath ()Ljava/lang/String;
 	public final fun getPreviousPath ()Ljava/lang/String;
 	public final fun getStaged ()Lcom/davils/kommit/core/status/FileState;
 	public final fun getUnstaged ()Lcom/davils/kommit/core/status/FileState;
 	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/submodule/Submodule {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCommit-qudM67c ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getState ()Lcom/davils/kommit/core/submodule/SubmoduleState;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/submodule/SubmoduleState : java/lang/Enum {
+	public static final field Conflicted Lcom/davils/kommit/core/submodule/SubmoduleState;
+	public static final field Current Lcom/davils/kommit/core/submodule/SubmoduleState;
+	public static final field Modified Lcom/davils/kommit/core/submodule/SubmoduleState;
+	public static final field Uninitialized Lcom/davils/kommit/core/submodule/SubmoduleState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kommit/core/submodule/SubmoduleState;
+	public static fun values ()[Lcom/davils/kommit/core/submodule/SubmoduleState;
+}
+
+public final class com/davils/kommit/core/submodule/Submodules {
+	public final fun list (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+	public final fun update (Ljava/util/List;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun update$default (Lcom/davils/kommit/core/submodule/Submodules;Ljava/util/List;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/davils/kommit/core/transfer/CloneFilter : java/lang/Enum {
+	public static final field Blobless Lcom/davils/kommit/core/transfer/CloneFilter;
+	public static final field Treeless Lcom/davils/kommit/core/transfer/CloneFilter;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kommit/core/transfer/CloneFilter;
+	public static fun values ()[Lcom/davils/kommit/core/transfer/CloneFilter;
+}
+
+public final class com/davils/kommit/core/transfer/CloneOptions : com/davils/kore/core/validation/Validatable {
+	public final fun getBranch--M8gINs ()Ljava/lang/String;
+	public final fun getDepth ()Ljava/lang/Integer;
+	public final fun getFilter ()Lcom/davils/kommit/core/transfer/CloneFilter;
+	public final fun getOnProgress ()Lkotlin/jvm/functions/Function1;
+	public final fun isBare ()Z
+	public final fun isRecursingSubmodules ()Z
+	public final fun isSingleBranch ()Z
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kommit/core/transfer/CloneOptionsBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getBranch--M8gINs ()Ljava/lang/String;
+	public final fun getDepth ()Ljava/lang/Integer;
+	public final fun getFilter ()Lcom/davils/kommit/core/transfer/CloneFilter;
+	public final fun getOnProgress ()Lkotlin/jvm/functions/Function1;
+	public final fun isBare ()Z
+	public final fun isRecursingSubmodules ()Z
+	public final fun isSingleBranch ()Z
+	public final fun setBare (Z)V
+	public final fun setBranch-64eXmlw (Ljava/lang/String;)V
+	public final fun setDepth (Ljava/lang/Integer;)V
+	public final fun setFilter (Lcom/davils/kommit/core/transfer/CloneFilter;)V
+	public final fun setOnProgress (Lkotlin/jvm/functions/Function1;)V
+	public final fun setRecursingSubmodules (Z)V
+	public final fun setSingleBranch (Z)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/transfer/TransferPhase : java/lang/Enum {
+	public static final field Compressing Lcom/davils/kommit/core/transfer/TransferPhase;
+	public static final field Counting Lcom/davils/kommit/core/transfer/TransferPhase;
+	public static final field Enumerating Lcom/davils/kommit/core/transfer/TransferPhase;
+	public static final field Receiving Lcom/davils/kommit/core/transfer/TransferPhase;
+	public static final field Resolving Lcom/davils/kommit/core/transfer/TransferPhase;
+	public static final field Unpacking Lcom/davils/kommit/core/transfer/TransferPhase;
+	public static final field Updating Lcom/davils/kommit/core/transfer/TransferPhase;
+	public static final field Writing Lcom/davils/kommit/core/transfer/TransferPhase;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kommit/core/transfer/TransferPhase;
+	public static fun values ()[Lcom/davils/kommit/core/transfer/TransferPhase;
+}
+
+public final class com/davils/kommit/core/transfer/TransferProgress {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDone ()J
+	public final fun getPhase ()Lcom/davils/kommit/core/transfer/TransferPhase;
+	public final fun getTotal ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public final fun isComplete ()Z
+	public final fun isRemote ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/worktree/Worktree {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBranch--M8gINs ()Ljava/lang/String;
+	public final fun getHead-qudM67c ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isBare ()Z
+	public final fun isLocked ()Z
+	public final fun isPrunable ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kommit/core/worktree/Worktrees {
+	public final fun add-GuAKiII (Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun add-GuAKiII$default (Lcom/davils/kommit/core/worktree/Worktrees;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun list (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun prune (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun remove (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun remove$default (Lcom/davils/kommit/core/worktree/Worktrees;Ljava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public fun toString ()Ljava/lang/String;
 }
 

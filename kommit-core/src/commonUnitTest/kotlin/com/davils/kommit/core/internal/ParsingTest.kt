@@ -19,6 +19,7 @@ package com.davils.kommit.core.internal
 import com.davils.kommit.core.fixture.CURRENT_VERSION
 import com.davils.kommit.core.ref.ObjectId
 import com.davils.kommit.core.ref.RefName
+import com.davils.kommit.core.ref.RemoteUrl
 import com.davils.kommit.core.ref.UpdateStatus
 import com.davils.kommit.core.status.FileState
 import io.kotest.core.spec.style.FunSpec
@@ -171,14 +172,19 @@ class ParsingTest : FunSpec({
         test("reads branches, tags and remotes") {
             val branches = parseBranches("refs/heads/main$Z$A$Z*${Z}origin/main\nrefs/heads/dev$Z$B$Z $Z\n")
                 .shouldNotBeNull()
-            val tags = parseTags("refs/tags/v1$Z$A$Z\nrefs/tags/v2$Z$B$Z$A\n").shouldNotBeNull()
+            val tags = parseTags(
+                "refs/tags/v1$Z$A$Z${Z}commit$Z$Z$Z\nrefs/tags/v2$Z$B$Z$A${Z}tag${Z}Ada${Z}ada@example.com${Z}5\n",
+            ).shouldNotBeNull()
             val remotes = parseRemotes("remote.origin.url\nhttps://e.com/a.git${Z}remote.bad/name.url\nx$Z")
 
             branches.map { branch -> branch.isCurrent } shouldBe listOf(true, false)
             branches[0].upstream shouldBe "origin/main"
             branches[1].upstream shouldBe null
             tags.map { tag -> tag.target } shouldBe listOf(ObjectId(A), ObjectId(A))
-            remotes.single().url shouldBe "https://e.com/a.git"
+            tags.map { tag -> tag.isAnnotated } shouldBe listOf(false, true)
+            tags[0].tagger shouldBe null
+            tags[1].tagger?.name shouldBe "Ada"
+            remotes.single().url shouldBe RemoteUrl("https://e.com/a.git")
         }
 
         test("refuse refs they cannot read") {
@@ -191,7 +197,12 @@ class ParsingTest : FunSpec({
             branches.forEach { line ->
                 parseBranches(line) shouldBe null
             }
-            val tags = listOf("refs/tags/-x$Z$A$Z", "refs/tags/x${Z}bad$Z", "refs/tags/x$Z$A", "refs/tags/x")
+            val tags = listOf(
+                "refs/tags/-x$Z$A$Z${Z}commit$Z$Z$Z",
+                "refs/tags/x${Z}bad$Z${Z}commit$Z$Z$Z",
+                "refs/tags/x$Z$A$Z${Z}tag${Z}Ada${Z}ada@example.com${Z}never",
+                "refs/tags/x$Z$A",
+            )
             tags.forEach { line ->
                 parseTags(line) shouldBe null
             }

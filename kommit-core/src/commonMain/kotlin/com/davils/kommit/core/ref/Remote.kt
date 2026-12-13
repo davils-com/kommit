@@ -26,7 +26,7 @@ package com.davils.kommit.core.ref
  */
 public class Remote internal constructor(
     public val name: RemoteName,
-    public val url: String,
+    public val url: RemoteUrl?,
 ) {
     private val fields: List<Any?>
         get() = listOf(name, url)

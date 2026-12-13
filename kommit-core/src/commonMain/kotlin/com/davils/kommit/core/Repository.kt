@@ -16,24 +16,37 @@
 
 package com.davils.kommit.core
 
+import com.davils.kommit.core.diff.DiffOptions
+import com.davils.kommit.core.diff.DiffOptionsBuilder
+import com.davils.kommit.core.diff.Patch
 import com.davils.kommit.core.history.Commit
 import com.davils.kommit.core.history.FileChange
+import com.davils.kommit.core.history.History
 import com.davils.kommit.core.history.Signature
 import com.davils.kommit.core.internal.END_OF_OPTIONS
 import com.davils.kommit.core.internal.GitRunner
+import com.davils.kommit.core.internal.Joining
 import com.davils.kommit.core.internal.LOG_FORMAT
+import com.davils.kommit.core.internal.PATCH_OPTIONS
 import com.davils.kommit.core.internal.PATHS
 import com.davils.kommit.core.internal.RepositoryCalls
 import com.davils.kommit.core.internal.flag
+import com.davils.kommit.core.internal.parseClean
 import com.davils.kommit.core.internal.parseLog
 import com.davils.kommit.core.internal.parseNumstat
-import com.davils.kommit.core.internal.parseStatus
+import com.davils.kommit.core.internal.parsePatch
+import com.davils.kommit.core.merge.MergeMode
+import com.davils.kommit.core.merge.MergeResult
+import com.davils.kommit.core.merge.Operations
 import com.davils.kommit.core.ref.Branches
 import com.davils.kommit.core.ref.ObjectId
 import com.davils.kommit.core.ref.Remotes
 import com.davils.kommit.core.ref.Revision
 import com.davils.kommit.core.ref.Tags
+import com.davils.kommit.core.stash.Stashes
 import com.davils.kommit.core.status.Status
+import com.davils.kommit.core.submodule.Submodules
+import com.davils.kommit.core.worktree.Worktrees
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.outcome.Outcome
 import com.davils.kore.core.outcome.flatMap
@@ -41,9 +54,13 @@ import com.davils.kore.core.outcome.map
 import com.davils.kore.core.text.SafeText
 
 private const val QUIET: String = "--quiet"
-private const val NOTHING_STASHED: String = "No local changes to save"
 private const val COUNT_MESSAGE: String = "A count lies between 1 and ${GitLimits.MAX_LOG_COUNT}"
 private const val HEAD_COMMIT: String = "HEAD^{commit}"
+private const val HEAD: String = "HEAD"
+private const val DEFAULT_CONTEXT_LINES: Int = 3
+private const val CONTEXT_MESSAGE: String = "Context lines lie between 0 and ${GitLimits.MAX_CONTEXT_LINES}"
+private const val CACHED: String = "--cached"
+private const val PLACE_MESSAGE: String = "Restore the index, the working tree or both"
 
 /**
  * A git repository that [Git.open], [Git.init] or [Git.clone] returned.
@@ -57,11 +74,19 @@ private const val HEAD_COMMIT: String = "HEAD^{commit}"
  * as [GitFailure.Failed].
  *
  * @property root the absolute path of the top of the working tree, or of the repository itself when it is bare.
+ * @property gitDirectory the absolute path of the git directory, such as `<root>/.git`; [root] itself when the
+ * repository is bare.
  * @property isBare whether the repository has no working tree.
  * @since 1.0.0
  */
-public class Repository internal constructor(public val root: String, public val isBare: Boolean, runner: GitRunner) {
+public class Repository internal constructor(
+    public val root: String,
+    public val gitDirectory: String,
+    public val isBare: Boolean,
+    runner: GitRunner,
+) {
     private val calls: RepositoryCalls = RepositoryCalls(root, runner)
+    private val joining: Joining = Joining(calls)
 
     /**
      * The local branches.
@@ -82,7 +107,7 @@ public class Repository internal constructor(public val root: String, public val
      *
      * @since 1.0.0
      */
-    public val remotes: Remotes = Remotes(calls)
+    public val remotes: Remotes = Remotes(calls, joining)
 
     /**
      * The configuration of the repository.
@@ -92,14 +117,55 @@ public class Repository internal constructor(public val root: String, public val
     public val config: RepositoryConfig = RepositoryConfig(calls)
 
     /**
+     * The stash.
+     *
+     * @since 1.0.0
+     */
+    public val stashes: Stashes = Stashes(calls, joining)
+
+    /**
+     * The merge, rebase, cherry-pick or revert the repository is in the middle of.
+     *
+     * @since 1.0.0
+     */
+    public val operations: Operations = Operations(calls, joining, gitDirectory)
+
+    /**
+     * The history: queries over the commits, merge bases, counts, descriptions and blame.
+     *
+     * @since 1.0.0
+     */
+    public val history: History = History(calls)
+
+    /**
+     * The files as git stores them: their bytes, their text and whether they exist.
+     *
+     * @since 1.0.0
+     */
+    public val contents: Contents = Contents(calls)
+
+    /**
+     * The submodules: their list and their update.
+     *
+     * @since 1.0.0
+     */
+    public val submodules: Submodules = Submodules(calls)
+
+    /**
+     * The working trees: the main one and the linked ones, their list, adding and removing.
+     *
+     * @since 1.0.0
+     */
+    public val worktrees: Worktrees = Worktrees(calls)
+
+    /**
      * Reads the state of the working tree: the branch, its distance from its upstream and every staged, changed,
      * untracked and conflicting file.
      *
      * @return the state.
      * @since 1.0.0
      */
-    public suspend fun status(): Outcome<Status, GitFailure> =
-        calls.read(listOf("status", "--porcelain=v2", "-z", "--branch", "--untracked-files=all"), ::parseStatus)
+    public suspend fun status(): Outcome<Status, GitFailure> = calls.status()
 
     /**
      * Stages [paths], new files included.
@@ -137,7 +203,7 @@ public class Repository internal constructor(public val root: String, public val
         requirePaths(paths)
         val arguments = buildList {
             addAll(listOf("rm", QUIET))
-            addAll(flag("--cached", isKeepingFiles))
+            addAll(flag(CACHED, isKeepingFiles))
             add(PATHS)
             addAll(paths)
         }
@@ -238,7 +304,7 @@ public class Repository internal constructor(public val root: String, public val
         val revisions = listOfNotNull(from?.value, to?.value.takeIf { from != null })
         val arguments = buildList {
             addAll(listOf("diff", "--numstat", "-z", "--find-renames"))
-            addAll(flag("--cached", isStaged))
+            addAll(flag(CACHED, isStaged))
             add(END_OF_OPTIONS)
             addAll(revisions)
             add(PATHS)
@@ -248,26 +314,227 @@ public class Repository internal constructor(public val root: String, public val
     }
 
     /**
-     * Saves the changes of the working tree and the index on the stash and resets both to `HEAD`.
+     * Moves the current branch to [revision] and resets what [mode] names.
      *
-     * @param message the message of the stash entry, or `null` for the default of git.
-     * @return whether anything was saved; `false` when there were no changes.
-     * @throws IllegalArgumentException if [message] is empty, too long or holds NUL.
+     * [ResetMode.Hard] drops every change to tracked files without a trace; [ResetMode.Keep] refuses instead.
+     *
+     * @param revision where the branch moves to; `HEAD` by default, which only resets the index or the working tree.
+     * @param mode what is reset besides the branch.
+     * @return nothing, or why it failed, such as [GitFailure.UnknownRevision] or [GitFailure.Conflict].
      * @since 1.0.0
      */
-    public suspend fun stash(message: String? = null): Outcome<Boolean, GitFailure> {
-        message?.let(::requireMessage)
-        val arguments = listOf("stash", "push") + listOfNotNull(message?.let { text -> "--message=$text" })
-        return calls.run(arguments).map { output -> NOTHING_STASHED !in output.output }
+    public suspend fun reset(
+        revision: Revision = Revision(HEAD),
+        mode: ResetMode = ResetMode.Mixed,
+    ): Outcome<Unit, GitFailure> =
+        calls.change(listOf("reset", QUIET, mode.option, END_OF_OPTIONS, revision.value, PATHS))
+
+    /**
+     * Restores [paths] from [source], in the index if [isStaged], in the working tree if [isWorkingTree].
+     *
+     * @param paths the paths, relative to [root]; literal, never patterns.
+     * @param source where the content comes from; the index for the working tree and `HEAD` for the index if `null`.
+     * @param isStaged whether the index is restored.
+     * @param isWorkingTree whether the working tree is restored.
+     * @return nothing, or why it failed, such as [GitFailure.UnknownRevision].
+     * @throws IllegalArgumentException if [paths] break their limits or neither place is restored.
+     * @since 1.0.0
+     */
+    public suspend fun restore(
+        paths: List<String>,
+        source: Revision? = null,
+        isStaged: Boolean = false,
+        isWorkingTree: Boolean = true,
+    ): Outcome<Unit, GitFailure> {
+        requirePaths(paths)
+        require(isStaged || isWorkingTree) { PLACE_MESSAGE }
+        val arguments = buildList {
+            add("restore")
+            addAll(listOfNotNull(source?.let { revision -> "--source=$revision" }))
+            addAll(flag("--staged", isStaged))
+            addAll(flag("--worktree", isWorkingTree))
+            add(PATHS)
+            addAll(paths)
+        }
+        return calls.change(arguments)
     }
 
     /**
-     * Applies the newest stash entry to the working tree and drops it.
+     * Removes the files git does not track, or only lists them if [isDryRun].
      *
-     * @return nothing, or why it failed, such as [GitFailure.Conflict]; a conflicting entry is kept.
+     * A nested repository is never removed.
+     *
+     * @param isDirectories whether untracked directories are removed as well.
+     * @param isIgnored whether ignored files are removed as well.
+     * @param isDryRun whether nothing is removed and the paths are only listed.
+     * @return the paths removed, or that would be removed, relative to [root]; a directory ends in `/`.
      * @since 1.0.0
      */
-    public suspend fun popStash(): Outcome<Unit, GitFailure> = calls.change(listOf("stash", "pop", QUIET))
+    public suspend fun clean(
+        isDirectories: Boolean = false,
+        isIgnored: Boolean = false,
+        isDryRun: Boolean = false,
+    ): Outcome<List<String>, GitFailure> {
+        val arguments = buildList {
+            add("clean")
+            add("--dry-run".takeIf { isDryRun } ?: "--force")
+            addAll(flag("-d", isDirectories))
+            addAll(flag("-x", isIgnored))
+        }
+        return calls.read(arguments, ::parseClean)
+    }
+
+    /**
+     * Moves or renames the tracked file [from] to [to], in the working tree and in the index.
+     *
+     * @param from the path, relative to [root].
+     * @param to the new path, relative to [root].
+     * @return nothing, or why it failed.
+     * @throws IllegalArgumentException if a path breaks its limits.
+     * @since 1.0.0
+     */
+    public suspend fun move(from: String, to: String): Outcome<Unit, GitFailure> {
+        requirePaths(listOf(from, to))
+        return calls.change(listOf("mv", PATHS, from, to))
+    }
+
+    /**
+     * Checks out [revision] without a branch, as a detached `HEAD`.
+     *
+     * @param revision the commit.
+     * @return nothing, or why it failed, such as [GitFailure.Conflict] when local changes would be overwritten.
+     * @since 1.0.0
+     */
+    public suspend fun checkout(revision: Revision): Outcome<Unit, GitFailure> =
+        calls.change(listOf("switch", QUIET, "--detach", END_OF_OPTIONS, revision.value))
+
+    /**
+     * Compares two states of the repository line by line, as the block of [DiffOptionsBuilder] describes them.
+     *
+     * @param block the options.
+     * @return the patch, or why it failed, such as [GitFailure.UnknownRevision].
+     * @throws com.davils.kore.core.validation.report.ValidationException if the options break a limit.
+     * @since 1.0.0
+     */
+    public suspend fun patch(block: DiffOptionsBuilder.() -> Unit = {}): Outcome<Patch, GitFailure> {
+        val builder = DiffOptionsBuilder()
+        builder.block()
+        return patch(builder.build())
+    }
+
+    /**
+     * Compares two states of the repository line by line, as [options] describe them.
+     *
+     * @param options the options.
+     * @return the patch, or why it failed, such as [GitFailure.UnknownRevision].
+     * @since 1.0.0
+     */
+    public suspend fun patch(options: DiffOptions): Outcome<Patch, GitFailure> {
+        val revisions = listOfNotNull(options.from?.value, options.to?.value)
+        val arguments = buildList {
+            add("diff")
+            addAll(PATCH_OPTIONS)
+            addAll(options.arguments)
+            addAll(flag(CACHED, options.isStaged))
+            add(END_OF_OPTIONS)
+            addAll(revisions)
+            add(PATHS)
+            addAll(options.paths)
+        }
+        return calls.read(arguments, ::parsePatch)
+    }
+
+    /**
+     * Reads what [commit] changed against its first parent, or everything for a root commit; nothing for a merge.
+     *
+     * @param commit the commit.
+     * @param contextLines how many unchanged lines surround each change, between 0 and
+     * [GitLimits.MAX_CONTEXT_LINES].
+     * @return the patch, or why it failed, such as [GitFailure.UnknownRevision].
+     * @throws IllegalArgumentException if [contextLines] breaks its limit.
+     * @since 1.0.0
+     */
+    public suspend fun changes(
+        commit: Revision,
+        contextLines: Int = DEFAULT_CONTEXT_LINES,
+    ): Outcome<Patch, GitFailure> {
+        require(contextLines in 0..GitLimits.MAX_CONTEXT_LINES) { CONTEXT_MESSAGE }
+        val arguments = buildList {
+            addAll(listOf("diff-tree", "--root", "-r", "--no-commit-id", "--find-renames", "-U$contextLines"))
+            addAll(PATCH_OPTIONS)
+            addAll(listOf(END_OF_OPTIONS, commit.value, PATHS))
+        }
+        return calls.read(arguments, ::parsePatch)
+    }
+
+    /**
+     * Joins [revision] into the current branch.
+     *
+     * @param revision what to merge, such as a branch or a commit.
+     * @param mode whether the merge may fast-forward; [MergeMode.FastForward] by default.
+     * @param message the message of a merge commit, or `null` for the default of git; unused for a fast-forward.
+     * @return what the merge did, [MergeResult.Conflicted] when it stopped at conflicts, or [GitFailure.Conflict]
+     * when local changes would be overwritten or [mode] refuses the merge.
+     * @throws IllegalArgumentException if [message] is empty, too long or holds NUL.
+     * @since 1.0.0
+     */
+    public suspend fun merge(
+        revision: Revision,
+        mode: MergeMode = MergeMode.FastForward,
+        message: String? = null,
+    ): Outcome<MergeResult, GitFailure> {
+        message?.let(::requireMessage)
+        val option = when (mode) {
+            MergeMode.FastForward -> "--ff"
+            MergeMode.FastForwardOnly -> "--ff-only"
+            MergeMode.NoFastForward -> "--no-ff"
+        }
+        val merged = joining.join(listOf("merge", option, "--no-edit", END_OF_OPTIONS, revision.value))
+        return merged.flatMap { result -> namedOf(result, message) }
+    }
+
+    /**
+     * Replays the commits of the current branch that [upstream] does not contain on top of [onto], without asking.
+     *
+     * @param upstream the branch the commits are compared with.
+     * @param onto where the commits are replayed, or `null` for [upstream].
+     * @return what the rebase did, or [MergeResult.Conflicted] when it stopped at a conflict.
+     * @since 1.0.0
+     */
+    public suspend fun rebase(upstream: Revision, onto: Revision? = null): Outcome<MergeResult, GitFailure> {
+        val arguments = buildList {
+            add("rebase")
+            addAll(listOfNotNull(onto?.let { target -> "--onto=$target" }))
+            addAll(listOf(END_OF_OPTIONS, upstream.value))
+        }
+        return joining.join(arguments)
+    }
+
+    /**
+     * Applies the changes of [commits] on top of the current branch, one new commit each, in the given order.
+     *
+     * @param commits the commits, 1 to [GitLimits.MAX_COMMITS_PER_OPERATION].
+     * @return what the cherry-pick did, or [MergeResult.Conflicted] when it stopped at a conflict.
+     * @throws IllegalArgumentException if [commits] is empty or too long.
+     * @since 1.0.0
+     */
+    public suspend fun cherryPick(commits: List<Revision>): Outcome<MergeResult, GitFailure> {
+        requireCommits(commits)
+        return joining.join(listOf("cherry-pick", END_OF_OPTIONS) + commits.map { commit -> commit.value })
+    }
+
+    /**
+     * Undoes the changes of [commits] on the current branch, one new commit each, in the given order.
+     *
+     * @param commits the commits, 1 to [GitLimits.MAX_COMMITS_PER_OPERATION].
+     * @return what the revert did, or [MergeResult.Conflicted] when it stopped at a conflict.
+     * @throws IllegalArgumentException if [commits] is empty or too long.
+     * @since 1.0.0
+     */
+    public suspend fun revert(commits: List<Revision>): Outcome<MergeResult, GitFailure> {
+        requireCommits(commits)
+        return joining.join(listOf("revert", "--no-edit", END_OF_OPTIONS) + commits.map { commit -> commit.value })
+    }
 
     /**
      * Returns the root, escaped.
@@ -277,6 +544,12 @@ public class Repository internal constructor(public val root: String, public val
      */
     @OptIn(DavilsInternal::class)
     override fun toString(): String = "Repository(${SafeText.quoted(root)}, isBare=$isBare)"
+
+    private suspend fun namedOf(result: MergeResult, message: String?): Outcome<MergeResult, GitFailure> {
+        if (result !is MergeResult.Merged || message == null) return Outcome.Success(result)
+        val amended = calls.change(listOf("commit", QUIET, "--amend", "--file=-"), input = message)
+        return amended.flatMap { resolve(Revision(HEAD_COMMIT)) }.map { head -> MergeResult.Merged(head) }
+    }
 
     /**
      * The defaults of a repository.

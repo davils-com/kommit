@@ -32,6 +32,8 @@ private const val AUTHOR: Int = 2
 private const val COMMITTER: Int = 5
 private const val MESSAGE: Int = 8
 
+internal fun parseCommit(record: String): Commit? = commitOf(record.trimStart(NEWLINE))
+
 internal fun parseLog(output: String): List<Commit>? {
     val commits = recordsOf(output).map { record -> commitOf(record.trimStart(NEWLINE)) }
     if (commits.any { commit -> commit == null }) return null
@@ -61,7 +63,7 @@ private fun parentsOf(text: String): List<ObjectId>? {
     return parents.takeIf { parents.size == words.size }
 }
 
-private fun identityOf(fields: List<String>, start: Int): Identity? {
+internal fun identityOf(fields: List<String>, start: Int): Identity? {
     val seconds = fields.getOrNull(start + 2)?.toLongOrNull() ?: return null
     return Identity(name = fields[start], email = fields[start + 1], at = Instant.fromEpochSeconds(seconds))
 }

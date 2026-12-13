@@ -19,6 +19,8 @@ package com.davils.kommit.core
 import com.davils.knot.environment.Environment
 import com.davils.kommit.core.log.GitLogging
 import com.davils.kommit.core.log.GitLoggingBuilder
+import com.davils.kommit.core.metrics.GitMetrics
+import com.davils.kommit.core.metrics.GitMetricsBuilder
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.dsl.ValidatingBuilder
 import kotlin.time.Duration
@@ -28,7 +30,7 @@ private const val SUBJECT: String = "git"
 
 /**
  * Declares how kommit runs git, for [git]: the executable, the environment, the timeouts, the output limit, an
- * optional authorization for remotes over HTTP and the logging.
+ * optional authorization for remotes over HTTP, the hooks, the signing, the transports and the logging.
  *
  * A builder is not thread-safe; it is evaluated once.
  *
@@ -37,6 +39,7 @@ private const val SUBJECT: String = "git"
 @DavilsDsl
 public class GitBuilder internal constructor() : ValidatingBuilder<GitConfiguration>() {
     internal var logging: GitLogging = GitLogging.None
+    internal var metrics: GitMetrics = GitMetrics.None
 
     override val subject: String get() = SUBJECT
 
@@ -112,6 +115,42 @@ public class GitBuilder internal constructor() : ValidatingBuilder<GitConfigurat
         }
 
     /**
+     * Whether git runs the hooks of a repository; [Hooks.Enabled] by default, as the installed git does. Disable them
+     * for repositories from untrusted sources.
+     *
+     * @since 1.0.0
+     */
+    public var hooks: Hooks = Hooks.Enabled
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * Whether git signs the commits and tags kommit creates; [Signing.User] by default, as the configuration of the
+     * user says.
+     *
+     * @since 1.0.0
+     */
+    public var signing: Signing = Signing.User
+        set(value) {
+            checkOpen()
+            field = value
+        }
+
+    /**
+     * The transports git may use to reach a remote; every [Transport] by default. Every other transport, `ext`
+     * included, is refused before git connects. A server that redirects to a transport outside the set fails, too.
+     *
+     * @since 1.0.0
+     */
+    public var transports: Set<Transport> = Transport.entries.toSet()
+        set(value) {
+            checkOpen()
+            field = value.toSet()
+        }
+
+    /**
      * Declares the logging of the git: the kheck logger it writes structured records to. Without this block the git
      * logs nothing. A second block is reported as
      * [ViolationCode.DUPLICATE][com.davils.kore.core.validation.violation.ViolationCode.DUPLICATE] and not run.
@@ -123,6 +162,20 @@ public class GitBuilder internal constructor() : ValidatingBuilder<GitConfigurat
     public fun logging(block: GitLoggingBuilder.() -> Unit) {
         val declared = nested(builder = GitLoggingBuilder(), property = ::logging, block = block) ?: return
         logging = declared
+    }
+
+    /**
+     * Declares the metrics of the git: the kollect registry it records the duration and the failures of its commands
+     * into. Without this block the git records nothing. A second block is reported as
+     * [ViolationCode.DUPLICATE][com.davils.kore.core.validation.violation.ViolationCode.DUPLICATE] and not run.
+     *
+     * @param block declares the registry.
+     * @throws IllegalStateException if the builder was evaluated already.
+     * @since 1.0.0
+     */
+    public fun metrics(block: GitMetricsBuilder.() -> Unit) {
+        val declared = nested(builder = GitMetricsBuilder(), property = ::metrics, block = block) ?: return
+        metrics = declared
     }
 
     override fun assemble(): GitConfiguration = GitConfiguration(this)

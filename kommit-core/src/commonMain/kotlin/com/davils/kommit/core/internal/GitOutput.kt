@@ -16,4 +16,11 @@
 
 package com.davils.kommit.core.internal
 
-internal class GitOutput(val exitCode: Int, val output: String, val error: String)
+import kotlinx.io.bytestring.ByteString
+
+internal class GitOutput(
+    val exitCode: Int,
+    val output: String,
+    val error: String,
+    val bytes: ByteString = ByteString(),
+)

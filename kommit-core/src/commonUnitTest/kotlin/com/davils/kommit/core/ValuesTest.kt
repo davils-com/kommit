@@ -35,6 +35,7 @@ import com.davils.kommit.core.ref.RefName
 import com.davils.kommit.core.ref.RefUpdate
 import com.davils.kommit.core.ref.Remote
 import com.davils.kommit.core.ref.RemoteName
+import com.davils.kommit.core.ref.RemoteUrl
 import com.davils.kommit.core.ref.Tag
 import com.davils.kommit.core.ref.UpdateStatus
 import com.davils.kommit.core.status.FileState
@@ -67,8 +68,8 @@ class ValuesTest : FunSpec({
             change(additions = 1) to change(additions = null),
             Branch(name = MAIN, head = ID, isCurrent = true, upstream = null) to
                 Branch(name = MAIN, head = ID, isCurrent = false, upstream = UPSTREAM),
-            Tag(name = MAIN, target = ID) to Tag(name = RefName("v1"), target = ID),
-            Remote(name = ORIGIN, url = SECRET_URL) to Remote(name = RemoteName("up"), url = SECRET_URL),
+            tag(MAIN) to tag(RefName("v1")),
+            Remote(name = ORIGIN, url = RemoteUrl(SECRET_URL)) to Remote(name = RemoteName("up"), url = null),
             update to RefUpdate(source = null, destination = PATH, status = UpdateStatus.Deleted, summary = SUMMARY),
             PushReport(updates = emptyList()) to PushReport(updates = listOf(update)),
             Signature(name = ADA, email = ADA_EMAIL) to Signature(name = ADA, email = "other@example.com"),
@@ -93,7 +94,7 @@ class ValuesTest : FunSpec({
             )
             values.forEach { value -> isSafeToShow(value.toString()) shouldBe true }
         }
-        val remote = Remote(name = ORIGIN, url = SECRET_URL)
+        val remote = Remote(name = ORIGIN, url = RemoteUrl(SECRET_URL))
         val binary = change(additions = null)
 
         remote.toString() shouldNotContain SECRET
@@ -153,3 +154,5 @@ private fun commit(parents: List<ObjectId> = emptyList(), message: String = PATH
 
 private fun change(path: String = PATH, additions: Int? = 1): FileChange =
     FileChange(path = path, previousPath = null, additions = additions, deletions = additions)
+
+private fun tag(name: RefName): Tag = Tag(name = name, target = ID, isAnnotated = false, tagger = null)

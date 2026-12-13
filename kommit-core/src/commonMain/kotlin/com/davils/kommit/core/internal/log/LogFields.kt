@@ -20,34 +20,16 @@ import com.davils.kommit.core.GitFailure
 import com.davils.kore.kheck.LogLevel
 import com.davils.kore.kheck.record.LogEventBuilder
 
-private const val NOT_A_REPOSITORY: String = "not_a_repository"
-private const val TIMED_OUT: String = "timed_out"
-private const val OUTPUT_EXCEEDED: String = "output_exceeded"
-private const val NOTHING_TO_COMMIT: String = "nothing_to_commit"
-private const val UNREADABLE: String = "unreadable"
-private const val NOT_STARTED: String = "not_started"
-private const val UNSUPPORTED_VERSION: String = "unsupported_version"
-private const val AUTHENTICATION_FAILED: String = "authentication_failed"
-private const val UNKNOWN_REVISION: String = "unknown_revision"
-private const val ALREADY_EXISTS: String = "already_exists"
-private const val CONFLICT: String = "conflict"
-private const val REJECTED: String = "rejected"
-private const val FAILED: String = "failed"
+private const val WORD_SEPARATOR: Char = '_'
 
-internal fun kindOf(failure: GitFailure): String = when (failure) {
-    GitFailure.NotARepository -> NOT_A_REPOSITORY
-    GitFailure.TimedOut -> TIMED_OUT
-    GitFailure.OutputExceeded -> OUTPUT_EXCEEDED
-    GitFailure.NothingToCommit -> NOTHING_TO_COMMIT
-    GitFailure.Unreadable -> UNREADABLE
-    is GitFailure.NotStarted -> NOT_STARTED
-    is GitFailure.UnsupportedVersion -> UNSUPPORTED_VERSION
-    is GitFailure.AuthenticationFailed -> AUTHENTICATION_FAILED
-    is GitFailure.UnknownRevision -> UNKNOWN_REVISION
-    is GitFailure.AlreadyExists -> ALREADY_EXISTS
-    is GitFailure.Conflict -> CONFLICT
-    is GitFailure.Rejected -> REJECTED
-    is GitFailure.Failed -> FAILED
+internal fun kindOf(failure: GitFailure): String {
+    val name = failure::class.simpleName.orEmpty()
+    return buildString {
+        name.forEachIndexed { index, character ->
+            if (character.isUpperCase() && index > 0) append(WORD_SEPARATOR)
+            append(character.lowercaseChar())
+        }
+    }
 }
 
 internal fun levelOf(failure: GitFailure): LogLevel = when (failure) {
@@ -62,6 +44,7 @@ internal fun levelOf(failure: GitFailure): LogLevel = when (failure) {
 
     GitFailure.NotARepository,
     GitFailure.NothingToCommit,
+    GitFailure.NoOperationInProgress,
     is GitFailure.UnknownRevision,
     is GitFailure.AlreadyExists,
     is GitFailure.Conflict,
@@ -85,6 +68,7 @@ internal fun LogEventBuilder.failureFields(failure: GitFailure) {
         GitFailure.OutputExceeded,
         GitFailure.NothingToCommit,
         GitFailure.Unreadable,
+        GitFailure.NoOperationInProgress,
         is GitFailure.AuthenticationFailed,
         is GitFailure.UnknownRevision,
         is GitFailure.AlreadyExists,

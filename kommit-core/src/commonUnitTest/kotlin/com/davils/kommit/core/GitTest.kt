@@ -113,12 +113,15 @@ class GitTest : FunSpec({
             val git = git(launcher)
 
             git.init("/new", isBare = true, initialBranch = RefName("main"))
-            git.clone(url = RemoteUrl(URL), directory = "/clone", branch = RefName("dev"), depth = 1)
+            git.clone(url = RemoteUrl(URL), directory = "/clone") {
+                branch = RefName("dev")
+                depth = 1
+            }
 
             val arguments = launcher.commands.map { command -> command.arguments }
             arguments shouldContainAll listOf(
                 listOf("init", "--quiet", "--bare", "--initial-branch=main", "--", "/new"),
-                listOf("clone", "--quiet", "--branch=dev", "--depth=1", "--", URL, "/clone"),
+                listOf("clone", "--quiet", "--branch=dev", "--depth=1", "--no-single-branch", "--", URL, "/clone"),
             )
             launcher.commands.single { command -> command.arguments.first() == "clone" }.timeout shouldBe
                 GitBuilder.DEFAULT_NETWORK_TIMEOUT
@@ -156,13 +159,13 @@ class GitTest : FunSpec({
 
             shouldThrow<IllegalArgumentException> { git.open("relative") }
             shouldThrow<IllegalArgumentException> { git.init("") }
-            shouldThrow<IllegalArgumentException> { git.clone(RemoteUrl("/a"), "/b", depth = 0) }
+            shouldThrow<ValidationException> { git.clone(RemoteUrl("/a"), "/b") { depth = 0 } }
             shouldThrow<IllegalArgumentException> { repository.add(emptyList()) }
             shouldThrow<IllegalArgumentException> { repository.add(listOf("a\u0000b")) }
             shouldThrow<IllegalArgumentException> { repository.remove(List(GitLimits.MAX_PATHS + 1) { "a" }) }
             shouldThrow<IllegalArgumentException> { repository.commit("") }
             shouldThrow<IllegalArgumentException> { repository.log(maxCount = 0) }
-            shouldThrow<IllegalArgumentException> { repository.stash("a\u0000") }
+            shouldThrow<IllegalArgumentException> { repository.stashes.push("a\u0000") }
             shouldThrow<IllegalArgumentException> { repository.tags.create(RefName("v1"), message = "") }
             shouldThrow<IllegalArgumentException> { repository.config.set(ConfigKey("a.b"), "a\u0000") }
         }
@@ -188,7 +191,9 @@ class GitTest : FunSpec({
             configuration.outputLimit shouldBe 1
             configuration.authorization shouldBe null
             configuration.toString() shouldBe "GitConfiguration(executable=\"/usr/bin/git\", timeout=1m, " +
-                "networkTimeout=10m, authorization=none, logging=GitLogging(logger=none))"
+                "networkTimeout=10m, authorization=none, hooks=Enabled, signing=User, " +
+                "transports=[Https, Http, Ssh, Git, File], logging=GitLogging(logger=none), " +
+                "metrics=GitMetrics(registry=none))"
             shouldThrow<IllegalStateException> {
                 val builder = GitBuilder()
                 builder.build()
@@ -201,9 +206,16 @@ class GitTest : FunSpec({
         val opened = git(scripted()).open(ROOT)
         val repository = requireNotNull(opened.getOrNull())
 
-        listOf(repository.branches, repository.tags, repository.remotes, repository.config).map { group ->
-            group.toString()
-        } shouldBe listOf("Branches", "Tags", "Remotes", "RepositoryConfig")
+        val groups = listOf(
+            repository.branches,
+            repository.tags,
+            repository.remotes,
+            repository.config,
+            repository.stashes,
+        )
+        val names = groups.map { group -> group.toString() }
+
+        names shouldBe listOf("Branches", "Tags", "Remotes", "RepositoryConfig", "Stashes")
         repository.status().shouldBeInstanceOf<Outcome.Failure<GitFailure>>()
     }
 })

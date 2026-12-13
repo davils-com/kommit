@@ -23,18 +23,22 @@ import com.davils.kommit.core.ref.ObjectId
 import com.davils.kommit.core.ref.RefName
 import com.davils.kommit.core.ref.Remote
 import com.davils.kommit.core.ref.RemoteName
+import com.davils.kommit.core.ref.RemoteUrl
 import com.davils.kommit.core.ref.Tag
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.collection.immutableList
 
 internal const val BRANCH_FORMAT: String = "--format=%(refname)%00%(objectname)%00%(HEAD)%00%(upstream:short)"
-internal const val TAG_FORMAT: String = "--format=%(refname)%00%(objectname)%00%(*objectname)"
+internal const val TAG_FORMAT: String = "--format=%(refname)%00%(objectname)%00%(*objectname)%00%(objecttype)" +
+    "%00%(taggername)%00%(taggeremail:trim)%00%(taggerdate:unix)"
 internal const val BRANCHES: String = "refs/heads/"
 internal const val TAGS: String = "refs/tags/"
 
 private const val CURRENT: String = "*"
 private const val BRANCH_FIELDS: Int = 4
-private const val TAG_FIELDS: Int = 3
+private const val TAG_FIELDS: Int = 7
+private const val TAGGER_START: Int = 4
+private const val TAG_OBJECT: String = "tag"
 private const val REMOTE_PREFIX: String = "remote."
 private const val URL_SUFFIX: String = ".url"
 
@@ -50,7 +54,8 @@ internal fun parseRemotes(output: String): List<Remote> {
 private fun remoteOf(record: String): Remote? {
     val key = record.substringBefore(NEWLINE)
     val name = key.removePrefix(REMOTE_PREFIX).removeSuffix(URL_SUFFIX)
-    return RemoteName.parseOrNull(name)?.let { remote -> Remote(name = remote, url = record.substringAfter(NEWLINE)) }
+    val url = RemoteUrl.parseOrNull(record.substringAfter(NEWLINE))
+    return RemoteName.parseOrNull(name)?.let { remote -> Remote(name = remote, url = url) }
 }
 
 private fun branchOf(line: String): Branch? {
@@ -66,11 +71,15 @@ private fun tagOf(line: String): Tag? {
     val name = RefName.parseOrNull(fields.first().removePrefix(TAGS))
     val peeled = fields.getOrNull(2).orEmpty()
     val target = ObjectId.parseOrNull(peeled.ifEmpty { fields.getOrNull(1).orEmpty() })
-    if (fields.size != TAG_FIELDS || name == null || target == null) return null
-    return Tag(name = name, target = target)
+    val isAnnotated = fields.getOrNull(3) == TAG_OBJECT
+    val tagger = identityOf(fields, TAGGER_START).takeIf { isAnnotated }
+    val hasTagger = fields.drop(TAGGER_START).any(String::isNotEmpty)
+    val isReadable = fields.size == TAG_FIELDS && (tagger != null || !hasTagger)
+    if (!isReadable || name == null || target == null) return null
+    return Tag(name = name, target = target, isAnnotated = isAnnotated, tagger = tagger)
 }
 
-private inline fun <T : Any> allOrNull(lines: List<String>, read: (String) -> T?): List<T>? {
+internal inline fun <T : Any> allOrNull(lines: List<String>, read: (String) -> T?): List<T>? {
     val values = lines.map(read)
     if (values.any { value -> value == null }) return null
     return values.filterNotNull().immutableList()

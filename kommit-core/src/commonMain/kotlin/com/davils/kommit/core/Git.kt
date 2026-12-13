@@ -17,12 +17,15 @@
 package com.davils.kommit.core
 
 import com.davils.knot.process.ProcessLauncher
+import com.davils.kommit.core.internal.GitOutput
 import com.davils.kommit.core.internal.GitRequest
 import com.davils.kommit.core.internal.GitRunner
 import com.davils.kommit.core.internal.flag
 import com.davils.kommit.core.internal.linesOf
 import com.davils.kommit.core.ref.RefName
 import com.davils.kommit.core.ref.RemoteUrl
+import com.davils.kommit.core.transfer.CloneOptionsBuilder
+import com.davils.kommit.core.transfer.TransferProgress
 import com.davils.kore.core.outcome.Outcome
 import com.davils.kore.core.outcome.flatMap
 import com.davils.kore.core.outcome.map
@@ -30,7 +33,6 @@ import com.davils.kore.core.outcome.map
 private const val TRUE: String = "true"
 private const val DIRECTORY_MESSAGE: String =
     "A directory is an absolute path of 1 to ${GitLimits.MAX_PATH_LENGTH} characters without NUL"
-private const val DEPTH_MESSAGE: String = "A depth lies between 1 and ${GitLimits.MAX_DEPTH}"
 
 /**
  * The entry point of kommit, which [git] creates: it reads the version of git and opens, creates and clones
@@ -96,37 +98,35 @@ public class Git internal constructor(public val configuration: GitConfiguration
     }
 
     /**
-     * Clones the repository at [url] into [directory], which must not exist or be empty.
+     * Clones the repository at [url] into [directory], which must not exist or be empty, as the block of
+     * [CloneOptionsBuilder] describes.
      *
      * @param url the URL of the repository.
      * @param directory the absolute path of the clone.
-     * @param branch the branch to check out, or `null` for the default branch of the remote.
-     * @param depth how many commits of history to fetch, or `null` for all of it.
-     * @param isBare whether the clone has no working tree.
+     * @param block the options.
      * @return the clone, or why it failed, such as [GitFailure.AuthenticationFailed] or [GitFailure.UnknownRevision]
      * for a repository that does not exist.
      * @throws IllegalArgumentException if [directory] is not an absolute path of at most [GitLimits.MAX_PATH_LENGTH]
-     * characters without NUL, or [depth] lies outside 1 to [GitLimits.MAX_DEPTH].
+     * characters without NUL.
+     * @throws com.davils.kore.core.validation.report.ValidationException if the options break a limit.
      * @since 1.0.0
      */
     public suspend fun clone(
         url: RemoteUrl,
         directory: String,
-        branch: RefName? = null,
-        depth: Int? = null,
-        isBare: Boolean = false,
+        block: CloneOptionsBuilder.() -> Unit = {},
     ): Outcome<Repository, GitFailure> {
         requireDirectory(directory)
-        require(depth == null || depth in 1..GitLimits.MAX_DEPTH) { DEPTH_MESSAGE }
-        val options = listOfNotNull(branch?.let { name -> "--branch=$name" }, depth?.let { count -> "--depth=$count" })
+        val builder = CloneOptionsBuilder()
+        builder.block()
+        val options = builder.build()
         val arguments = buildList {
-            addAll(listOf("clone", "--quiet"))
-            addAll(flag("--bare", isBare))
-            addAll(options)
+            add("clone")
+            addAll(options.arguments)
             addAll(listOf("--", url.value, directory))
         }
         val request = GitRequest(directory = null, arguments = arguments, isNetwork = true)
-        return runner.run(request).flatMap { open(directory) }
+        return transferred(request, options.onProgress).flatMap { open(directory) }
     }
 
     /**
@@ -138,12 +138,28 @@ public class Git internal constructor(public val configuration: GitConfiguration
     override fun toString(): String = "Git($configuration)"
 
     private suspend fun repositoryOf(directory: String, lines: List<String>): Outcome<Repository, GitFailure> {
-        val bareRoot = lines.getOrNull(1).takeIf { lines.firstOrNull() == TRUE }
-        if (bareRoot != null) return Outcome.Success(Repository(root = bareRoot, isBare = true, runner = runner))
+        val gitDirectory = lines.getOrNull(1)
+        val isBare = lines.firstOrNull() == TRUE
+        if (gitDirectory == null || isBare) return bareOf(gitDirectory)
         val request = GitRequest(directory = directory, arguments = listOf("rev-parse", "--show-toplevel"))
         return runner.run(request).map { output ->
-            Repository(root = output.output.trimEnd('\n'), isBare = false, runner = runner)
+            Repository(root = output.output.trimEnd('\n'), gitDirectory = gitDirectory, isBare = false, runner = runner)
         }
+    }
+
+    private fun bareOf(gitDirectory: String?): Outcome<Repository, GitFailure> {
+        val repository = gitDirectory?.let { path ->
+            Repository(root = path, gitDirectory = path, isBare = true, runner = runner)
+        }
+        return repository?.let { bare -> Outcome.Success(bare) } ?: Outcome.Failure(GitFailure.Unreadable)
+    }
+
+    private suspend fun transferred(
+        request: GitRequest,
+        onProgress: ((TransferProgress) -> Unit)?,
+    ): Outcome<GitOutput, GitFailure> {
+        if (onProgress == null) return runner.run(request)
+        return runner.stream(request, onProgress = onProgress)
     }
 
     private fun requireDirectory(directory: String) {

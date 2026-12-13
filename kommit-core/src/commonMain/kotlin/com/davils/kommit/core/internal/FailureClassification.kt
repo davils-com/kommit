@@ -19,6 +19,27 @@ package com.davils.kommit.core.internal
 import com.davils.kommit.core.GitFailure
 import com.davils.kommit.core.GitLimits
 
+private const val QUOTE: Char = '\''
+private val reportedOnOutput: List<String> = listOf(
+    "conflict (",
+    "automatic merge failed",
+    "nothing to commit",
+    "no changes added to commit",
+)
+private val joining: Set<String> = setOf(
+    "merge",
+    "pull",
+    "rebase",
+    "cherry-pick",
+    "revert",
+    "stash",
+    "switch",
+    "checkout",
+    "branch",
+    "reset",
+    "restore",
+    "commit",
+)
 private val notARepository: List<String> = listOf("not a git repository")
 private val authentication: List<String> = listOf(
     "authentication failed",
@@ -27,6 +48,7 @@ private val authentication: List<String> = listOf(
     "terminal prompts disabled",
     "permission denied (publickey",
     "invalid username or password",
+    "host key verification failed",
 )
 private val nothingToCommit: List<String> = listOf("nothing to commit", "no changes added to commit")
 private val unknown: List<String> = listOf(
@@ -43,35 +65,58 @@ private val unknown: List<String> = listOf(
     "not found: did you run git update-server-info",
     "does not appear to be a git repository",
     "repository not found",
-    "' not found",
-    "' does not exist",
+    "not something we can merge",
+    "'' not found",
+    "'' does not exist",
 )
 private val exists: List<String> = listOf("already exists")
 private val conflict: List<String> = listOf(
-    "conflict",
+    "conflict (",
+    "automatic merge failed",
     "would be overwritten",
     "not possible to fast-forward",
     "divergent branches",
     "you have unmerged paths",
+    "unmerged files",
     "needs merge",
     "cannot pull with rebase",
     "is not fully merged",
+    "could not apply",
 )
 
-internal fun classify(output: GitOutput): GitFailure {
-    val text = (output.error + "\n" + output.output).lowercase()
+private val rules: List<ClassificationRule> = listOf(
+    ClassificationRule(notARepository, commands = null) { GitFailure.NotARepository },
+    ClassificationRule(authentication, commands = null) { detail -> GitFailure.AuthenticationFailed(detail) },
+    ClassificationRule(nothingToCommit, commands = setOf("commit")) { GitFailure.NothingToCommit },
+    ClassificationRule(exists, commands = null) { detail -> GitFailure.AlreadyExists(detail) },
+    ClassificationRule(conflict, commands = joining) { detail -> GitFailure.Conflict(detail) },
+    ClassificationRule(unknown, commands = null) { detail -> GitFailure.UnknownRevision(detail) },
+)
+
+internal fun classify(output: GitOutput, subcommand: String): GitFailure {
+    val lines = diagnosticsOf(output)
     val detail = output.error.take(GitLimits.MAX_DETAIL_LENGTH)
-    val rules: List<Pair<List<String>, () -> GitFailure>> = listOf(
-        notARepository to { GitFailure.NotARepository },
-        authentication to { GitFailure.AuthenticationFailed(detail) },
-        nothingToCommit to { GitFailure.NothingToCommit },
-        exists to { GitFailure.AlreadyExists(detail) },
-        conflict to { GitFailure.Conflict(detail) },
-        unknown to { GitFailure.UnknownRevision(detail) },
-    )
-    val failed = GitFailure.Failed(exitCode = output.exitCode, detail = detail)
-    val rule = rules.firstOrNull { [phrases, _] -> text.mentions(phrases) } ?: return failed
-    return rule.second()
+    val applies: (ClassificationRule) -> Boolean = { rule -> rule.commands?.contains(subcommand) != false }
+    val rule = rules.filter(applies).firstOrNull { rule -> lines.any { line -> line.mentions(rule.phrases) } }
+    val failure = rule?.run { failure(detail) }
+    return failure ?: GitFailure.Failed(exitCode = output.exitCode, detail = detail)
 }
 
+private fun diagnosticsOf(output: GitOutput): List<String> {
+    val written = linesOf(output.error).filterNot { line -> line.first().isWhitespace() }
+    val reported = linesOf(output.output).filter { line -> line.lowercase().startsWith(reportedOnOutput) }
+    return (written + reported).map { line -> withoutQuoted(line.lowercase()) }
+}
+
+private fun String.startsWith(prefixes: List<String>): Boolean = prefixes.any { prefix -> startsWith(prefix) }
+
 private fun String.mentions(phrases: List<String>): Boolean = phrases.any { phrase -> phrase in this }
+
+private fun withoutQuoted(line: String): String = buildString {
+    var isQuoted = false
+    line.forEach { character ->
+        val isQuote = character == QUOTE
+        if (isQuote || !isQuoted) append(character)
+        isQuoted = isQuoted != isQuote
+    }
+}

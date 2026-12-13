@@ -38,6 +38,13 @@ public class Status internal constructor(
     public val isClean: Boolean get() = entries.isEmpty()
 
     /**
+     * The entries in conflict, in the order of [entries].
+     *
+     * @since 1.0.0
+     */
+    public val conflicts: List<StatusEntry> get() = entries.filter { entry -> entry.conflict != null }
+
+    /**
      * Compares every value.
      *
      * @param other the value to compare with.

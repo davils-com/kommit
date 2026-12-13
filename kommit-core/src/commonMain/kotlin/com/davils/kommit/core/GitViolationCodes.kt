@@ -53,4 +53,32 @@ public object GitViolationCodes {
      * @since 1.0.0
      */
     public val INVALID_AUTHORIZATION: ViolationCode = ViolationCode("kommit.invalid-authorization")
+
+    /**
+     * A count of a history query lies outside its limits.
+     *
+     * @since 1.0.0
+     */
+    public val INVALID_COUNT: ViolationCode = ViolationCode("kommit.invalid-count")
+
+    /**
+     * A text of a history query is empty, too long or holds a control character.
+     *
+     * @since 1.0.0
+     */
+    public val INVALID_TEXT: ViolationCode = ViolationCode("kommit.invalid-text")
+
+    /**
+     * The paths of a history query break their limits, or renames are followed without exactly one path.
+     *
+     * @since 1.0.0
+     */
+    public val INVALID_PATHS: ViolationCode = ViolationCode("kommit.invalid-paths")
+
+    /**
+     * A time span ends before it starts.
+     *
+     * @since 1.0.0
+     */
+    public val INVALID_SPAN: ViolationCode = ViolationCode("kommit.invalid-span")
 }
