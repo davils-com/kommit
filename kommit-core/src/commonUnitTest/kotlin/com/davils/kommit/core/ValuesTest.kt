@@ -74,7 +74,7 @@ class ValuesTest : FunSpec({
             Signature(name = ADA, email = ADA_EMAIL) to Signature(name = ADA, email = "other@example.com"),
         )
 
-        pairs.forEach { (value, other) ->
+        pairs.forEach { [value, other] ->
             value shouldBe value
             value.hashCode() shouldBe value.hashCode()
             value shouldNotBe other
@@ -112,7 +112,7 @@ class ValuesTest : FunSpec({
             "x".repeat(GitLimits.MAX_SIGNATURE_LENGTH + 1) to PATH,
         )
 
-        refused.forEach { (name, email) ->
+        refused.forEach { [name, email] ->
             val failure = shouldThrow<IllegalArgumentException> { Signature(name = name, email = email) }
             failure.message.orEmpty() shouldNotContain "<"
         }

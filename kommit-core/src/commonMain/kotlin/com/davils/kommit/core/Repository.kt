@@ -135,7 +135,13 @@ public class Repository internal constructor(public val root: String, public val
      */
     public suspend fun remove(paths: List<String>, isKeepingFiles: Boolean = false): Outcome<Unit, GitFailure> {
         requirePaths(paths)
-        return calls.change(listOf("rm", QUIET) + flag("--cached", isKeepingFiles) + PATHS + paths)
+        val arguments = buildList {
+            addAll(listOf("rm", QUIET))
+            addAll(flag("--cached", isKeepingFiles))
+            add(PATHS)
+            addAll(paths)
+        }
+        return calls.change(arguments)
     }
 
     /**
@@ -160,8 +166,13 @@ public class Repository internal constructor(public val root: String, public val
     ): Outcome<ObjectId, GitFailure> {
         requireMessage(message)
         val authored = listOfNotNull(author?.let { signature -> "--author=${signature.toArgument()}" })
-        val options = authored + flag("--amend", isAmending) + flag("--allow-empty", isEmptyAllowed)
-        val committed = calls.change(listOf("commit", QUIET, "--file=-") + options, input = message)
+        val arguments = buildList {
+            addAll(listOf("commit", QUIET, "--file=-"))
+            addAll(authored)
+            addAll(flag("--amend", isAmending))
+            addAll(flag("--allow-empty", isEmptyAllowed))
+        }
+        val committed = calls.change(arguments, input = message)
         return committed.flatMap { resolve(Revision(HEAD_COMMIT)) }
     }
 
@@ -194,8 +205,13 @@ public class Repository internal constructor(public val root: String, public val
     ): Outcome<List<Commit>, GitFailure> {
         require(maxCount in 1..GitLimits.MAX_LOG_COUNT) { COUNT_MESSAGE }
         requirePaths(paths, isEmptyAllowed = true)
-        val options = listOf("log", "-z", LOG_FORMAT, "--max-count=$maxCount", END_OF_OPTIONS)
-        return calls.read(options + listOfNotNull(revision?.value) + PATHS + paths, ::parseLog)
+        val arguments = buildList {
+            addAll(listOf("log", "-z", LOG_FORMAT, "--max-count=$maxCount", END_OF_OPTIONS))
+            addAll(listOfNotNull(revision?.value))
+            add(PATHS)
+            addAll(paths)
+        }
+        return calls.read(arguments, ::parseLog)
     }
 
     /**
@@ -220,8 +236,15 @@ public class Repository internal constructor(public val root: String, public val
     ): Outcome<List<FileChange>, GitFailure> {
         requirePaths(paths, isEmptyAllowed = true)
         val revisions = listOfNotNull(from?.value, to?.value.takeIf { from != null })
-        val options = listOf("diff", "--numstat", "-z", "--find-renames") + flag("--cached", isStaged)
-        return calls.read(options + END_OF_OPTIONS + revisions + PATHS + paths, ::parseNumstat)
+        val arguments = buildList {
+            addAll(listOf("diff", "--numstat", "-z", "--find-renames"))
+            addAll(flag("--cached", isStaged))
+            add(END_OF_OPTIONS)
+            addAll(revisions)
+            add(PATHS)
+            addAll(paths)
+        }
+        return calls.read(arguments, ::parseNumstat)
     }
 
     /**

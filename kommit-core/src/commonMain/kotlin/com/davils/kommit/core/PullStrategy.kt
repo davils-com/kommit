@@ -17,7 +17,7 @@
 package com.davils.kommit.core
 
 /**
- * How [Repository.pull] joins the fetched branch with the local one.
+ * How [Remotes.pull][com.davils.kommit.core.ref.Remotes.pull] joins the fetched branch with the local one.
  *
  * @since 1.0.0
  */

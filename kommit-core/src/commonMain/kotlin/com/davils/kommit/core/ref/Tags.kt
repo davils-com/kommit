@@ -63,7 +63,13 @@ public class Tags internal constructor(private val calls: RepositoryCalls) {
     ): Outcome<Unit, GitFailure> {
         message?.let(::requireMessage)
         val options = annotation.takeIf { message != null }.orEmpty()
-        val arguments = listOf(TAG) + options + END_OF_OPTIONS + name.value + listOfNotNull(target?.value)
+        val arguments = buildList {
+            add(TAG)
+            addAll(options)
+            add(END_OF_OPTIONS)
+            add(name.value)
+            addAll(listOfNotNull(target?.value))
+        }
         return calls.change(arguments, input = message)
     }
 

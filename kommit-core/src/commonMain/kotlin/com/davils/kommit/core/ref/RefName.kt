@@ -25,8 +25,8 @@ import kotlin.jvm.JvmInline
  *
  * It follows `git check-ref-format --branch`: no control characters, spaces or any of `~^:?*[\`, no `..`, `@{` or
  * `//`, no leading `-`, no leading or trailing `/`, no trailing `.`, no component that starts with `.` or ends with
- * `.lock`, not `@` alone, and at most [GitLimits.MAX_NAME_LENGTH] characters. As it never starts with `-`, git never
- * reads it as an option.
+ * `.lock`, not `@` alone, and at most [GitLimits.MAX_NAME_LENGTH][com.davils.kommit.core.GitLimits.MAX_NAME_LENGTH]
+ * characters. As it never starts with `-`, git never reads it as an option.
  *
  * @property value the name.
  * @throws IllegalArgumentException if [value] is not a valid name; the message shows it escaped.

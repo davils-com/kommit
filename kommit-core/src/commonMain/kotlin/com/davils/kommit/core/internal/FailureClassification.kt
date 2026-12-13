@@ -70,7 +70,7 @@ internal fun classify(output: GitOutput): GitFailure {
         unknown to { GitFailure.UnknownRevision(detail) },
     )
     val failed = GitFailure.Failed(exitCode = output.exitCode, detail = detail)
-    val rule = rules.firstOrNull { (phrases, _) -> text.mentions(phrases) } ?: return failed
+    val rule = rules.firstOrNull { [phrases, _] -> text.mentions(phrases) } ?: return failed
     return rule.second()
 }
 

@@ -86,8 +86,12 @@ public class Git internal constructor(public val configuration: GitConfiguration
     ): Outcome<Repository, GitFailure> {
         requireDirectory(directory)
         val branch = listOfNotNull(initialBranch?.let { name -> "--initial-branch=$name" })
-        val options = listOf("init", "--quiet") + flag("--bare", isBare) + branch
-        val arguments = options + listOf("--", directory)
+        val arguments = buildList {
+            addAll(listOf("init", "--quiet"))
+            addAll(flag("--bare", isBare))
+            addAll(branch)
+            addAll(listOf("--", directory))
+        }
         return runner.run(GitRequest(directory = null, arguments = arguments)).flatMap { open(directory) }
     }
 
@@ -115,8 +119,12 @@ public class Git internal constructor(public val configuration: GitConfiguration
         requireDirectory(directory)
         require(depth == null || depth in 1..GitLimits.MAX_DEPTH) { DEPTH_MESSAGE }
         val options = listOfNotNull(branch?.let { name -> "--branch=$name" }, depth?.let { count -> "--depth=$count" })
-        val leading = listOf("clone", "--quiet") + flag("--bare", isBare) + options
-        val arguments = leading + listOf("--", url.value, directory)
+        val arguments = buildList {
+            addAll(listOf("clone", "--quiet"))
+            addAll(flag("--bare", isBare))
+            addAll(options)
+            addAll(listOf("--", url.value, directory))
+        }
         val request = GitRequest(directory = null, arguments = arguments, isNetwork = true)
         return runner.run(request).flatMap { open(directory) }
     }

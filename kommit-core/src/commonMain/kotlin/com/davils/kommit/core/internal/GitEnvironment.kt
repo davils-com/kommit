@@ -61,9 +61,9 @@ internal fun gitEnvironment(base: Environment, authorization: String?): Environm
     val settings = hardening + listOfNotNull(header)
     return environment(base) {
         redirecting.forEach { name -> remove(name) }
-        fixed.forEach { (name, value) -> variable(name = name, value = value) }
+        fixed.forEach { [name, value] -> variable(name = name, value = value) }
         variable(name = "GIT_CONFIG_COUNT", value = settings.size.toString())
-        settings.forEachIndexed { index, (key, value) ->
+        settings.forEachIndexed { index, [key, value] ->
             variable(name = "GIT_CONFIG_KEY_$index", value = key)
             variable(name = "GIT_CONFIG_VALUE_$index", value = value)
         }

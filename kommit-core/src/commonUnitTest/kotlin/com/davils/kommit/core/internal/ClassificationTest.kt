@@ -41,7 +41,7 @@ class ClassificationTest : FunSpec({
             "fatal: something else" to GitFailure.Failed::class,
         )
 
-        cases.forEach { (error, type) ->
+        cases.forEach { [error, type] ->
             val failure = classify(GitOutput(exitCode = FATAL, output = "", error = error))
             failure::class shouldBe type
         }

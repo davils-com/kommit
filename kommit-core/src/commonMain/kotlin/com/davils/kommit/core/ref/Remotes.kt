@@ -91,7 +91,11 @@ public class Remotes internal constructor(private val calls: RepositoryCalls) {
      * @since 1.0.0
      */
     public suspend fun fetch(remote: RemoteName? = null, isPruning: Boolean = false): Outcome<Unit, GitFailure> {
-        val arguments = listOf("fetch", QUIET) + flag("--prune", isPruning) + listOfNotNull(remote?.value)
+        val arguments = buildList {
+            addAll(listOf("fetch", QUIET))
+            addAll(flag("--prune", isPruning))
+            addAll(listOfNotNull(remote?.value))
+        }
         return calls.change(arguments, isNetwork = true)
     }
 
@@ -135,8 +139,13 @@ public class Remotes internal constructor(private val calls: RepositoryCalls) {
         isForcedWithLease: Boolean = false,
         isSettingUpstream: Boolean = false,
     ): Outcome<PushReport, GitFailure> {
-        val options = flag("--force-with-lease", isForcedWithLease) + flag("--set-upstream", isSettingUpstream)
-        val arguments = listOf("push", "--porcelain") + options + remote.value + listOfNotNull(branch?.value)
+        val arguments = buildList {
+            addAll(listOf("push", "--porcelain"))
+            addAll(flag("--force-with-lease", isForcedWithLease))
+            addAll(flag("--set-upstream", isSettingUpstream))
+            add(remote.value)
+            addAll(listOfNotNull(branch?.value))
+        }
         val pushed = calls.run(arguments, isNetwork = true, accepted = setOf(MISSING_EXIT_CODE))
         return pushed.flatMap(::reportOf)
     }

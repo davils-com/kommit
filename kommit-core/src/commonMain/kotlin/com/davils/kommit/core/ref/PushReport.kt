@@ -17,7 +17,7 @@
 package com.davils.kommit.core.ref
 
 /**
- * What [com.davils.kommit.core.Repository.push] did to the refs of the remote.
+ * What [Remotes.push][com.davils.kommit.core.ref.Remotes.push] did to the refs of the remote.
  *
  * @property updates one update per ref, in the order git reported them.
  * @since 1.0.0
