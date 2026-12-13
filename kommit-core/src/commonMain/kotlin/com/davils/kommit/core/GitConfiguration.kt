@@ -20,6 +20,7 @@ package com.davils.kommit.core
 
 import com.davils.knot.environment.Environment
 import com.davils.knot.process.ProcessLimits
+import com.davils.kommit.core.log.GitLogging
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.text.SafeText
 import com.davils.kore.core.validation.Validatable
@@ -83,6 +84,13 @@ public class GitConfiguration internal constructor(builder: GitBuilder) : Valida
     public val authorization: String? = builder.authorization
 
     /**
+     * See [GitBuilder.logging].
+     *
+     * @since 1.0.0
+     */
+    public val logging: GitLogging = builder.logging
+
+    /**
      * Checks the executable, the timeouts, the output limit and the authorization.
      *
      * @since 1.0.0
@@ -102,7 +110,7 @@ public class GitConfiguration internal constructor(builder: GitBuilder) : Valida
     }
 
     /**
-     * Returns the executable, escaped, and the timeouts, but never the authorization.
+     * Returns the executable, escaped, the timeouts and the logging, but never the authorization.
      *
      * @return the configuration.
      * @since 1.0.0
@@ -110,7 +118,7 @@ public class GitConfiguration internal constructor(builder: GitBuilder) : Valida
     override fun toString(): String {
         val shownExecutable = SafeText.quoted(executable)
         return "GitConfiguration(executable=$shownExecutable, timeout=$timeout, networkTimeout=$networkTimeout, " +
-            "authorization=${authorizationShown()})"
+            "authorization=${authorizationShown()}, logging=$logging)"
     }
 
     private fun authorizationShown(): String = SafeText.REDACTED.takeIf { authorization != null } ?: "none"

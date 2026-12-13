@@ -17,6 +17,8 @@
 package com.davils.kommit.core
 
 import com.davils.knot.environment.Environment
+import com.davils.kommit.core.log.GitLogging
+import com.davils.kommit.core.log.GitLoggingBuilder
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.dsl.ValidatingBuilder
 import kotlin.time.Duration
@@ -25,8 +27,8 @@ import kotlin.time.Duration.Companion.minutes
 private const val SUBJECT: String = "git"
 
 /**
- * Declares how kommit runs git, for [git]: the executable, the environment, the timeouts, the output limit and an
- * optional authorization for remotes over HTTP.
+ * Declares how kommit runs git, for [git]: the executable, the environment, the timeouts, the output limit, an
+ * optional authorization for remotes over HTTP and the logging.
  *
  * A builder is not thread-safe; it is evaluated once.
  *
@@ -34,6 +36,8 @@ private const val SUBJECT: String = "git"
  */
 @DavilsDsl
 public class GitBuilder internal constructor() : ValidatingBuilder<GitConfiguration>() {
+    internal var logging: GitLogging = GitLogging.None
+
     override val subject: String get() = SUBJECT
 
     /**
@@ -106,6 +110,20 @@ public class GitBuilder internal constructor() : ValidatingBuilder<GitConfigurat
             checkOpen()
             field = value
         }
+
+    /**
+     * Declares the logging of the git: the kheck logger it writes structured records to. Without this block the git
+     * logs nothing. A second block is reported as
+     * [ViolationCode.DUPLICATE][com.davils.kore.core.validation.violation.ViolationCode.DUPLICATE] and not run.
+     *
+     * @param block declares the logger.
+     * @throws IllegalStateException if the builder was evaluated already.
+     * @since 1.0.0
+     */
+    public fun logging(block: GitLoggingBuilder.() -> Unit) {
+        val declared = nested(builder = GitLoggingBuilder(), property = ::logging, block = block) ?: return
+        logging = declared
+    }
 
     override fun assemble(): GitConfiguration = GitConfiguration(this)
 

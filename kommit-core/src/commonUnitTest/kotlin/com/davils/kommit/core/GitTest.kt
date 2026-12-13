@@ -188,7 +188,7 @@ class GitTest : FunSpec({
             configuration.outputLimit shouldBe 1
             configuration.authorization shouldBe null
             configuration.toString() shouldBe "GitConfiguration(executable=\"/usr/bin/git\", timeout=1m, " +
-                "networkTimeout=10m, authorization=none)"
+                "networkTimeout=10m, authorization=none, logging=GitLogging(logger=none))"
             shouldThrow<IllegalStateException> {
                 val builder = GitBuilder()
                 builder.build()

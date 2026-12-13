@@ -23,8 +23,11 @@ import com.davils.knot.process.command
 import com.davils.kommit.core.GitConfiguration
 import com.davils.kommit.core.GitFailure
 import com.davils.kommit.core.GitVersion
+import com.davils.kommit.core.internal.log.GitLog
+import com.davils.kommit.core.internal.log.LogWriter
 import com.davils.kore.core.outcome.Outcome
 import com.davils.kore.core.outcome.flatMap
+import com.davils.kore.core.outcome.onFailure
 import com.davils.kore.core.outcome.onSuccess
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -35,6 +38,7 @@ private const val VERSION: String = "version"
 
 internal class GitRunner(private val configuration: GitConfiguration, private val launcher: ProcessLauncher) {
     private val variables: Environment = gitEnvironment(configuration.environment, configuration.authorization)
+    private val log: GitLog = GitLog(LogWriter(configuration.logging))
     private val lock: Mutex = Mutex()
     private var supported: GitVersion? = null
 
@@ -52,7 +56,11 @@ internal class GitRunner(private val configuration: GitConfiguration, private va
 
     private suspend fun probe(): Outcome<GitVersion, GitFailure> {
         val checked = version().flatMap(::supportedOf)
-        return checked.onSuccess { version -> supported = version }
+        checked.onFailure(log::refused)
+        return checked.onSuccess { version ->
+            supported = version
+            log.supported(version)
+        }
     }
 
     private suspend fun execute(request: GitRequest): Outcome<GitOutput, GitFailure> {
@@ -64,7 +72,15 @@ internal class GitRunner(private val configuration: GitConfiguration, private va
             timeout = configuration.networkTimeout.takeIf { request.isNetwork } ?: configuration.timeout
             outputLimit = configuration.outputLimit
         }
-        return outcomeOf(launcher.run(command), request)
+        val result = launcher.run(command)
+        val outcome = outcomeOf(result, request)
+        logged(outcome, request.arguments.first(), result)
+        return outcome
+    }
+
+    private fun logged(outcome: Outcome<GitOutput, GitFailure>, subcommand: String, result: ProcessResult) {
+        outcome.onSuccess { output -> log.completed(subcommand, output.exitCode, result.elapsed) }
+        outcome.onFailure { failure -> log.failed(subcommand, failure, result.elapsed) }
     }
 
     private fun outcomeOf(result: ProcessResult, request: GitRequest): Outcome<GitOutput, GitFailure> = when (result) {
