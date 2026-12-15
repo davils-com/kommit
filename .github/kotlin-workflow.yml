@@ -74,20 +74,47 @@ snapshot:
 release:
   publications:
     discovery: explicit
+    # In upload order: the publication of every target before the multiplatform publication that names them.
     list:
+      - path: com/davils/kommit-core-jvm
+        artifact: kommit-core-jvm
+        task: ":kommit-core:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/kommit-core-linuxx64
+        artifact: kommit-core-linuxx64
+        task: ":kommit-core:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kommit-core-macosarm64
+        artifact: kommit-core-macosarm64
+        task: ":kommit-core:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kommit-core-mingwx64
+        artifact: kommit-core-mingwx64
+        task: ":kommit-core:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/kommit-core
         artifact: kommit-core
-        task: ":kommit-core:publishMavenPublicationToDavilsRepository"
+        task: ":kommit-core:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/kommit-testing-jvm
+        artifact: kommit-testing-jvm
+        task: ":kommit-testing:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/kommit-testing-linuxx64
+        artifact: kommit-testing-linuxx64
+        task: ":kommit-testing:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kommit-testing-macosarm64
+        artifact: kommit-testing-macosarm64
+        task: ":kommit-testing:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kommit-testing-mingwx64
+        artifact: kommit-testing-mingwx64
+        task: ":kommit-testing:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/kommit-testing
         artifact: kommit-testing
-        task: ":kommit-testing:publishMavenPublicationToDavilsRepository"
+        task: ":kommit-testing:publishKotlinMultiplatformPublicationToDavilsRepository"
       - path: com/davils/kommit-bom
         artifact: kommit-bom
         task: ":kommit-bom:publishMavenPublicationToDavilsRepository"
   attest:
     subjects:
       - "kommit-core/build/libs/*.jar"
+      - "kommit-core/build/libs/*.klib"
       - "kommit-testing/build/libs/*.jar"
+      - "kommit-testing/build/libs/*.klib"
   github-release:
     enabled: false
 
