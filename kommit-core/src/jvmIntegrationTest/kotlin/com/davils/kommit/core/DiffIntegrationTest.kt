@@ -23,6 +23,7 @@ import com.davils.kommit.core.diff.FilePatch
 import com.davils.kommit.core.diff.Whitespace
 import com.davils.kommit.core.fixture.isFailed
 import com.davils.kommit.core.fixture.isolatedGit
+import com.davils.kommit.core.fixture.rawGit
 import com.davils.kommit.core.fixture.value
 import com.davils.kommit.core.fixture.write
 import com.davils.kommit.core.merge.MergeResult
@@ -39,7 +40,8 @@ import kotlinx.io.bytestring.ByteString
 import java.io.File
 
 private const val TEXT: String = "a.txt"
-private const val STRANGE: String = "a b\tü.txt"
+private val isRefusingControlCharactersInNames: Boolean = System.getProperty("os.name").startsWith("Windows")
+private val STRANGE: String = "a b ü.txt".takeIf { isRefusingControlCharactersInNames } ?: "a b\tü.txt"
 private const val MOVED: String = "moved.txt"
 private const val STABLE: String = "stable.txt"
 private const val BINARY: String = "data.bin"
@@ -54,6 +56,10 @@ private const val FILES: Int = 4
 private val RANGES: List<Int> = listOf(1, 3, 1, 4)
 private val ORIGINAL: String = text(ONE, "two", THREE)
 private val HEAD: Revision = Revision("HEAD")
+
+private fun markExecutableInIndex(repository: Repository, path: String) {
+    rawGit(File(repository.root), "update-index", "--chmod=+x", path)
+}
 
 class DiffIntegrationTest : FunSpec({
     val scope = CoroutineScope(Job())
@@ -75,8 +81,8 @@ class DiffIntegrationTest : FunSpec({
         File(repository.root, STABLE).renameTo(File(repository.root, MOVED))
         File(repository.root, BINARY).writeBytes(byteArrayOf(0, 1, 2))
         repository.write(path = LAST, text = "y")
-        File(repository.root, SCRIPT).setExecutable(true)
         repository.addAll().value()
+        markExecutableInIndex(repository, SCRIPT)
 
         val patch = repository.patch { isStaged = true }.value()
 

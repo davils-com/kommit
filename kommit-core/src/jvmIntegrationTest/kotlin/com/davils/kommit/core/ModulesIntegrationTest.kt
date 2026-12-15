@@ -109,6 +109,7 @@ class ModulesIntegrationTest : FunSpec({
         val worktrees = repository.worktrees
         worktrees.add(path = created, branch = FEATURE, isCreatingBranch = true, start = Revision("HEAD")).value()
         repository.worktrees.add(gone).value()
+        val removed = File(gone).canonicalPath
         File(gone).deleteRecursively()
         val listed = repository.worktrees.list().value()
         repository.worktrees.remove(detached).value()
@@ -118,7 +119,8 @@ class ModulesIntegrationTest : FunSpec({
         listed.first().branch shouldBe MAIN
         listed.map { worktree -> worktree.branch } shouldContainExactlyInAnyOrder listOf(MAIN, null, FEATURE, null)
         listed.map { worktree -> worktree.head } shouldContainExactly listOf(head, head, head, head)
-        listed.single { worktree -> worktree.isPrunable }.path shouldBe gone
+        val spelledByGit = listed.single { worktree -> worktree.isPrunable }.path
+        File(spelledByGit).canonicalPath shouldBe removed
         remaining.map { worktree -> File(worktree.path).canonicalPath } shouldContainExactly
             listOf(File(repository.root).canonicalPath, File(created).canonicalPath)
     }
