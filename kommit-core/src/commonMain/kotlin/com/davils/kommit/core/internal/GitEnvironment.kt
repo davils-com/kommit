@@ -89,7 +89,7 @@ internal fun gitEnvironment(configuration: GitConfiguration): Environment {
         addAll(unsigned.takeIf { configuration.signing == Signing.Disabled }.orEmpty())
         addAll(listOfNotNull(configuration.authorization?.let { value -> EXTRA_HEADER to AUTHORIZATION + value }))
     }
-    return environment(configuration.environment) {
+    return environment(PassableEnvironment(configuration.environment)) {
         redirecting.forEach { name -> remove(name) }
         fixed.forEach { [name, value] -> variable(name = name, value = value) }
         variable(name = "GIT_CONFIG_COUNT", value = settings.size.toString())

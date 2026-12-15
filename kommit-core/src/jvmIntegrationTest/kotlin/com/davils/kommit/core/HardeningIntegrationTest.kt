@@ -16,6 +16,7 @@
 
 package com.davils.kommit.core
 
+import com.davils.knot.environment.Environment
 import com.davils.kommit.core.fixture.isFailed
 import com.davils.kommit.core.fixture.isolatedGit
 import com.davils.kommit.core.fixture.value
@@ -33,12 +34,30 @@ import java.io.File
 private const val README: String = "README.md"
 private const val FIRST: String = "first"
 private const val SECOND: String = "second"
+private const val DRIVE: String = "=C:"
+
+private fun withDrive(base: Environment): Environment = object : Environment {
+    override val names: Set<String> get() = base.names + DRIVE
+
+    override fun variable(name: String): String? = "C:\\".takeIf { name == DRIVE } ?: base.variable(name)
+}
 
 class HardeningIntegrationTest : FunSpec({
     val scope = CoroutineScope(Job())
     val trusting = isolatedGit(scope)
     val careful = isolatedGit(scope) { hooks = Hooks.Disabled }
     afterSpec { scope.cancel() }
+
+    test("git starts while the environment holds the hidden variables of Windows") {
+        val windows = isolatedGit(scope) { environment = withDrive(environment) }
+        val repository = windows.fixture(tempdir().absolutePath) {
+            file(path = README, text = FIRST)
+            commit(FIRST)
+        }
+
+        val history = repository.log().value()
+        history.map { commit -> commit.subject } shouldBe listOf(FIRST)
+    }
 
     test("a failing pre-commit hook blocks a commit only while hooks are enabled") {
         val directory = tempdir().absolutePath

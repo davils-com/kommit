@@ -16,6 +16,7 @@
 
 package com.davils.kommit.core
 
+import com.davils.knot.environment.Environment
 import com.davils.knot.environment.environment
 import com.davils.kommit.core.fixture.repository
 import com.davils.kommit.core.fixture.scripted
@@ -31,6 +32,13 @@ private const val NO_EDITOR: String = ":"
 private const val FALSE: String = "false"
 private const val ALWAYS: String = "always"
 private const val HTTPS: String = "protocol.https.allow"
+private const val DRIVE: String = "=C:"
+
+private fun withDrive(base: Environment): Environment = object : Environment {
+    override val names: Set<String> get() = base.names + DRIVE
+
+    override fun variable(name: String): String? = "C:\\".takeIf { name == DRIVE } ?: base.variable(name)
+}
 
 class HardeningTest : FunSpec({
     test("git never waits for an editor, a password or a passphrase") {
@@ -51,6 +59,18 @@ class HardeningTest : FunSpec({
         variables.variable("SSH_ASKPASS_REQUIRE") shouldBe "force"
         variables.variable("GIT_ALLOW_PROTOCOL") shouldBe null
         launcher.settings()["core.editor"] shouldBe NO_EDITOR
+    }
+
+    test("hidden variables of Windows never reach git") {
+        val launcher = scripted()
+        launcher.repository {
+            environment = withDrive(environment { variable(name = "HOME", value = "/home/ada") })
+        }
+
+        val variables = launcher.commands.last().environment
+        variables.names.contains(DRIVE) shouldBe false
+        variables.variable(DRIVE) shouldBe null
+        variables.variable("HOME") shouldBe "/home/ada"
     }
 
     test("hooks and signing follow the user by default") {
