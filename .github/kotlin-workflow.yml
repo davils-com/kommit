@@ -27,8 +27,8 @@ check:
       - ":kommit-core:clean"
       - ":kommit-testing:clean"
     tasks:
-      - ":kommit-core:jar"
-      - ":kommit-testing:jar"
+      - ":kommit-core:jvmJar"
+      - ":kommit-testing:jvmJar"
     artifacts:
       - "kommit-core/build/libs/*.jar"
       - "kommit-testing/build/libs/*.jar"
