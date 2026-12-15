@@ -34,21 +34,25 @@ check:
       - "kommit-testing/build/libs/*.jar"
 
 policy:
-  # Git finds executables, quotes arguments and ends processes differently on Windows, so develop, main and a tag are
-  # checked on both.
+  # Git finds executables, quotes arguments and ends processes differently on Windows and macOS, so develop, main and a
+  # tag are checked on all three, the hosts of every target of kommit. On develop and main a macOS leg holds nothing
+  # up when GitHub has no runner for it; a tag needs it, so no release carries an untested macOS library.
   push-develop:
     stages: [check, snapshot]
-    os: [ubuntu-latest, windows-latest]
+    os: [ubuntu-latest, windows-latest, macos-latest]
+    optional-os: [macos-latest]
     overrides:
       check:
         reproducible: { enabled: true }
   push-main:
-    os: [ubuntu-latest, windows-latest]
+    os: [ubuntu-latest, windows-latest, macos-latest]
+    optional-os: [macos-latest]
     overrides:
       check:
         reproducible: { enabled: true }
   tag:
-    os: [ubuntu-latest, windows-latest]
+    os: [ubuntu-latest, windows-latest, macos-latest]
+    optional-os: []
 
 security:
   gradle:
