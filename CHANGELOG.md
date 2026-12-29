@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.0.1 - 2026-12-29
+
+### Changed
+
+- **kommit builds on Kore 3.5.0, kollect 3.1.0, knot 4.0.1, Kreate 5.12.2 and the pipeline of kotlin-workflow 2.2.0.**
+  The JVM variants of every module now declare `org.gradle.jvm.version` 25, so Gradle refuses kommit on an older JDK
+  when it resolves the dependencies and not at run time.
+
+### Fixed
+
+- **`kommit-bom` manages the `-jvm` artifact of every module**, such as `com.davils:kommit-core-jvm`, so a Maven build
+  that imports it needs no version of its own for them.
+- Reading the text of a file and a quoted path no longer turns a fatal error of the JVM, such as an
+  `OutOfMemoryError`, into an unreadable content; it reaches the caller.
+
 ## 1.0.0 - 2026-12-15
 
 The first version of kommit: the git library of Davils as an open source library under the Apache License 2.0, for
