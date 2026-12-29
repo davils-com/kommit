@@ -16,6 +16,8 @@
 
 package com.davils.kommit.core.internal
 
+import com.davils.kore.core.failure.isolated
+
 private const val QUOTE: Char = '"'
 private const val ESCAPE: Char = '\\'
 private const val OCTAL_DIGITS: Int = 3
@@ -77,4 +79,4 @@ private fun escapeOf(code: String): List<Byte>? {
 private fun byteOf(character: Char): Byte = character.code.toByte()
 
 private fun strictText(bytes: ByteArray): String? =
-    runCatching { bytes.decodeToString(throwOnInvalidSequence = true) }.getOrNull()
+    isolated { bytes.decodeToString(throwOnInvalidSequence = true) }.getOrNull()

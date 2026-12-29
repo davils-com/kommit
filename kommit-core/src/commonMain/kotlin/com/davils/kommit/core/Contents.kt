@@ -19,6 +19,7 @@ package com.davils.kommit.core
 import com.davils.kommit.core.internal.END_OF_OPTIONS
 import com.davils.kommit.core.internal.RepositoryCalls
 import com.davils.kommit.core.ref.Revision
+import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.outcome.Outcome
 import com.davils.kore.core.outcome.flatMap
 import com.davils.kore.core.outcome.map
@@ -87,7 +88,7 @@ public class Contents internal constructor(private val calls: RepositoryCalls) {
     private fun objectOf(revision: Revision, path: String): String = "${revision.value}$SEPARATOR$path"
 
     private fun textOf(bytes: ByteString): Outcome<String, GitFailure> {
-        val text = runCatching { bytes.toByteArray().decodeToString(throwOnInvalidSequence = true) }.getOrNull()
+        val text = isolated { bytes.toByteArray().decodeToString(throwOnInvalidSequence = true) }.getOrNull()
         return text?.let { read -> Outcome.Success(read) } ?: Outcome.Failure(GitFailure.Unreadable)
     }
 }
