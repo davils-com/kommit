@@ -46,7 +46,8 @@ public class GitVersion internal constructor(public val major: Int, public val m
      * @return whether [other] is the same version.
      * @since 1.0.0
      */
-    override fun equals(other: Any?): Boolean = other is GitVersion && compareTo(other) == 0
+    override fun equals(other: Any?): Boolean =
+        other is GitVersion && major == other.major && minor == other.minor && patch == other.patch
 
     /**
      * Returns the hash of the version.
