@@ -1,12 +1,12 @@
 [versions]
 # build
 kotlin = "2.5.0"
-kreate = "5.10.1"
+kreate = "5.12.2"
 
 # davils
-kore = "3.4.1"
-knot = "4.0.0"
-kollect = "3.0.0"
+kore = "3.5.0"
+knot = "4.0.1"
+kollect = "3.1.0"
 
 # kotlinx
 coroutines = "1.11.0"
@@ -18,7 +18,11 @@ tooling-jackson = "2.23.1"
 #noinspection UnusedVersionCatalogEntry
 tooling-bouncycastle = "1.87"
 #noinspection UnusedVersionCatalogEntry
-tooling-opentelemetry = "1.69.0"
+tooling-opentelemetry = "1.69.1"
+#noinspection UnusedVersionCatalogEntry
+tooling-guava = "33.8.0-jre"
+#noinspection UnusedVersionCatalogEntry
+tooling-lz4 = "1.17.1"
 
 [libraries]
 # kore: the foundation, outcomes and safe text; kore-kheck is the logging API; kore-testing is added to every test suite by kommit.testing through findLibrary
