@@ -40,10 +40,41 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation(platform("com.davils:kommit-bom:1.0.0"))
+    implementation(platform("com.davils:kommit-bom:1.0.1"))
     implementation("com.davils:kommit-core")
     testImplementation("com.davils:kommit-testing")
 }
+```
+
+A Maven build imports the same BOM, which manages the JVM artifact of every module:
+
+```xml
+<!-- pom.xml -->
+<repositories>
+    <repository>
+        <id>davils</id>
+        <url>https://repo.davils.com/releases</url>
+    </repository>
+</repositories>
+
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>com.davils</groupId>
+            <artifactId>kommit-bom</artifactId>
+            <version>1.0.1</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+
+<dependencies>
+    <dependency>
+        <groupId>com.davils</groupId>
+        <artifactId>kommit-core-jvm</artifactId>
+    </dependency>
+</dependencies>
 ```
 
 ## Usage

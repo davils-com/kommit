@@ -13,7 +13,7 @@ under the Apache License 2.0 and is built to the standard it is used for, with s
 |---|---|---|
 | `kommit-core` | `com.davils:kommit-core` | `git { }`, `Git`, `Repository` and its groups (`branches`, `tags`, `remotes`, `config`, `history`, `contents`, `operations`, `stashes`, `submodules`, `worktrees`), the packages `diff`, `history`, `merge`, `ref`, `stash`, `status`, `submodule`, `transfer`, `worktree`, `log` and `metrics`, the value types, the results and failures, and the hand-written readers of the output of git |
 | `kommit-testing` | `com.davils:kommit-testing` | Test support: `TestGit`, a git apart from the configuration of the user, and `fixture { }`, real temporary repositories with files, commits, branches, tags, merges, conflicts, remotes and stash entries; never on a production class path |
-| `kommit-bom` | `com.davils:kommit-bom` | The bill of materials |
+| `kommit-bom` | `com.davils:kommit-bom` | The bill of materials of every module and of its `-jvm` artifact for Maven; `kommitBomCheck` compares the POM with the modules |
 | `build-logic` | - | One convention plugin per Kreate concern, composed by `kommit.host-library` for a library module, `kommit.bom` for the BOM and `kommit.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
 The root package of a module is `com.davils.kommit.<module without kommit->`, such as `com.davils.kommit.core`, and its
